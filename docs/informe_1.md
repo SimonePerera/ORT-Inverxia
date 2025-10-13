@@ -109,8 +109,6 @@ Captura de las Ramas
 ```
 
 
-
-
 ---
 
 ## Investigación
@@ -119,6 +117,28 @@ Captura de las Ramas
 * Presentar los hallazgos clave que fundamentan el proyecto.
 * Justificar por qué la investigación respalda las decisiones de requisitos.
 * Mostrar que fue exhaustiva (varias fuentes, más de un método).
+
+#### Métodos de Investigación Utilizados
+
+Para la definición de los requisitos del proyecto se aplicó una investigación mixta, combinando métodos cualitativos y cuantitativos con el fin de obtener una visión integral de las necesidades de los usuarios y del funcionamiento de soluciones similares.
+
+Se utilizaron los siguientes métodos:
+
+* **Encuesta:** aplicada a potenciales usuarios para recopilar datos cuantitativos sobre hábitos, preferencias y expectativas respecto al uso del sistema.
+  * [Análisis de la encuesta](assets/Resultado%20de%20encuestas%20Presentacion.pdf)
+
+* **Entrevista:** realizada a un usuario con conocimiento en el dominio, con el fin de obtener información cualitativa más profunda sobre sus necesidades, frustraciones y criterios de uso.
+
+* **Análisis de GUI (Ingeniería Reversa):** se analizaron plataformas similares existentes (particularmente Binance) para identificar buenas prácticas, características valoradas y aspectos mejorables en la experiencia de usuario y en las funcionalidades principales.
+  * [Análisis de GUI](assets/Análisis%20de%20GUI.pdf)
+
+* **Análisis Documental:** consistió en la revisión de materiales existentes relevantes para el diseño y desarrollo de la plataforma. Se examinaron normativas regulatorias locales e internacionales. Además, se analizaron los términos y condiciones de diversas aplicaciones, así como las pautas de accesibilidad digital. Permitiendo identificar requerimientos de seguridad, accesibilidad y cumplimiento normativo
+  * [Análisis Documental](assets/Análisis%20Documental.pdf)
+
+---
+
+#### Conclusión
+La investigación permitió comprender a fondo las necesidades de los usuarios y las limitaciones de las soluciones actuales. Los hallazgos obtenidos justifican las decisiones tomadas en el diseño y desarrollo del proyecto, asegurando que la solución propuesta sea funcional, centrada en el usuario y competitiva frente a las alternativas existentes.
 
 ---
 
