@@ -99,15 +99,22 @@ A continuación se presentan capturas de la estructura del repositorio y las ram
 **Evidencia 1 – Estructura de carpetas:**
 
 ```
-Capturas de Git
+/
 ```
-
-**Evidencia 2 – Ramas activas en GitHub:**
+![Raíz](/docs/assets/Captura_1.png)
 
 ```
-Captura de las Ramas
+/docs/
 ```
+![Raíz](/docs/assets/Captura_2.png)
 
+```
+/src/
+```
+![Raíz](/docs/assets/Captura_3.png)
+**Evidencia 2 – Ramas activas en GitHub previo a la fase de desarrollo**
+
+![Ramas](/docs/assets/Captura_4.png)
 
 ---
 
