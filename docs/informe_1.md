@@ -133,6 +133,7 @@ Se utilizaron los siguientes métodos:
 
 * **Encuesta:** aplicada a potenciales usuarios para recopilar datos cuantitativos sobre hábitos, preferencias y expectativas respecto al uso del sistema.
   * [Análisis de la encuesta](assets/Resultado%20de%20encuestas%20Presentacion.pdf)
+  * [Respuestas de la encuesta](/docs/assets/Respuestas%20de%20la%20encuesta.pdf)
 
 * **Entrevista:** realizada a un usuario con conocimiento en el dominio, con el fin de obtener información cualitativa más profunda sobre sus necesidades, frustraciones y criterios de uso.
 
@@ -142,7 +143,6 @@ Se utilizaron los siguientes métodos:
 * **Análisis Documental:** consistió en la revisión de materiales existentes relevantes para el diseño y desarrollo de la plataforma. Se examinaron normativas regulatorias locales e internacionales. Además, se analizaron los términos y condiciones de diversas aplicaciones, así como las pautas de accesibilidad digital. Permitiendo identificar requerimientos de seguridad, accesibilidad y cumplimiento normativo
   * [Análisis Documental](assets/Análisis%20Documental.pdf)
 
----
 
 #### Conclusión
 La investigación permitió comprender a fondo las necesidades de los usuarios y las limitaciones de las soluciones actuales. Los hallazgos obtenidos justifican las decisiones tomadas en el diseño y desarrollo del proyecto, asegurando que la solución propuesta sea funcional, centrada en el usuario y competitiva frente a las alternativas existentes.
@@ -152,19 +152,15 @@ La investigación permitió comprender a fondo las necesidades de los usuarios y
 
 ## RF & RNF (Requisitos Funcionales y No Funcionales)
 
-* Listar claramente los **Requisitos Funcionales (RF)**: qué debe hacer el sistema.
-* Listar los **Requisitos No Funcionales (RNF)**: calidad, seguridad, rendimiento, usabilidad, restricciones de dominio, etc.
-* Priorizar los requisitos (ej: MoSCoW, numeración).
-* Asegurarse de que estén completos y sin ambigüedad.
+El conjunto de **Requisitos Funcionales (RF)** y **Requisitos No Funcionales (RNF)** se encuentran detallados en la siguiente hoja de cálculo, diferenciados por ID, ordenados por sección y priorizados.
+[RF & RNF](/docs/assets/Requerimientos%20Funcionales%20y%20No%20Funcionales.xlsx)
 
 ---
 
 ## User Stories & Use Cases
 
-* **User Stories (US):** Definidas con el formato *Como \[actor] quiero \[acción] para \[beneficio]*.
-* Incluir criterios **INVEST** (independientes, negociables, valiosos, estimables, pequeños, testeables).
-* Priorizar las US.
-* **Use Cases (UC):** Diagramas o descripciones con actores, escenarios principales y alternativos.
+Al igual que en la sección anterior, las **User Stories (US)** y **Use Cases (UC)** fueron definidos en un archivo excel al que le corresponde un ID por hoja de cálculo.
+[US & UC](/docs/assets/USE%20CASE%20-.xlsx)
 
 ---
 
@@ -178,9 +174,29 @@ La investigación permitió comprender a fondo las necesidades de los usuarios y
 
 ## Verificación y Validación
 
-* **Verificación:** describir cómo comprobaron que los RF/RNF cumplen con lo especificado (revisiones, checklist, trazabilidad).
-* **Validación:** actividades con usuarios (feedback de encuestas, entrevistas, prototipos).
-* Mostrar resultados obtenidos y cómo influyeron en futuras mejoras al proyecto.
+#### Verificación
+
+La verificación se realizó con el objetivo de asegurar que los requerimientos funcionales y no funcionales cumplieran con las especificaciones establecidas en la etapa de análisis.
+
+Se utilizó el documento [Checklist de requerimientos y casos de uso](/docs/assets/Checklist%20requerimientos%20y%20casos%20de%20uso.pdf) de los materiales del curso como guía para evaluar la calidad de los requerimientos y la consistencia de los casos de uso.
+
+A través de este instrumento se verificaron los siguientes aspectos:
+**Completitud:** que todos los requerimientos estuvieran correctamente definidos y priorizados.
+**Verificabilidad y no ambigüedad**: que cada requerimiento tuviera una única interpretación y pudiera comprobarse mediante una revisión, demostración o prueba.
+**Correctitud y consistencia:** que no existieran contradicciones entre requerimientos.
+**Trazabilidad:** que cada requerimiento pudiera ser identificado de forma única y referenciado a su origen.
+
+Durante la revisión se detectaron y corrigieron algunas descripciones ambiguas, y se ajustaron ciertas redacciones para mejorar la claridad y precisión de los requerimientos. Además, se agregaron los requerimientos referentes a las tecnologías.
+
+#### Validación
+
+La validación tuvo como propósito confirmar que los requerimientos definidos reflejaran correctamente las necesidades y expectativas de los futuros usuarios del sistema.
+
+Dado que tuvimos contratiempos, la validación se llevó a cabo mediante un taller de requerimientos organizado en modalidad de llamadas virtual con compañeros de trabajo y personas de nuestro entorno interesados en la futura aplicación y las inversiones en general.
+
+Esta sesión funcionó como un espacio colaborativo donde los participantes actuaron como stakeholders, aportando su experiencia y expectativas sobre las funcionalidades propuestas.
+
+El taller nos permitió confirmar la adecuación general de los requerimientos y priorizar aquellos de mayor valor para los usuarios. 
 
 ---
 
@@ -198,11 +214,10 @@ La investigación permitió comprender a fondo las necesidades de los usuarios y
 
 ## Reflexión
 
-* Reflexionar como equipo sobre:
+Como grupo, consideramos que el trabajo en equipo fue en general una buena experiencia, aunque al principio nos costó bastante organizarnos. La comunicación no fue la mejor en las primeras etapas, ya que nos manejábamos casi exclusivamente por mensajes y no siempre quedaba claro quién hacía qué. Con el tiempo, fuimos encontrando una mejor forma de coordinarnos, dividiendo las tareas de manera más equilibrada y confiando en que cada integrante iba a cumplir con su parte.
 
-  * Dinámica de trabajo y comunicación.
-  * Dificultades y desafíos encontrados.
-  * Qué funcionó bien y qué no.
-  * Lecciones aprendidas hasta ahora.
-* Mantener un tono crítico y constructivo, no sólo descriptivo.
+Uno de los principales desafíos fue conseguir personas para realizar las entrevistas. Si bien no era una tarea complicada, requirió tiempo y coordinación, lo que nos hizo darnos cuenta de la importancia de planificar mejor y anticiparnos a los posibles obstáculos.
 
+A medida que avanzamos, la dinámica del grupo mejoró mucho. Empezamos a trabajar de forma más ordenada y aprendimos que el trabajo asincrónico puede ser una buena opción cuando los horarios no coinciden. También valoramos la importancia de mantener una comunicación constante, aunque sea breve, para evitar malentendidos y mantenernos alineados.
+
+En conjunto, aprendimos que la confianza y la responsabilidad compartida son claves para que un equipo funcione bien. Más allá de los problemas iniciales, logramos adaptarnos, cumplir con los objetivos y sacar aprendizajes que sin duda nos van a servir en futuros proyectos.
