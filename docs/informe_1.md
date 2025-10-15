@@ -133,7 +133,7 @@ Se utilizaron los siguientes métodos:
 
 * **Encuesta:** aplicada a potenciales usuarios para recopilar datos cuantitativos sobre hábitos, preferencias y expectativas respecto al uso del sistema.
   * [Análisis de la encuesta](assets/Resultado%20de%20encuestas%20Presentacion.pdf)
-  * [Respuestas de la encuesta](/docs/assets/Respuestas%20de%20la%20encuesta.pdf)
+  * [Respuestas de la encuesta](/docs/assets/Resultados%20de%20la%20encuesta.pdf)
 
 * **Entrevista:** realizada a un usuario con conocimiento en el dominio, con el fin de obtener información cualitativa más profunda sobre sus necesidades, frustraciones y criterios de uso.
 
