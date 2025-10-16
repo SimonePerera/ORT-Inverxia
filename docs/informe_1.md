@@ -133,13 +133,13 @@ Se utilizaron los siguientes métodos:
 
 * **Entrevista:** realizada a un usuario con conocimiento en el dominio, con el fin de obtener información cualitativa más profunda sobre sus necesidades, frustraciones y criterios de uso.
 
-  * [Transcripcion Entrevista Nicolas Weisz](/assets/Entrevista%20a%20Nicolas%20Weisz.pdf)
-  * [Resumen entrevista Nicolas Weisz](/assets/Resumen%20de%20entrevista%20a%20Nicolas%20Weisz.pdf)
+  * [Transcripcion Entrevista Nicolas Weisz](assets/Entrevista%20a%20Nicolas%20Weisz.pdf)
+  * [Resumen entrevista Nicolas Weisz](assets/Resumen%20de%20entrevista%20a%20Nicolas%20Weisz.pdf)
 
 * **Segunda Entrevista:** realizada a un usuario con conocimiento en el area de la contaduria y trabajo con clientes, con el fin de obtener de su experiecia con dichos clientes información cualitativa más profunda sobre las necesidades, frustraciones y criterios de uso de las personas con poco o ningun conocimento en inversiones .
 
-  * [Transcripcion Entrevista a Contador](/assets/Entrevista%20Contador.pdf)
-  * [Resumen entrevista con Contador](/assets/Resumen%20de%20entrevista%20a%20Contador.pdf)
+  * [Transcripcion Entrevista a Contador](assets/Entrevista%20Contador.pdf)
+  * [Resumen entrevista con Contador](assets/Resumen%20de%20entrevista%20a%20Contador.pdf)
 
 
 * **Análisis de GUI (Ingeniería Reversa):** se analizaron plataformas similares existentes (particularmente Binance) para identificar buenas prácticas, características valoradas y aspectos mejorables en la experiencia de usuario y en las funcionalidades principales.
@@ -165,7 +165,7 @@ El conjunto de **Requisitos Funcionales (RF)** y **Requisitos No Funcionales (RN
 ## User Stories & Use Cases
 
 Al igual que en la sección anterior, las **User Stories (US)** y **Use Cases (UC)** fueron definidos en un archivo excel al que le corresponde un ID por hoja de cálculo.
-[US & UC](/docs/assets/USE%20CASE.xlsx)
+[US & UC](/docs/assets/USE%20CASES.xlsx)
 
 ---
 
