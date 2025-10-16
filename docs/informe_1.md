@@ -164,8 +164,9 @@ El conjunto de **Requisitos Funcionales (RF)** y **Requisitos No Funcionales (RN
 
 ## User Stories & Use Cases
 
-Al igual que en la sección anterior, las **User Stories (US)** y **Use Cases (UC)** fueron definidos en un archivo excel al que le corresponde un ID por hoja de cálculo.
-[US & UC](/docs/assets/USE%20CASES.xlsx)
+Al igual que en la sección anterior, los **Use Cases (UC)** fueron definidos en un archivo excel al que le corresponde un ID por hoja de cálculo y  las **User Stories (US)** en un pdf.
+[Use Cases](/docs/assets/USE%20CASES.xlsx)
+[User Stories](/docs/assets/User%20Stories.pdf)
 
 ---
 
@@ -295,15 +296,11 @@ El taller nos permitió confirmar la adecuación general de los requerimientos y
 ---
 
 ## Descripción del Trabajo Individual
-*[Planilla de horarios](/assets/)
 
-* Detallar el trabajo de cada integrante:
+Decidimos utilizar una planilla de Excel para registrar y detallar las tareas realizadas, junto con el tiempo empleado en cada una
 
-  * Fechas
-  * Actividades realizadas
-  * Participantes
-  * Cantidad de horas invertidas
-* Incluir un cuadro o tabla con el resumen por persona (horas totales, tareas clave).
+* [Reporte de Actividades y horarios](/docs/assets/Reporte%20de%20actividades%20y%20horarios.xlsx)
+
 
 ---
 
