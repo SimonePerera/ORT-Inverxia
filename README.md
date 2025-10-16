@@ -25,6 +25,18 @@ La documentación completa del proyecto se encuentra en la carpeta `docs`.
 - `package.json`: Archivo de configuración de **npm**, que gestiona dependencias y scripts.
 - `eslint.config.js`: **Configuración de ESLint** para mantener un código limpio y consistente.
 
+* [Estrategia de branches](/docs/informe_1.md/#estrategia-de-branches)
+
+---
+
+## Participantes
+
+| Nombre | N. Estudiante |
+| :--- | :--- |
+| Austín Gonzatto | 277693 |
+| Felix Guldenstern | 173765 |
+| Simone Perera | 343095 |
+
 ---
 
 ## 🔗 Recursos adicionales
