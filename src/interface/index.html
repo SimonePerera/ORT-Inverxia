@@ -24,6 +24,31 @@
         <button id="toggleSaldo" class="btn btn-outline-secondary btn-sm">Ocultar saldo</button>
       </div>
     </section>
+    <!-- SECCIÓN CARTERA -->
+    <section aria-labelledby="carteraHeading" class="mb-5">
+      <h2 id="carteraHeading" class="fs-4">Mi Cartera</h2>
+      <p class="text-muted">Resumen de los activos que poseés actualmente.</p>
+
+      <table class="table table-bordered align-middle" id="tablaCartera">
+        <thead class="table-secondary">
+          <tr>
+            <th scope="col">Símbolo</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col" class="text-end">Precio (USD)</th>
+            <th scope="col" class="text-end">Valor Total (USD)</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyCartera">
+          <!-- Se llena dinámicamente desde main.js -->
+        </tbody>
+        <tfoot class="table-light">
+          <tr>
+            <th colspan="3" class="text-end">Valor total de la cartera:</th>
+            <th id="valorCartera" class="text-end">$0.00</th>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
 
     <!-- SECCIÓN OPERACIONES -->
     <section aria-labelledby="operacionesHeading" class="mb-5">
@@ -40,6 +65,12 @@
         <div class="col-md-4">
           <label for="montoOperacion" class="form-label">Monto</label>
           <input type="number" id="montoOperacion" class="form-control" min="1" required>
+        </div>
+        <div class="col-md-4" id="grupoBanco" style="display:none;">
+          <label for="bancoDestino" class="form-label">Banco destino</label>
+          <select id="bancoDestino" class="form-select">
+            <option value="">Seleccione un banco</option>
+          </select>
         </div>
         <div class="col-md-4 d-flex align-items-end">
           <button type="submit" class="btn btn-success w-100">Ejecutar</button>
