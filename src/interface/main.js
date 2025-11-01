@@ -1,66 +1,124 @@
-import { Country } from "../domain/country.js";
-import { CountryList } from "../domain/countrylist.js";
+// src/interface/main.js
 
-const btnAdd = document.getElementById("btn-add");
-const inpName = document.getElementById("inp-name");
-const inpCapital = document.getElementById("inp-capital");
+import { Cuenta } from "../domain/entities/account.js";
+import { Activo } from "../domain/entities/asset.js";
+import { ExchangeService } from "../domain/services/exchangeService.js";
+import { BankService } from "../domain/services/bankService.js";
+import { SimulationService } from "../domain/services/simulationService.js";
+import { AlertService } from "../domain/services/alertService.js";
 
-const mainCountryList = new CountryList();
+// ------------------
+// CONSTANTES GLOBALES
+// ------------------
+const SALDO_INICIAL = 1000;
+const PRECIO_ACTIVO = 150;
+const SALDO_DESTINO = 500;
+const SIMBOLO_ACTIVO = "AAPL";
+const NOMBRE_ACTIVO = "Apple Inc.";
+const SIMBOLO_OCULTO = "••••••";
 
-btnAdd.addEventListener("click", () => {
-  const newCountry = new Country(inpName.value);
-  const countriesErrorContainer = document.getElementById(
-    "add-countries-error",
+// ------------------
+// INSTANCIAS PRINCIPALES
+// ------------------
+const CUENTA = new Cuenta("Cuenta Principal", SALDO_INICIAL);
+const ACTIVO_DEMO = new Activo(SIMBOLO_ACTIVO, NOMBRE_ACTIVO, PRECIO_ACTIVO);
+
+// ------------------
+// ELEMENTOS DEL DOM
+// ------------------
+const SALDO_VALOR = document.getElementById("saldoValor");
+const BOTON_TOGGLE_SALDO = document.getElementById("toggleSaldo");
+let saldoVisible = true;
+
+const FORM_OPERACION = document.getElementById("formOperacion");
+const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
+const FORM_SIMULACION = document.getElementById("formSimulacion");
+const RESULTADO_SIMULACION = document.getElementById("resultadoSimulacion");
+
+// ------------------
+// FUNCIONES AUXILIARES
+// ------------------
+function actualizarSaldo() {
+  SALDO_VALOR.textContent = saldoVisible
+    ? CUENTA.getSaldoReal().toFixed(2)
+    : SIMBOLO_OCULTO;
+}
+
+function mostrarResultado(mensaje, tipo) {
+  RESULTADO_OPERACION.textContent = mensaje;
+  RESULTADO_OPERACION.classList.remove(
+    "alert-success",
+    "alert-danger",
+    "visually-hidden",
   );
-  const countriesError = document.getElementById("add-countries-error-msg");
+  RESULTADO_OPERACION.classList.add(tipo);
+  actualizarSaldo();
+}
 
-  newCountry.setCapital(inpCapital.value);
+function ejecutarOperacion(tipo, monto) {
+  const alerta = AlertService.verificarSaldo(CUENTA, monto);
+  if (alerta) throw new Error(alerta);
+
+  if (tipo === "compra") {
+    ExchangeService.comprarActivo(CUENTA, ACTIVO_DEMO, monto);
+    mostrarResultado(
+      `Compra realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`,
+      "alert-success",
+    );
+  } else if (tipo === "venta") {
+    ExchangeService.venderActivo(CUENTA, ACTIVO_DEMO, monto);
+    mostrarResultado(
+      `Venta realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`,
+      "alert-success",
+    );
+  } else if (tipo === "transferencia") {
+    const DESTINO = new Cuenta("Cuenta Destino", SALDO_DESTINO);
+    BankService.transferir(CUENTA, DESTINO, monto);
+    mostrarResultado(
+      `Transferencia exitosa. Saldo actual: $${CUENTA.getSaldoReal().toFixed(2)}.`,
+      "alert-success",
+    );
+  }
+}
+
+// ------------------
+// EVENTOS
+// ------------------
+
+// Mostrar / ocultar saldo
+BOTON_TOGGLE_SALDO.addEventListener("click", () => {
+  saldoVisible = !saldoVisible;
+  actualizarSaldo();
+  BOTON_TOGGLE_SALDO.textContent = saldoVisible
+    ? "Ocultar saldo"
+    : "Mostrar saldo";
+});
+
+// Ejecución de operaciones
+FORM_OPERACION.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const tipo = document.getElementById("tipoOperacion").value;
+  const monto = parseFloat(document.getElementById("montoOperacion").value);
+
   try {
-    mainCountryList.add(newCountry);
-    clearInputs();
-    countriesErrorContainer.classList.add("d-none");
-    loadCountryList(newCountry);
-    appendAlert(`${newCountry.getNombre()} agregado correctamente!`, "success");
-  } catch (error) {
-    countriesErrorContainer.classList.remove("d-none");
-    countriesError.innerText = error;
+    ejecutarOperacion(tipo, monto);
+  } catch (err) {
+    mostrarResultado(err.message, "alert-danger");
   }
 });
 
-function clearInputs() {
-  inpName.value = "";
-  inpCapital.value = "";
-}
+// Simulador
+FORM_SIMULACION.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const monto = parseFloat(document.getElementById("montoSimulacion").value);
+  const variacion = parseFloat(document.getElementById("variacion").value);
 
-function loadCountryList(newCountry) {
-  const countriesList = document.getElementById("countries-list");
-  const countriesContainer = document.getElementById("countries");
-  const emptyList = document.getElementById("empty-list");
+  const resultado = SimulationService.simularInversion(
+    ACTIVO_DEMO,
+    monto,
+    variacion,
+  );
 
-  emptyList.classList.add("d-none");
-  countriesContainer.classList.remove("d-none");
-  let li = document.createElement("li");
-  li.classList.add("list-group-item");
-  li.innerText = newCountry.toString();
-  countriesList.appendChild(li);
-}
-
-inpCapital.addEventListener("keypress", function (event) {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    btnAdd.click();
-  }
+  RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
+  RESULTADO_SIMULACION.classList.remove("visually-hidden");
 });
-
-const alertPlaceholder = document.getElementById("alerts");
-const appendAlert = (message, type) => {
-  const wrapper = document.createElement("div");
-  wrapper.innerHTML = [
-    `<div class="alert alert-${type} alert-dismissible pe-4" role="alert">`,
-    `   <div>${message}</div>`,
-    '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
-    "</div>",
-  ].join("");
-
-  alertPlaceholder.append(wrapper);
-};
