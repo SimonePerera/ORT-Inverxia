@@ -10,7 +10,7 @@ import { AlertService } from "../domain/services/alertService.js";
 // ------------------
 // CONSTANTES GLOBALES
 // ------------------
-const SALDO_INICIAL = 1000;
+const SALDO_INICIAL = 10000;
 const SALDO_DESTINO = 500;
 const SIMBOLO_OCULTO = "••••••";
 
@@ -23,8 +23,9 @@ const CUENTA = new Cuenta("Cuenta Principal", SALDO_INICIAL);
 const ACTIVOS = [
   new Activo("AAPL", "Apple Inc.", 150),
   new Activo("TSLA", "Tesla Motors", 250),
-  new Activo("AMZN", "Amazon", 130),
+  new Activo("AMZN", "Amazon", 13),
   new Activo("GOOG", "Alphabet Inc.", 180),
+  new Activo("MC", "MichisCorp Inc.", 35),
   new Activo("MSFT", "Microsoft", 210),
 ];
 const ACTIVO_POR_DEFECTO = ACTIVOS[0];
@@ -65,18 +66,12 @@ const VALOR_CARTERA = document.getElementById("valorCartera");
 // FUNCIONES AUXILIARES
 // ------------------
 function actualizarSaldo() {
-  SALDO_VALOR.textContent = saldoVisible
-    ? CUENTA.getSaldoReal().toFixed(2)
-    : SIMBOLO_OCULTO;
+  SALDO_VALOR.textContent = saldoVisible ? CUENTA.getSaldoReal().toFixed(2) : SIMBOLO_OCULTO;
 }
 
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
-  RESULTADO_OPERACION.classList.remove(
-    "alert-success",
-    "alert-danger",
-    "visually-hidden",
-  );
+  RESULTADO_OPERACION.classList.remove("alert-success", "alert-danger", "visually-hidden");
   RESULTADO_OPERACION.classList.add(tipo);
   actualizarSaldo();
 }
@@ -121,8 +116,11 @@ function renderizarActivos() {
       <td>${activo.getNombre()}</td>
       <td class="text-end">$${activo.getPrecio().toFixed(2)}</td>
       <td class="text-center">
-        <button class="btn btn-sm btn-success me-2" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
-        <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
+        <div class="d-flex justify-content-center align-items-center gap-2">
+          <input type="number" min="1" value="1" class="form-control form-control-sm w-25 text-center" data-simbolo="${activo.getSimbolo()}">
+          <button class="btn btn-sm btn-success" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
+          <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
+        </div>
       </td>
     `;
     T_BODY_ACTIVOS.appendChild(fila);
@@ -141,26 +139,30 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
   const simbolo = boton.dataset.simbolo;
   const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
 
+  // Encontrar el input asociado en la misma fila
+  const fila = boton.closest("tr");
+  const inputCantidad = fila.querySelector(`input[data-simbolo="${simbolo}"]`);
+  const cantidad = parseFloat(inputCantidad.value);
+
+  if (Number.isNaN(cantidad) || cantidad <= 0) {
+    mostrarResultado("Debe ingresar una cantidad válida.", "alert-danger");
+    return;
+  }
+
   try {
+    const montoTotal = cantidad * activoSeleccionado.getPrecio();
+
     if (accion === "compra") {
-      ExchangeService.comprarActivo(
-        CUENTA,
-        activoSeleccionado,
-        activoSeleccionado.getPrecio(),
-      );
+      ExchangeService.comprarActivo(CUENTA, activoSeleccionado, montoTotal);
       mostrarResultado(
-        `Compraste 1 unidad de ${activoSeleccionado.getSimbolo()} por $${activoSeleccionado.getPrecio().toFixed(2)}.`,
+        `Compraste ${cantidad} unidad(es) de ${activoSeleccionado.getSimbolo()} por $${montoTotal.toFixed(2)}.`,
         "alert-success",
       );
       renderizarCartera();
     } else if (accion === "venta") {
-      ExchangeService.venderActivo(
-        CUENTA,
-        activoSeleccionado,
-        activoSeleccionado.getPrecio(),
-      );
+      ExchangeService.venderActivo(CUENTA, activoSeleccionado, montoTotal);
       mostrarResultado(
-        `Vendiste 1 unidad de ${activoSeleccionado.getSimbolo()} por $${activoSeleccionado.getPrecio().toFixed(2)}.`,
+        `Vendiste ${cantidad} unidad(es) de ${activoSeleccionado.getSimbolo()} por $${montoTotal.toFixed(2)}.`,
         "alert-success",
       );
       renderizarCartera();
@@ -169,6 +171,7 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
     mostrarResultado(err.message, "alert-danger");
   }
 });
+
 
 // ------------------
 // LISTA DE BANCOS LOCALES
@@ -195,24 +198,15 @@ function ejecutarOperacion(tipo, monto) {
 
   if (tipo === "compra") {
     ExchangeService.comprarActivo(CUENTA, ACTIVO_POR_DEFECTO, monto);
-    mostrarResultado(
-      `Compra realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`,
-      "alert-success",
-    );
+    mostrarResultado(`Compra realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`, "alert-success");
   } else if (tipo === "venta") {
     ExchangeService.venderActivo(CUENTA, ACTIVO_POR_DEFECTO, monto);
-    mostrarResultado(
-      `Venta realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`,
-      "alert-success",
-    );
+    mostrarResultado(`Venta realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`, "alert-success");
   } else if (tipo === "transferencia") {
     const codigoBanco = SELECT_BANCO.value;
-    const bancoDestino = BANCOS_LOCALES.find(
-      (b) => b.getCodigo() === codigoBanco,
-    );
+    const bancoDestino = BANCOS_LOCALES.find((b) => b.getCodigo() === codigoBanco);
 
-    if (!bancoDestino)
-      throw new Error("Debe seleccionar un banco destino válido.");
+    if (!bancoDestino) throw new Error("Debe seleccionar un banco destino válido.");
 
     const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
     mostrarResultado(mensaje, "alert-success");
@@ -223,9 +217,7 @@ function ejecutarOperacion(tipo, monto) {
 BOTON_TOGGLE_SALDO.addEventListener("click", () => {
   saldoVisible = !saldoVisible;
   actualizarSaldo();
-  BOTON_TOGGLE_SALDO.textContent = saldoVisible
-    ? "Ocultar saldo"
-    : "Mostrar saldo";
+  BOTON_TOGGLE_SALDO.textContent = saldoVisible ? "Ocultar saldo" : "Mostrar saldo";
 });
 
 // Ejecución de operaciones
@@ -248,11 +240,7 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
   const monto = parseFloat(document.getElementById("montoSimulacion").value);
   const variacion = parseFloat(document.getElementById("variacion").value);
 
-  const resultado = SimulationService.simularInversion(
-    ACTIVO_POR_DEFECTO,
-    monto,
-    variacion,
-  );
+  const resultado = SimulationService.simularInversion(ACTIVO_POR_DEFECTO, monto, variacion);
 
   RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
   RESULTADO_SIMULACION.classList.remove("visually-hidden");

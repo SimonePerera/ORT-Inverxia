@@ -13,3 +13,18 @@
   bottom: 0;
   right: 20px;
 }
+
+/* Estilos generales de la plataforma */
+body {
+  background-color: #f8f9fa;
+}
+
+/* Ajuste visual para inputs numéricos activos tabla*/
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 1;
+}
+
+/* alineación del texto dentro del campo numérico */
+input[type="number"] {
+  text-align: center;
+}
