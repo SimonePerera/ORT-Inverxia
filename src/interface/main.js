@@ -21,7 +21,9 @@ const CUENTA = new Cuenta("Cuenta Principal", SALDO_INICIAL);
 
 // LISTA DE ACTIVOS DISPONIBLES
 const ACTIVOS = [
+  new Activo("USDT", "Dólar Americano", 42),
   new Activo("AAPL", "Apple Inc.", 150),
+  new Activo("AU", "Oro", 1250),
   new Activo("TSLA", "Tesla Motors", 250),
   new Activo("AMZN", "Amazon", 130),
   new Activo("GOOG", "Alphabet Inc.", 180),
@@ -53,6 +55,8 @@ const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
 const FORM_SIMULACION = document.getElementById("formSimulacion");
 const RESULTADO_SIMULACION = document.getElementById("resultadoSimulacion");
 
+const SELECT_TIPO = document.getElementById("tipoOperacion");
+const SELECT_ACTIVO = document.getElementById("activoOperacion");
 const SELECT_BANCO = document.getElementById("bancoDestino");
 const GRUPO_BANCO = document.getElementById("grupoBanco");
 
@@ -73,12 +77,18 @@ let operacionPendiente = null;
 // FUNCIONES AUXILIARES
 // ------------------
 function actualizarSaldo() {
-  SALDO_VALOR.textContent = saldoVisible ? CUENTA.getSaldoReal().toFixed(2) : SIMBOLO_OCULTO;
+  SALDO_VALOR.textContent = saldoVisible
+    ? CUENTA.getSaldoReal().toFixed(2)
+    : SIMBOLO_OCULTO;
 }
 
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
-  RESULTADO_OPERACION.classList.remove("alert-success", "alert-danger", "visually-hidden");
+  RESULTADO_OPERACION.classList.remove(
+    "alert-success",
+    "alert-danger",
+    "visually-hidden"
+  );
   RESULTADO_OPERACION.classList.add(tipo);
   actualizarSaldo();
 }
@@ -124,9 +134,15 @@ function renderizarActivos() {
       <td class="text-end">$${activo.getPrecio().toFixed(2)}</td>
       <td class="text-center">
         <div class="d-flex justify-content-center align-items-center gap-2">
-          <input type="number" min="1" value="1" class="form-control form-control-sm w-25 text-center" data-simbolo="${activo.getSimbolo()}">
-          <button class="btn btn-sm btn-success" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
-          <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
+          <input type="number" min="1" value="1"
+            class="form-control form-control-sm w-25 text-center"
+            data-simbolo="${activo.getSimbolo()}">
+          <button class="btn btn-sm btn-success"
+            data-accion="compra"
+            data-simbolo="${activo.getSimbolo()}">Comprar</button>
+          <button class="btn btn-sm btn-danger"
+            data-accion="venta"
+            data-simbolo="${activo.getSimbolo()}">Vender</button>
         </div>
       </td>
     `;
@@ -134,11 +150,8 @@ function renderizarActivos() {
   });
 }
 
-renderizarActivos();
-renderizarCartera();
-
 // ------------------
-// LISTA DE BANCOS LOCALES
+// LLENAR SELECTS
 // ------------------
 BANCOS_LOCALES.forEach((banco) => {
   const option = document.createElement("option");
@@ -146,7 +159,7 @@ BANCOS_LOCALES.forEach((banco) => {
   option.textContent = banco.getNombre();
   SELECT_BANCO.appendChild(option);
 });
-const SELECT_ACTIVO = document.getElementById("activoOperacion");
+
 ACTIVOS.forEach((activo) => {
   const option = document.createElement("option");
   option.value = activo.getSimbolo();
@@ -154,22 +167,50 @@ ACTIVOS.forEach((activo) => {
   SELECT_ACTIVO.appendChild(option);
 });
 
-// Mostrar/ocultar selector según tipo de operación
-document.getElementById("tipoOperacion").addEventListener("change", (e) => {
+// ------------------
+// COMPORTAMIENTO DE FORMULARIO
+// ------------------
+SELECT_TIPO.addEventListener("change", (e) => {
   const tipo = e.target.value;
   GRUPO_BANCO.style.display = tipo === "transferencia" ? "block" : "none";
 });
 
+// Si se elige "transferencia", bloquear activo a USDT
+SELECT_TIPO.addEventListener("change", () => {
+  const tipo = SELECT_TIPO.value;
+  if (tipo === "transferencia") {
+    SELECT_ACTIVO.value = "USDT";
+    SELECT_ACTIVO.disabled = true;
+  } else {
+    SELECT_ACTIVO.disabled = false;
+  }
+});
+
 // ------------------
-// FUNCIONES DE PRESENTACIÓN
+// FUNCIONES DE PRESENTACIÓN (para el modal)
 // ------------------
-function generarMensajeOperacion({ tipo, activo, cantidad, monto, precioUnitario, comisionPorcentaje }) {
+function generarMensajeOperacion({
+  tipo,
+  activo,
+  cantidad,
+  monto,
+  precioUnitario,
+  comisionPorcentaje,
+}) {
   const comisionMonto = monto * comisionPorcentaje;
-  const total = tipo === "compra" ? monto + comisionMonto : tipo === "venta" ? monto - comisionMonto : monto + comisionMonto;
+  const total =
+    tipo === "compra"
+      ? monto + comisionMonto
+      : tipo === "venta"
+      ? monto - comisionMonto
+      : monto + comisionMonto;
 
-  const descripcionActivo = activo && activo.getSimbolo ? `${activo.getSimbolo()} (${activo.getNombre()})` : "-";
+  const descripcionActivo =
+    activo && activo.getSimbolo
+      ? `${activo.getSimbolo()} (${activo.getNombre()})`
+      : "-";
 
-  const texto = `
+  return `
     <strong>Tipo:</strong> ${tipo.toUpperCase()}<br>
     ${activo ? `<strong>Activo:</strong> ${descripcionActivo}<br>` : ""}
     ${cantidad ? `<strong>Cantidad:</strong> ${cantidad}<br>` : ""}
@@ -178,11 +219,10 @@ function generarMensajeOperacion({ tipo, activo, cantidad, monto, precioUnitario
     <strong>Comisión (${(comisionPorcentaje * 100).toFixed(1)}%):</strong> $${comisionMonto.toFixed(2)}<br>
     <strong>Total ${tipo === "venta" ? "a recibir" : "a pagar"}:</strong> $${total.toFixed(2)}
   `;
-
-  return texto;
 }
+
 // ------------------
-// EVENTOS DE MERCADO
+// EVENTOS DE MERCADO (botones de compra/venta)
 // ------------------
 T_BODY_ACTIVOS.addEventListener("click", (e) => {
   const boton = e.target.closest("button");
@@ -202,6 +242,7 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
   }
 
   const montoTotal = cantidad * activoSeleccionado.getPrecio();
+  const comisionPorcentaje = accion === "compra" ? 0.02 : 0.01;
 
   operacionPendiente = {
     tipo: accion,
@@ -210,7 +251,6 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
     cantidad,
   };
 
-  let comisionPorcentaje = accion === "compra" ? 0.02 : 0.01;
   MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
     tipo: accion,
     activo: activoSeleccionado,
@@ -223,28 +263,20 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
 });
 
 // ------------------
-// FORMULARIO DE OPERACIONES (compra/venta/transferencia)
+// FORMULARIO DE OPERACIONES (transferencia)
 // ------------------
 FORM_OPERACION.addEventListener("submit", (e) => {
   e.preventDefault();
-
-  const tipo = document.getElementById("tipoOperacion").value;
+  const tipo = SELECT_TIPO.value;
   const monto = parseFloat(document.getElementById("montoOperacion").value);
-  const simboloActivo = document.getElementById("activoOperacion").value;
+  const simboloActivo = SELECT_ACTIVO.value;
 
   if (Number.isNaN(monto) || monto <= 0) {
     mostrarResultado("Monto inválido.", "alert-danger");
     return;
   }
 
-  if ((tipo === "compra" || tipo === "venta") && !simboloActivo) {
-    mostrarResultado("Debe seleccionar un activo para operar.", "alert-danger");
-    return;
-  }
-
   const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simboloActivo);
-
-  // Calcular comisión según tipo
   let comisionPorcentaje = 0;
   if (tipo === "compra") comisionPorcentaje = 0.02;
   else if (tipo === "venta") comisionPorcentaje = 0.01;
@@ -252,7 +284,6 @@ FORM_OPERACION.addEventListener("submit", (e) => {
 
   operacionPendiente = { tipo, monto, activo: activoSeleccionado, comisionPorcentaje };
 
-  // Mostrar mensaje detallado en modal
   MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
     tipo,
     activo: activoSeleccionado,
@@ -262,7 +293,6 @@ FORM_OPERACION.addEventListener("submit", (e) => {
   });
   MODAL.show();
 });
-
 
 // ------------------
 // CONFIRMAR TRANSACCIÓN (desde el modal)
@@ -301,7 +331,9 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 BOTON_TOGGLE_SALDO.addEventListener("click", () => {
   saldoVisible = !saldoVisible;
   actualizarSaldo();
-  BOTON_TOGGLE_SALDO.textContent = saldoVisible ? "Ocultar saldo" : "Mostrar saldo";
+  BOTON_TOGGLE_SALDO.textContent = saldoVisible
+    ? "Ocultar saldo"
+    : "Mostrar saldo";
 });
 
 // ------------------
@@ -312,13 +344,19 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
   const monto = parseFloat(document.getElementById("montoSimulacion").value);
   const variacion = parseFloat(document.getElementById("variacion").value);
 
-  const resultado = SimulationService.simularInversion(ACTIVO_POR_DEFECTO, monto, variacion);
+  const resultado = SimulationService.simularInversion(
+    ACTIVO_POR_DEFECTO,
+    monto,
+    variacion
+  );
 
   RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
   RESULTADO_SIMULACION.classList.remove("visually-hidden");
 });
 
-// Asegurarse de que el DOM esté cargado antes de renderizar
+// ------------------
+// INICIALIZACIÓN DE UI
+// ------------------
 function initUI() {
   renderizarActivos();
   renderizarCartera();
