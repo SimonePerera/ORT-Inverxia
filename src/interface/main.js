@@ -21,8 +21,15 @@ const SIMBOLO_OCULTO = "••••••";
 // INSTANCIAS PRINCIPALES
 // ------------------
 const CUENTA = new Cuenta("Cuenta Principal", SALDO_INICIAL);
-const ACTIVO_DEMO = new Activo(SIMBOLO_ACTIVO, NOMBRE_ACTIVO, PRECIO_ACTIVO);
-
+// LISTA DE ACTIVOS DISPONIBLES el formato es (SIMBOLO_ACTIVO, NOMBRE_ACTIVO, PRECIO_ACTIVO)
+const ACTIVOS = [
+  new Activo("AAPL", "Apple Inc.", 150),
+  new Activo("TSLA", "Tesla Motors", 250),
+  new Activo("AMZN", "Amazon", 130),
+  new Activo("GOOG", "Alphabet Inc.", 180),
+  new Activo("MSFT", "Microsoft", 210),
+];
+const ACTIVO_POR_DEFECTO = ACTIVOS[0];
 // ------------------
 // ELEMENTOS DEL DOM
 // ------------------
@@ -60,13 +67,13 @@ function ejecutarOperacion(tipo, monto) {
   if (alerta) throw new Error(alerta);
 
   if (tipo === "compra") {
-    ExchangeService.comprarActivo(CUENTA, ACTIVO_DEMO, monto);
+    ExchangeService.comprarActivo(CUENTA, ACTIVO_POR_DEFECTO, monto);
     mostrarResultado(
       `Compra realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`,
       "alert-success",
     );
   } else if (tipo === "venta") {
-    ExchangeService.venderActivo(CUENTA, ACTIVO_DEMO, monto);
+    ExchangeService.venderActivo(CUENTA, ACTIVO_POR_DEFECTO, monto);
     mostrarResultado(
       `Venta realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`,
       "alert-success",
@@ -114,11 +121,64 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
   const variacion = parseFloat(document.getElementById("variacion").value);
 
   const resultado = SimulationService.simularInversion(
-    ACTIVO_DEMO,
+    ACTIVO_POR_DEFECTO,
     monto,
     variacion,
   );
 
   RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
   RESULTADO_SIMULACION.classList.remove("visually-hidden");
+});
+
+// ------------------
+// MERCADO DE ACTIVOS
+// ------------------
+const T_BODY_ACTIVOS = document.getElementById("tbodyActivos");
+
+function renderizarActivos() {
+  T_BODY_ACTIVOS.innerHTML = "";
+
+  ACTIVOS.forEach((activo) => {
+    const fila = document.createElement("tr");
+    fila.innerHTML = `
+      <td>${activo.getSimbolo()}</td>
+      <td>${activo.getNombre()}</td>
+      <td class="text-end">$${activo.getPrecio().toFixed(2)}</td>
+      <td class="text-center">
+        <button class="btn btn-sm btn-success me-2" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
+        <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
+      </td>
+    `;
+    T_BODY_ACTIVOS.appendChild(fila);
+  });
+}
+
+renderizarActivos();
+
+// Delegación de eventos sobre la tabla
+T_BODY_ACTIVOS.addEventListener("click", (e) => {
+  const boton = e.target.closest("button");
+  if (!boton) return;
+
+  const accion = boton.dataset.accion;
+  const simbolo = boton.dataset.simbolo;
+  const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
+
+  try {
+    if (accion === "compra") {
+      ExchangeService.comprarActivo(CUENTA, activoSeleccionado, activoSeleccionado.getPrecio());
+      mostrarResultado(
+        `Compraste 1 unidad de ${activoSeleccionado.getSimbolo()} por $${activoSeleccionado.getPrecio().toFixed(2)}.`,
+        "alert-success",
+      );
+    } else if (accion === "venta") {
+      ExchangeService.venderActivo(CUENTA, activoSeleccionado, activoSeleccionado.getPrecio());
+      mostrarResultado(
+        `Vendiste 1 unidad de ${activoSeleccionado.getSimbolo()} por $${activoSeleccionado.getPrecio().toFixed(2)}.`,
+        "alert-success",
+      );
+    }
+  } catch (err) {
+    mostrarResultado(err.message, "alert-danger");
+  }
 });
