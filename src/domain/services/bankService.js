@@ -10,11 +10,19 @@ export class BankService {
    * Transfiere fondos desde una cuenta a un banco local.
    * Aplica una comisión y devuelve un mensaje con el detalle.
    */
-  static transferir(origen, destinoBanco, monto, comision = COMISION_TRANSFERENCIA_POR_DEFECTO) {
-    if (!(origen instanceof Cuenta)) throw new Error("Cuenta de origen inválida.");
-    if (!(destinoBanco instanceof Banco)) throw new Error("Banco destino inválido.");
+  static transferir(
+    origen,
+    destinoBanco,
+    monto,
+    comision = COMISION_TRANSFERENCIA_POR_DEFECTO,
+  ) {
+    if (!(origen instanceof Cuenta))
+      throw new Error("Cuenta de origen inválida.");
+    if (!(destinoBanco instanceof Banco))
+      throw new Error("Banco destino inválido.");
     if (monto <= 0 || Number.isNaN(monto)) throw new Error("Monto inválido.");
-    if (comision < 0 || comision > 0.5) throw new Error("Comisión fuera de rango.");
+    if (comision < 0 || comision > 0.5)
+      throw new Error("Comisión fuera de rango.");
 
     const totalConComision = monto * (1 + comision);
 
@@ -28,9 +36,7 @@ export class BankService {
 
     const mensaje = `Transferencia de $${monto.toFixed(
       2,
-    )} enviada al banco ${destinoBanco.getNombre()} (Cuenta ${
-      destinoBanco.getCuentaReceptora()
-    }). Comisión aplicada: ${(comision * 100).toFixed(1)}% ($${(
+    )} enviada al banco ${destinoBanco.getNombre()} (Cuenta ${destinoBanco.getCuentaReceptora()}). Comisión aplicada: ${(comision * 100).toFixed(1)}% ($${(
       monto * comision
     ).toFixed(2)}).`;
 

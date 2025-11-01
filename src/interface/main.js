@@ -1,17 +1,17 @@
 // src/interface/main.js
+/* global bootstrap */
 import { Cuenta } from "../domain/entities/account.js";
 import { Activo } from "../domain/entities/asset.js";
 import { Banco } from "../domain/entities/bank.js";
 import { ExchangeService } from "../domain/services/exchangeService.js";
 import { BankService } from "../domain/services/bankService.js";
 import { SimulationService } from "../domain/services/simulationService.js";
-import { AlertService } from "../domain/services/alertService.js";
+//import { AlertService } from "../domain/services/alertService.js";
 
 // ------------------
 // CONSTANTES GLOBALES
 // ------------------
 const SALDO_INICIAL = 10000;
-const SALDO_DESTINO = 500;
 const SIMBOLO_OCULTO = "••••••";
 
 // ------------------
@@ -87,7 +87,7 @@ function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.classList.remove(
     "alert-success",
     "alert-danger",
-    "visually-hidden"
+    "visually-hidden",
   );
   RESULTADO_OPERACION.classList.add(tipo);
   actualizarSaldo();
@@ -151,7 +151,6 @@ function renderizarActivos() {
   });
 }
 
-
 // ------------------
 // LLENAR SELECTS
 // ------------------
@@ -204,8 +203,8 @@ function generarMensajeOperacion({
     tipo === "compra"
       ? monto + comisionMonto
       : tipo === "venta"
-      ? monto - comisionMonto
-      : monto + comisionMonto;
+        ? monto - comisionMonto
+        : monto + comisionMonto;
 
   const descripcionActivo =
     activo && activo.getSimbolo
@@ -278,13 +277,20 @@ FORM_OPERACION.addEventListener("submit", (e) => {
     return;
   }
 
-  const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simboloActivo);
+  const activoSeleccionado = ACTIVOS.find(
+    (a) => a.getSimbolo() === simboloActivo,
+  );
   let comisionPorcentaje = 0;
   if (tipo === "compra") comisionPorcentaje = 0.02;
   else if (tipo === "venta") comisionPorcentaje = 0.01;
   else if (tipo === "transferencia") comisionPorcentaje = 0.015;
 
-  operacionPendiente = { tipo, monto, activo: activoSeleccionado, comisionPorcentaje };
+  operacionPendiente = {
+    tipo,
+    monto,
+    activo: activoSeleccionado,
+    comisionPorcentaje,
+  };
 
   MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
     tipo,
@@ -306,14 +312,23 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
   try {
     if (tipo === "compra") {
       ExchangeService.comprarActivo(CUENTA, activo, monto);
-      mostrarResultado(`Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
+      mostrarResultado(
+        `Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+        "alert-success",
+      );
     } else if (tipo === "venta") {
       ExchangeService.venderActivo(CUENTA, activo, monto);
-      mostrarResultado(`Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
+      mostrarResultado(
+        `Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+        "alert-success",
+      );
     } else if (tipo === "transferencia") {
       const codigoBanco = SELECT_BANCO.value;
-      const bancoDestino = BANCOS_LOCALES.find((b) => b.getCodigo() === codigoBanco);
-      if (!bancoDestino) throw new Error("Debe seleccionar un banco destino válido.");
+      const bancoDestino = BANCOS_LOCALES.find(
+        (b) => b.getCodigo() === codigoBanco,
+      );
+      if (!bancoDestino)
+        throw new Error("Debe seleccionar un banco destino válido.");
       const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
       mostrarResultado(mensaje, "alert-success");
     }
@@ -349,7 +364,7 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
   const resultado = SimulationService.simularInversion(
     ACTIVO_POR_DEFECTO,
     monto,
-    variacion
+    variacion,
   );
 
   RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
@@ -376,13 +391,42 @@ if (document.readyState === "loading") {
 const CONTENEDOR_NOTICIAS = document.getElementById("contenedorNoticias");
 
 const NOTICIAS = [
-  { texto: "Apple sube un 2.1% tras anunciar nuevos chips M4.", icono: "bi-arrow-up-right-circle", color: "text-success" },
-  { texto: "Bitcoin supera los USD 70.000 impulsado por demanda institucional.", icono: "bi-currency-bitcoin", color: "text-warning" },
-  { texto: "La Reserva Federal mantiene las tasas sin cambios.", icono: "bi-bank2", color: "text-primary" },
-  { texto: "El petróleo Brent cae a 79 USD tras exceso de oferta.", icono: "bi-droplet", color: "text-danger" },
-  { texto: "NASDAQ cierra su mejor trimestre desde 2020.", icono: "bi-graph-up-arrow", color: "text-success" },
-  { texto: "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.", icono: "bi-cpu", color: "text-info" },
-  { texto: "El oro retrocede ligeramente ante el fortalecimiento del dólar.", icono: "bi-cash-coin", color: "text-warning" }
+  {
+    texto: "Apple sube un 2.1% tras anunciar nuevos chips M4.",
+    icono: "bi-arrow-up-right-circle",
+    color: "text-success",
+  },
+  {
+    texto: "Bitcoin supera los USD 70.000 impulsado por demanda institucional.",
+    icono: "bi-currency-bitcoin",
+    color: "text-warning",
+  },
+  {
+    texto: "La Reserva Federal mantiene las tasas sin cambios.",
+    icono: "bi-bank2",
+    color: "text-primary",
+  },
+  {
+    texto: "El petróleo Brent cae a 79 USD tras exceso de oferta.",
+    icono: "bi-droplet",
+    color: "text-danger",
+  },
+  {
+    texto: "NASDAQ cierra su mejor trimestre desde 2020.",
+    icono: "bi-graph-up-arrow",
+    color: "text-success",
+  },
+  {
+    texto:
+      "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.",
+    icono: "bi-cpu",
+    color: "text-info",
+  },
+  {
+    texto: "El oro retrocede ligeramente ante el fortalecimiento del dólar.",
+    icono: "bi-cash-coin",
+    color: "text-warning",
+  },
 ];
 
 let indiceNoticia = 0;

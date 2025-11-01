@@ -10,7 +10,9 @@
 .navbar .nav-link {
   color: rgba(255, 255, 255, 0.85) !important;
   font-weight: 500;
-  transition: color 0.2s ease-in-out, text-decoration 0.2s;
+  transition:
+    color 0.2s ease-in-out,
+    text-decoration 0.2s;
 }
 
 .navbar .nav-link:hover,
@@ -83,4 +85,16 @@ html {
 
 #contenedorNoticias p {
   transition: opacity 0.5s ease-in-out;
+}
+
+/* --- Animación suave del modal --- */
+.modal.fade .modal-dialog {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.35s ease-out;
+}
+
+.modal.show .modal-dialog {
+  transform: translateY(0);
+  opacity: 1;
 }

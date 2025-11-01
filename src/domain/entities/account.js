@@ -26,12 +26,14 @@ export class Cuenta {
   }
 
   depositar(monto) {
-    if (monto <= 0 || Number.isNaN(monto)) throw new Error("El monto debe ser positivo.");
+    if (monto <= 0 || Number.isNaN(monto))
+      throw new Error("El monto debe ser positivo.");
     this.#saldo += monto;
   }
 
   retirar(monto) {
-    if (monto <= 0 || Number.isNaN(monto)) throw new Error("El monto debe ser positivo.");
+    if (monto <= 0 || Number.isNaN(monto))
+      throw new Error("El monto debe ser positivo.");
     if (monto > this.#saldo) throw new Error("Saldo insuficiente.");
     this.#saldo -= monto;
   }
@@ -42,17 +44,20 @@ export class Cuenta {
 
   // ------------ WALLET ------------
   agregarActivo(activo, cantidad) {
-    if (cantidad <= 0 || Number.isNaN(cantidad)) throw new Error("Cantidad inválida.");
+    if (cantidad <= 0 || Number.isNaN(cantidad))
+      throw new Error("Cantidad inválida.");
     const simbolo = activo.getSimbolo();
     const actual = this.#cartera.get(simbolo) ?? 0;
     this.#cartera.set(simbolo, actual + cantidad);
   }
 
   quitarActivo(activo, cantidad) {
-    if (cantidad <= 0 || Number.isNaN(cantidad)) throw new Error("Cantidad inválida.");
+    if (cantidad <= 0 || Number.isNaN(cantidad))
+      throw new Error("Cantidad inválida.");
     const simbolo = activo.getSimbolo();
     const actual = this.#cartera.get(simbolo) ?? 0;
-    if (cantidad > actual) throw new Error(`No tenés suficientes unidades de ${simbolo}.`);
+    if (cantidad > actual)
+      throw new Error(`No tenés suficientes unidades de ${simbolo}.`);
     const nuevo = actual - cantidad;
     if (nuevo === 0) this.#cartera.delete(simbolo);
     else this.#cartera.set(simbolo, nuevo);
