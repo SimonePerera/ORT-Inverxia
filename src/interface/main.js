@@ -369,3 +369,37 @@ if (document.readyState === "loading") {
 } else {
   initUI();
 }
+
+// ------------------
+// NOTICIAS DEL MERCADO (simulado)
+// ------------------
+const CONTENEDOR_NOTICIAS = document.getElementById("contenedorNoticias");
+
+const NOTICIAS = [
+  { texto: "Apple sube un 2.1% tras anunciar nuevos chips M4.", icono: "bi-arrow-up-right-circle", color: "text-success" },
+  { texto: "Bitcoin supera los USD 70.000 impulsado por demanda institucional.", icono: "bi-currency-bitcoin", color: "text-warning" },
+  { texto: "La Reserva Federal mantiene las tasas sin cambios.", icono: "bi-bank2", color: "text-primary" },
+  { texto: "El petróleo Brent cae a 79 USD tras exceso de oferta.", icono: "bi-droplet", color: "text-danger" },
+  { texto: "NASDAQ cierra su mejor trimestre desde 2020.", icono: "bi-graph-up-arrow", color: "text-success" },
+  { texto: "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.", icono: "bi-cpu", color: "text-info" },
+  { texto: "El oro retrocede ligeramente ante el fortalecimiento del dólar.", icono: "bi-cash-coin", color: "text-warning" }
+];
+
+let indiceNoticia = 0;
+
+function mostrarNoticiaActual() {
+  const noticia = NOTICIAS[indiceNoticia];
+  CONTENEDOR_NOTICIAS.innerHTML = `
+    <p class="mb-0">
+      <i class="bi ${noticia.icono} ${noticia.color}"></i>
+      <span class="ms-2">${noticia.texto}</span>
+    </p>
+  `;
+  indiceNoticia = (indiceNoticia + 1) % NOTICIAS.length;
+}
+
+// Mostrar la primera al cargar
+mostrarNoticiaActual();
+
+// Cambiar cada 5 segundos
+setInterval(mostrarNoticiaActual, 5000);

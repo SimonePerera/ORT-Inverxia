@@ -80,3 +80,7 @@ html {
 #formOperacion input {
   border-radius: 0.6rem;
 }
+
+#contenedorNoticias p {
+  transition: opacity 0.5s ease-in-out;
+}
