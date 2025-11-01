@@ -134,21 +134,23 @@ function renderizarActivos() {
       <td class="text-end">$${activo.getPrecio().toFixed(2)}</td>
       <td class="text-center">
         <div class="d-flex justify-content-center align-items-center gap-2">
-          <input type="number" min="1" value="1"
+          <input 
+            type="number" 
+            min="1" 
+            value="1" 
             class="form-control form-control-sm w-25 text-center"
-            data-simbolo="${activo.getSimbolo()}">
-          <button class="btn btn-sm btn-success"
-            data-accion="compra"
-            data-simbolo="${activo.getSimbolo()}">Comprar</button>
-          <button class="btn btn-sm btn-danger"
-            data-accion="venta"
-            data-simbolo="${activo.getSimbolo()}">Vender</button>
+            data-simbolo="${activo.getSimbolo()}"
+            aria-label="Cantidad a operar para ${activo.getNombre()}"
+          >
+          <button class="btn btn-sm btn-success" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
+          <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
         </div>
       </td>
     `;
     T_BODY_ACTIVOS.appendChild(fila);
   });
 }
+
 
 // ------------------
 // LLENAR SELECTS

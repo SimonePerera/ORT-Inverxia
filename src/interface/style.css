@@ -1,30 +1,82 @@
+/* -------------------------------------- */
+/* NAVBAR PRINCIPAL                       */
+/* -------------------------------------- */
 .navbar {
   margin-bottom: 40px;
-  background-color: rgba(237, 237, 237, 0.95);
+  background-color: #004b9a !important; /* Azul oscuro: mejor contraste */
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
 }
 
-#add-countries-image {
-  width: 100%;
-  height: 100%;
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out, text-decoration 0.2s;
 }
 
-.error-container {
-  position: absolute;
-  bottom: 0;
-  right: 20px;
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #ffffff !important;
+  text-decoration: underline;
 }
 
-/* Estilos generales de la plataforma */
+.navbar .navbar-brand {
+  color: #ececec !important;
+  font-weight: 600;
+}
+
+.navbar-text {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* -------------------------------------- */
+/* ESTILOS GENERALES                      */
+/* -------------------------------------- */
 body {
-  background-color: #f8f9fa;
+  background-color: #c3bfa5;
 }
 
-/* Ajuste visual para inputs numéricos activos tabla*/
+/* -------------------------------------- */
+/* TARJETAS Y FORMULARIOS                 */
+/* -------------------------------------- */
+.card {
+  border-radius: 1.2rem;
+  border: 1px solid rgba(13, 110, 253, 0.25);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+#formOperacion select,
+#formOperacion input {
+  border-radius: 0.6rem;
+}
+
+/* Asegura visibilidad del control numérico */
 input[type="number"]::-webkit-inner-spin-button {
   opacity: 1;
 }
 
-/* alineación del texto dentro del campo numérico */
-input[type="number"] {
-  text-align: center;
+/* -------------------------------------- */
+/* ACCESIBILIDAD Y USABILIDAD             */
+/* -------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ESTILO DE CARDS            */
+.card {
+  border-radius: 1rem;
+  overflow: hidden; /* fuerza que el header respete el radio */
+  border: 1px solid rgba(13, 110, 253, 0.25);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+/* Asegura que el header siga el borde superior curvo */
+.card-header {
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+/* Y los inputs del formulario de operaciones también se ven más suaves */
+#formOperacion select,
+#formOperacion input {
+  border-radius: 0.6rem;
 }
