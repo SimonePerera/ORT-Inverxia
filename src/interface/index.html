@@ -10,20 +10,28 @@
 </head>
 
 <body class="bg-light">
+  <!-- HEADER -->
   <header class="bg-primary text-white text-center py-3">
     <h1 class="fs-3">Plataforma de Intercambio</h1>
     <p class="mb-0">Simulación y gestión de activos financieros</p>
   </header>
 
+  <!-- MAIN -->
   <main class="container my-4">
+
     <!-- SECCIÓN SALDOS -->
     <section aria-labelledby="saldoHeading" class="mb-5">
       <h2 id="saldoHeading" class="fs-4">Mis Saldos</h2>
       <div class="d-flex align-items-center gap-3">
-        <p id="saldoTexto" class="fs-5 fw-semibold">Saldo disponible: $<span id="saldoValor">10000</span></p>
-        <button id="toggleSaldo" class="btn btn-outline-secondary btn-sm">Ocultar saldo</button>
+        <p id="saldoTexto" class="fs-5 fw-semibold">
+          Saldo disponible: $<span id="saldoValor">10000</span>
+        </p>
+        <button id="toggleSaldo" class="btn btn-outline-secondary btn-sm">
+          Ocultar saldo
+        </button>
       </div>
     </section>
+
     <!-- SECCIÓN CARTERA -->
     <section aria-labelledby="carteraHeading" class="mb-5">
       <h2 id="carteraHeading" class="fs-4">Mi Cartera</h2>
@@ -62,22 +70,29 @@
             <option value="transferencia">Transferencia</option>
           </select>
         </div>
+
         <div class="col-md-4">
           <label for="montoOperacion" class="form-label">Monto</label>
           <input type="number" id="montoOperacion" class="form-control" min="1" required>
         </div>
+
         <div class="col-md-4" id="grupoBanco" style="display:none;">
           <label for="bancoDestino" class="form-label">Banco destino</label>
           <select id="bancoDestino" class="form-select">
             <option value="">Seleccione un banco</option>
           </select>
         </div>
+
         <div class="col-md-4 d-flex align-items-end">
-          <button type="submit" class="btn btn-success w-100">Ejecutar</button>
+          <button type="submit" class="btn btn-success w-100">
+            Ejecutar
+          </button>
         </div>
       </form>
       <div id="resultadoOperacion" class="alert mt-3 visually-hidden" role="alert"></div>
     </section>
+
+    <!-- SECCIÓN MERCADO DE ACTIVOS -->
     <section aria-labelledby="mercadoHeading" class="mb-5">
       <h2 id="mercadoHeading" class="fs-4">Mercado de Activos</h2>
       <p class="text-muted">Seleccioná un activo para invertir o vender.</p>
@@ -96,6 +111,7 @@
         </tbody>
       </table>
     </section>
+
     <!-- SECCIÓN SIMULADOR -->
     <section aria-labelledby="simuladorHeading">
       <h2 id="simuladorHeading" class="fs-4">Simulación de Inversión</h2>
@@ -104,27 +120,65 @@
           <label for="montoSimulacion" class="form-label">Monto</label>
           <input type="number" id="montoSimulacion" class="form-control" min="1" required>
         </div>
+
         <div class="col-md-4">
           <label for="variacion" class="form-label">Variación (%)</label>
           <input type="number" id="variacion" class="form-control" required>
         </div>
+
         <div class="col-md-4 d-flex align-items-end">
-          <button type="submit" class="btn btn-info w-100">Simular</button>
+          <button type="submit" class="btn btn-info w-100">
+            Simular
+          </button>
         </div>
       </form>
+
       <div id="resultadoSimulacion" class="alert alert-secondary mt-3 visually-hidden" role="status"></div>
     </section>
+
   </main>
+
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3 mt-5" role="contentinfo">
     <div class="container">
-      <p class="mb-1">© 2025 Plataforma de Intercambio de Activos Financieros</p>
+      <p class="mb-1">
+        © 2025 Plataforma de Intercambio de Activos Financieros
+      </p>
       <p class="mb-0 small">
         Proyecto académico – Universidad ORT Uruguay<br>
         Desarrollado por: F. Guldenstern, G. Gonzatto y M. Perera
       </p>
     </div>
   </footer>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title" id="modalConfirmacionLabel">
+            Confirmar transacción
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="modalMensaje">
+          ¿Está seguro de que desea realizar esta operación?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-primary" id="btnConfirmarOperacion">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS de Bootstrap y aplicación -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 

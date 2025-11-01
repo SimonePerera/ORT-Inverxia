@@ -7,6 +7,7 @@ import { BankService } from "../domain/services/bankService.js";
 import { SimulationService } from "../domain/services/simulationService.js";
 import { AlertService } from "../domain/services/alertService.js";
 
+
 // ------------------
 // CONSTANTES GLOBALES
 // ------------------
@@ -23,9 +24,8 @@ const CUENTA = new Cuenta("Cuenta Principal", SALDO_INICIAL);
 const ACTIVOS = [
   new Activo("AAPL", "Apple Inc.", 150),
   new Activo("TSLA", "Tesla Motors", 250),
-  new Activo("AMZN", "Amazon", 13),
+  new Activo("AMZN", "Amazon", 130),
   new Activo("GOOG", "Alphabet Inc.", 180),
-  new Activo("MC", "MichisCorp Inc.", 35),
   new Activo("MSFT", "Microsoft", 210),
 ];
 const ACTIVO_POR_DEFECTO = ACTIVOS[0];
@@ -53,25 +53,38 @@ const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
 const FORM_SIMULACION = document.getElementById("formSimulacion");
 const RESULTADO_SIMULACION = document.getElementById("resultadoSimulacion");
 
-// Select y grupo de bancos
 const SELECT_BANCO = document.getElementById("bancoDestino");
 const GRUPO_BANCO = document.getElementById("grupoBanco");
 
-// Tablas
 const T_BODY_ACTIVOS = document.getElementById("tbodyActivos");
 const T_BODY_CARTERA = document.getElementById("tbodyCartera");
 const VALOR_CARTERA = document.getElementById("valorCartera");
 
 // ------------------
+// MODAL DE CONFIRMACIÓN
+// ------------------
+const MODAL_ELEMENTO = document.getElementById("modalConfirmacion");
+const MODAL_MENSAJE = document.getElementById("modalMensaje");
+const BOTON_CONFIRMAR = document.getElementById("btnConfirmarOperacion");
+const MODAL = new bootstrap.Modal(MODAL_ELEMENTO);
+let operacionPendiente = null;
+
+// ------------------
 // FUNCIONES AUXILIARES
 // ------------------
 function actualizarSaldo() {
-  SALDO_VALOR.textContent = saldoVisible ? CUENTA.getSaldoReal().toFixed(2) : SIMBOLO_OCULTO;
+  SALDO_VALOR.textContent = saldoVisible
+    ? CUENTA.getSaldoReal().toFixed(2)
+    : SIMBOLO_OCULTO;
 }
 
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
-  RESULTADO_OPERACION.classList.remove("alert-success", "alert-danger", "visually-hidden");
+  RESULTADO_OPERACION.classList.remove(
+    "alert-success",
+    "alert-danger",
+    "visually-hidden",
+  );
   RESULTADO_OPERACION.classList.add(tipo);
   actualizarSaldo();
 }
@@ -101,6 +114,9 @@ function renderizarCartera() {
   });
 
   VALOR_CARTERA.textContent = `$${total.toFixed(2)}`;
+  
+
+
 }
 
 // ------------------
@@ -130,49 +146,6 @@ function renderizarActivos() {
 renderizarActivos();
 renderizarCartera();
 
-// Delegación de eventos sobre la tabla de activos
-T_BODY_ACTIVOS.addEventListener("click", (e) => {
-  const boton = e.target.closest("button");
-  if (!boton) return;
-
-  const accion = boton.dataset.accion;
-  const simbolo = boton.dataset.simbolo;
-  const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
-
-  // Encontrar el input asociado en la misma fila
-  const fila = boton.closest("tr");
-  const inputCantidad = fila.querySelector(`input[data-simbolo="${simbolo}"]`);
-  const cantidad = parseFloat(inputCantidad.value);
-
-  if (Number.isNaN(cantidad) || cantidad <= 0) {
-    mostrarResultado("Debe ingresar una cantidad válida.", "alert-danger");
-    return;
-  }
-
-  try {
-    const montoTotal = cantidad * activoSeleccionado.getPrecio();
-
-    if (accion === "compra") {
-      ExchangeService.comprarActivo(CUENTA, activoSeleccionado, montoTotal);
-      mostrarResultado(
-        `Compraste ${cantidad} unidad(es) de ${activoSeleccionado.getSimbolo()} por $${montoTotal.toFixed(2)}.`,
-        "alert-success",
-      );
-      renderizarCartera();
-    } else if (accion === "venta") {
-      ExchangeService.venderActivo(CUENTA, activoSeleccionado, montoTotal);
-      mostrarResultado(
-        `Vendiste ${cantidad} unidad(es) de ${activoSeleccionado.getSimbolo()} por $${montoTotal.toFixed(2)}.`,
-        "alert-success",
-      );
-      renderizarCartera();
-    }
-  } catch (err) {
-    mostrarResultado(err.message, "alert-danger");
-  }
-});
-
-
 // ------------------
 // LISTA DE BANCOS LOCALES
 // ------------------
@@ -190,58 +163,133 @@ document.getElementById("tipoOperacion").addEventListener("change", (e) => {
 });
 
 // ------------------
-// OPERACIONES Y SIMULADOR
+// EVENTOS DE MERCADO
 // ------------------
-function ejecutarOperacion(tipo, monto) {
-  const alerta = AlertService.verificarSaldo(CUENTA, monto);
-  if (alerta) throw new Error(alerta);
+T_BODY_ACTIVOS.addEventListener("click", (e) => {
+  const boton = e.target.closest("button");
+  if (!boton) return;
 
-  if (tipo === "compra") {
-    ExchangeService.comprarActivo(CUENTA, ACTIVO_POR_DEFECTO, monto);
-    mostrarResultado(`Compra realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`, "alert-success");
-  } else if (tipo === "venta") {
-    ExchangeService.venderActivo(CUENTA, ACTIVO_POR_DEFECTO, monto);
-    mostrarResultado(`Venta realizada con éxito. Nuevo saldo: $${CUENTA.getSaldoReal().toFixed(2)}.`, "alert-success");
-  } else if (tipo === "transferencia") {
-    const codigoBanco = SELECT_BANCO.value;
-    const bancoDestino = BANCOS_LOCALES.find((b) => b.getCodigo() === codigoBanco);
+  const accion = boton.dataset.accion;
+  const simbolo = boton.dataset.simbolo;
+  const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
 
-    if (!bancoDestino) throw new Error("Debe seleccionar un banco destino válido.");
+  const fila = boton.closest("tr");
+  const inputCantidad = fila.querySelector(`input[data-simbolo="${simbolo}"]`);
+  const cantidad = parseFloat(inputCantidad.value);
 
-    const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
-    mostrarResultado(mensaje, "alert-success");
+  if (Number.isNaN(cantidad) || cantidad <= 0) {
+    mostrarResultado("Debe ingresar una cantidad válida.", "alert-danger");
+    return;
   }
-}
 
-// Mostrar / ocultar saldo
-BOTON_TOGGLE_SALDO.addEventListener("click", () => {
-  saldoVisible = !saldoVisible;
-  actualizarSaldo();
-  BOTON_TOGGLE_SALDO.textContent = saldoVisible ? "Ocultar saldo" : "Mostrar saldo";
+  const montoTotal = cantidad * activoSeleccionado.getPrecio();
+
+  operacionPendiente = {
+    tipo: accion,
+    monto: montoTotal,
+    activo: activoSeleccionado,
+    cantidad,
+  };
+
+  MODAL_MENSAJE.textContent = `¿Desea confirmar la ${accion} de ${cantidad} unidad(es) de ${activoSeleccionado.getSimbolo()} por $${montoTotal.toFixed(2)}?`;
+  MODAL.show();
 });
 
-// Ejecución de operaciones
+// ------------------
+// FORMULARIO DE OPERACIONES (compra/venta/transferencia)
+// ------------------
 FORM_OPERACION.addEventListener("submit", (e) => {
   e.preventDefault();
   const tipo = document.getElementById("tipoOperacion").value;
   const monto = parseFloat(document.getElementById("montoOperacion").value);
 
+  if (Number.isNaN(monto) || monto <= 0) {
+    mostrarResultado("Monto inválido.", "alert-danger");
+    return;
+  }
+
+  operacionPendiente = { tipo, monto };
+  MODAL_MENSAJE.textContent = `¿Desea confirmar la ${tipo} por $${monto.toFixed(2)}?`;
+  MODAL.show();
+});
+
+// ------------------
+// CONFIRMAR TRANSACCIÓN (desde el modal)
+// ------------------
+BOTON_CONFIRMAR.addEventListener("click", () => {
+  if (!operacionPendiente) return;
+  const { tipo, monto, activo, cantidad } = operacionPendiente;
+
   try {
-    ejecutarOperacion(tipo, monto);
+    if (tipo === "compra") {
+      ExchangeService.comprarActivo(CUENTA, activo, monto);
+      mostrarResultado(
+        `Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+        "alert-success",
+      );
+    } else if (tipo === "venta") {
+      ExchangeService.venderActivo(CUENTA, activo, monto);
+      mostrarResultado(
+        `Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+        "alert-success",
+      );
+    } else if (tipo === "transferencia") {
+      const codigoBanco = SELECT_BANCO.value;
+      const bancoDestino = BANCOS_LOCALES.find(
+        (b) => b.getCodigo() === codigoBanco,
+      );
+      if (!bancoDestino)
+        throw new Error("Debe seleccionar un banco destino válido.");
+      const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
+      mostrarResultado(mensaje, "alert-success");
+    }
+
     renderizarCartera();
+    MODAL.hide();
+    operacionPendiente = null;
   } catch (err) {
     mostrarResultado(err.message, "alert-danger");
+    MODAL.hide();
   }
 });
 
-// Simulador
+// ------------------
+// MOSTRAR / OCULTAR SALDO
+// ------------------
+BOTON_TOGGLE_SALDO.addEventListener("click", () => {
+  saldoVisible = !saldoVisible;
+  actualizarSaldo();
+  BOTON_TOGGLE_SALDO.textContent = saldoVisible
+    ? "Ocultar saldo"
+    : "Mostrar saldo";
+});
+
+// ------------------
+// SIMULADOR DE INVERSIÓN
+// ------------------
 FORM_SIMULACION.addEventListener("submit", (e) => {
   e.preventDefault();
   const monto = parseFloat(document.getElementById("montoSimulacion").value);
   const variacion = parseFloat(document.getElementById("variacion").value);
 
-  const resultado = SimulationService.simularInversion(ACTIVO_POR_DEFECTO, monto, variacion);
+  const resultado = SimulationService.simularInversion(
+    ACTIVO_POR_DEFECTO,
+    monto,
+    variacion,
+  );
 
   RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
   RESULTADO_SIMULACION.classList.remove("visually-hidden");
 });
+
+// Asegurarse de que el DOM esté cargado antes de renderizar
+function initUI() {
+  renderizarActivos();
+  renderizarCartera();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initUI);
+} else {
+  initUI();
+}
