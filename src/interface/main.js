@@ -13,7 +13,7 @@ import { SimulationService } from "../domain/services/simulationService.js";
 // ------------------
 const SALDO_INICIAL = 10000;
 const SIMBOLO_OCULTO = "••••••";
-
+const SIMBOLO_OCULTO_CARTERA = "•••";
 // ------------------
 // INSTANCIAS PRINCIPALES
 // ------------------
@@ -47,8 +47,13 @@ const BANCOS_LOCALES = [
 // ELEMENTOS DEL DOM
 // ------------------
 const SALDO_VALOR = document.getElementById("saldoValor");
+
 const BOTON_TOGGLE_SALDO = document.getElementById("toggleSaldo");
+const BOTON_TOGGLE_MONTO = document.getElementById("toggleMonto");
+
 let saldoVisible = true;
+let montoVisible = true;
+
 
 const FORM_OPERACION = document.getElementById("formOperacion");
 const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
@@ -74,14 +79,39 @@ const MODAL = new bootstrap.Modal(MODAL_ELEMENTO);
 let operacionPendiente = null;
 
 // ------------------
-// FUNCIONES AUXILIARES
-// ------------------
+// FUNCIONES AUXILIARES// ------------------
 function actualizarSaldo() {
   SALDO_VALOR.textContent = saldoVisible
     ? CUENTA.getSaldoReal().toFixed(2)
     : SIMBOLO_OCULTO;
 }
+function actualizarMonto() {
+  montoVisible ? 
+  renderizarCartera() 
+  : ocultarColumnasCartera();
+}
 
+function ocultarColumnasCartera() {
+  const cartera = CUENTA.obtenerCartera();
+  T_BODY_CARTERA.innerHTML = "";
+
+
+  cartera.forEach((cantidad, simbolo) => {
+    const activo = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
+    const valorUnitario = activo ? activo.getPrecio() : 0;
+
+    const fila = document.createElement("tr");
+    fila.innerHTML = `
+      <td>${simbolo}</td>
+      <td>${SIMBOLO_OCULTO_CARTERA}</td>
+      <td class="text-end">$${valorUnitario.toFixed(2)}</td>
+      <td class="text-end">$${SIMBOLO_OCULTO_CARTERA}</td>
+    `;
+    T_BODY_CARTERA.appendChild(fila);
+  });
+
+  VALOR_CARTERA.textContent = `$${SIMBOLO_OCULTO}`;
+}
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
   RESULTADO_OPERACION.classList.remove(
@@ -353,6 +383,16 @@ BOTON_TOGGLE_SALDO.addEventListener("click", () => {
     : "Mostrar saldo";
 });
 
+// ------------------
+// MOSTRAR / OCULTAR MONTO CARTERA
+// ------------------
+BOTON_TOGGLE_MONTO.addEventListener("click", () => {
+  montoVisible = !montoVisible;
+  actualizarMonto();
+  BOTON_TOGGLE_MONTO.textContent = montoVisible
+    ? "Ocultar Montos"
+    : "Mostrar Montos";
+});
 // ------------------
 // SIMULADOR DE INVERSIÓN
 // ------------------
