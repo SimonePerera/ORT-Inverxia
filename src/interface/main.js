@@ -1,11 +1,11 @@
 // src/interface/main.js
 /* global bootstrap */
-import { Cuenta } from "../domain/entities/account.js";
-import { Activo } from "../domain/entities/asset.js";
-import { Banco } from "../domain/entities/bank.js";
-import { ExchangeService } from "../domain/services/exchangeService.js";
-import { BankService } from "../domain/services/bankService.js";
-import { SimulationService } from "../domain/services/simulationService.js";
+import { Cuenta } from "/domain/entities/account.js";
+import { Activo } from "/domain/entities/asset.js";
+import { Banco } from "/domain/entities/bank.js";
+import { ExchangeService } from "/domain/services/exchangeService.js";
+import { BankService } from "/domain/services/bankService.js";
+import { SimulationService } from "/domain/services/simulationService.js";
 //import { AlertService } from "../domain/services/alertService.js";
 
 // ------------------
@@ -384,6 +384,11 @@ if (document.readyState === "loading") {
 } else {
   initUI();
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  [...tooltipTriggerList].forEach(el => new bootstrap.Tooltip(el));
+});
 
 // ------------------
 // NOTICIAS DEL MERCADO (simulado)

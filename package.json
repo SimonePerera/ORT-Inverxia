@@ -2,13 +2,14 @@
   "name": "proyecto",
   "version": "1.0.0",
   "description": "Proyecto FIS",
-  "main": "country.js",
+  "main": "src/server.js",
   "type": "module",
   "scripts": {
     "lint": "eslint . --fix",
     "format": "prettier . --write",
     "pretest": "npm run format && npm run lint",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "dev": "nodemon src/server.mjs"
   },
   "author": "",
   "license": "ISC",
