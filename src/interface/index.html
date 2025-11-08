@@ -242,7 +242,7 @@
         </div>
       </section>
 
-      <!-- SECCIÓN MERCADO DE ACTIVOS -->
+<!-- SECCIÓN MERCADO DE ACTIVOS -->
       <section aria-labelledby="mercadoHeading" class="mb-5">
         <div class="card shadow-sm border-0">
           <div class="card-header bg-primary text-white">
@@ -277,66 +277,135 @@
 
       <!-- SECCIÓN SIMULADOR -->
       <section aria-labelledby="simuladorHeading" class="mb-5">
-        <div class="card shadow-sm border-0">
-          <div class="card-header bg-primary text-white">
-            <h2 id="simuladorHeading" class="fs-4 mb-0">
-              Simulación de Inversión
-            </h2>
-          </div>
-          <div class="card-body">
-            <p class="text-muted mb-3">
-              Ingresá un monto y una variación porcentual para estimar el
-              resultado de una inversión simulada.
-            </p>
+  <div class="card shadow-sm border-0">
+    <!-- header card -->
+    <div class="card-header bg-primary text-white">
+      <h2 id="simuladorHeading" class="fs-4 mb-0">Simulación de Inversión</h2>
+    </div>
 
-            <form id="formSimulacion" class="row g-3">
-              <div class="col-md-4">
-                <label for="montoSimulacion" class="form-label"
-                  >Monto (USD)</label
-                >
-                <input
-                  type="number"
-                  id="montoSimulacion"
-                  class="form-control"
-                  min="1"
-                  required
-                  aria-describedby="ayudaMontoSimulacion"
-                />
-                <div id="ayudaMontoSimulacion" class="form-text">
-                  Es el dinero que invertirías.
-                </div>
-              </div>
-              <div class="col-md-4">
-                <label for="variacion" class="form-label">Variación (%)</label>
-                <input
-                  type="number"
-                  id="variacion"
-                  class="form-control"
-                  required
-                  aria-describedby="ayudaVariacion"
-                />
-                <div id="ayudaVariacion" class="form-text">
-                  Porcentaje estimado de ganancia o pérdida.
-                </div>
-              </div>
-              <div class="col-md-4 align-items-center">
-                <button
-                  type="submit"
-                  class="btn simularButton w-100 "
-                >
-                  Simular
-                </button>
-              </div>
-            </form>
+    <!-- body card -->
+    <div class="card-body">
+      <!-- help -->
+      <p class="text-muted mb-3">
+        Ingresá los datos para estimar tus <strong>ganancias</strong> con capitalización y depósitos periódicos.
+      </p>
 
-            <div
-              id="resultadoSimulacion"
-              class="alert alert-secondary mt-4 visually-hidden"
-              role="status"
-            ></div>
+      <!-- form -->
+      <form id="formGanancias" class="row g-3" novalidate>
+        
+        <!-- Activo -->
+        <div class="col-md-6">
+          <label for="activoSimulador" class="form-label">Activo</label>
+          <div class="input-group">
+            <select id="activoSimulador" class="form-select" aria-label="Frecuencia de depósito">
+              <option value="">Seleccione un activo</option>
+              <!-- Se llena dinámicamente -->
+            </select>
           </div>
+          <div id="ayudaDepositos" class="form-text">Monto y frecuencia de los aportes periódicos.</div>
         </div>
+
+        <!-- Monto inicial -->
+        <div class="col-md-6">
+          <label for="initialAmount" class="form-label">Monto inicial</label>
+          <div class="input-group">
+            <span class="input-group-text"></span>
+            <input
+              type="number"
+              class="form-control"
+              id="initialAmount"
+              min="0"
+              step="0.01"
+              placeholder="1"
+              required
+              aria-describedby="ayudaInitialAmount"
+            />
+          </div>
+          <div id="ayudaInitialAmount" class="form-text">Capital con el que empezás.</div>
+        </div>
+
+        <!-- APR -->
+        <div class="col-md-6">
+          <label for="apr" class="form-label">Tasa anual</label>
+          <div class="input-group">
+            <span class="input-group-text"></span>
+            <input
+              type="number"
+              class="form-control"
+              id="apr"
+              min="0"
+              step="0.01"
+              placeholder="20"
+              required
+              aria-describedby="ayudaApr"
+            />
+            <span class="input-group-text">%</span>
+          </div>
+          <div id="ayudaApr" class="form-text">Tasa de interés anual estimada.</div>
+        </div>
+
+        <!-- Compounding/Capitalización -->
+        <div class="col-md-6">
+          <label for="compounding" class="form-label">Capitalización</label>
+          <select id="compounding" class="form-select" required aria-describedby="ayudaCompounding">
+            <option value="daily" selected>Diaria</option>
+            <option value="monthly">Mensual</option>
+            <option value="yearly">Anual</option>
+          </select>
+          <div id="ayudaCompounding" class="form-text">Frecuencia de reinversión de intereses.</div>
+        </div>
+
+        <!-- Período -->
+        <div class="col-md-6">
+          <label for="periodYears" class="form-label">Período</label>
+          <div class="input-group">
+            <span class="input-group-text"></span>
+            <input
+              type="number"
+              class="form-control"
+              id="periodYears"
+              min="1"
+              step="1"
+              placeholder="32"
+              required
+              aria-describedby="ayudaPeriodo"
+            />
+            <span class="input-group-text">Año(s)</span>
+          </div>
+          <div id="ayudaPeriodo" class="form-text">Duración total de la inversión.</div>
+        </div>
+
+        <!-- Botón -->
+        <div class="col-md-6 align-self-end">
+          <button type="submit" class="btn btn-primary w-100">Calcular</button>
+        </div>
+      </form>
+
+      <!-- Resultados -->
+      <section class="card p-3 mt-4 border-0 bg-light">
+        <h3 class="h5 mb-3">Resultados</h3>
+        <ul class="list-unstyled mb-0" aria-live="polite">
+          <li class="mb-1">
+            <strong>Interés acumulados:</strong>
+            <span id="rInteres">2 012.93 USDT</span>
+          </li>
+<!--          <li class="mb-1">
+            <strong>Depósitos:</strong>
+            <span id="rDepositos">32 USDT</span>
+          </li>-->
+          <li class="mb-1">
+            <strong>Importe inicial:</strong>
+            <span id="rImporte">1 USDT</span>
+          </li>
+        </ul>
       </section>
+
+      <!-- área de estado opcional (para mensajes) -->
+      <div id="estadoCalculo" class="visually-hidden" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
     </main>
 
     <!-- FOOTER -->

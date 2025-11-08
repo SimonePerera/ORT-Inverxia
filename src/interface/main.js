@@ -57,8 +57,17 @@ let montoVisible = true;
 
 const FORM_OPERACION = document.getElementById("formOperacion");
 const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
-const FORM_SIMULACION = document.getElementById("formSimulacion");
-const RESULTADO_SIMULACION = document.getElementById("resultadoSimulacion");
+//SP
+const FORM_SIMULACION = document.getElementById("formGanancias"); // id real en index.html
+const SELECT_SIMULADORACT = document.getElementById("activoSimulador");
+const INPUT_INITIAL = document.getElementById("initialAmount");
+const INPUT_APR = document.getElementById("apr");
+const SELECT_COMPOUND = document.getElementById("compounding");
+const INPUT_YEARS = document.getElementById("periodYears");
+const R_INTERES = document.getElementById("rInteres");
+const R_DEPOSITOS = document.getElementById("rDepositos");
+const R_IMPORTE = document.getElementById("rImporte");
+const ESTADO_CALCULO = document.getElementById("estadoCalculo");
 
 const SELECT_TIPO = document.getElementById("tipoOperacion");
 const SELECT_ACTIVO = document.getElementById("activoOperacion");
@@ -197,6 +206,16 @@ ACTIVOS.forEach((activo) => {
   option.textContent = `${activo.getSimbolo()} - ${activo.getNombre()}`;
   SELECT_ACTIVO.appendChild(option);
 });
+
+//sp
+SELECT_SIMULADORACT.innerHTML = '<option value="">Seleccione un activo</option>';
+ACTIVOS.forEach((activo) => {
+  const option = document.createElement("option");
+  option.value = activo.getSimbolo();
+  option.textContent = `${activo.getSimbolo()} - ${activo.getNombre()}`;
+  SELECT_SIMULADORACT.appendChild(option);
+});
+
 
 // ------------------
 // COMPORTAMIENTO DE FORMULARIO
@@ -393,23 +412,77 @@ BOTON_TOGGLE_MONTO.addEventListener("click", () => {
     ? "Ocultar Montos"
     : "Mostrar Montos";
 });
+
+//SP
 // ------------------
-// SIMULADOR DE INVERSIÓN
+// SIMULADOR DE INVERSIÓN (Earnpark-like)
 // ------------------
+function toMoney(n) {
+  return Number(n).toLocaleString("es-UY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USDT";
+}
+
+function periodsPerYear(kind) {
+  if (kind === "daily") return 365;
+  if (kind === "monthly") return 12;
+  return 1; // yearly
+}
+
 FORM_SIMULACION.addEventListener("submit", (e) => {
   e.preventDefault();
-  const monto = parseFloat(document.getElementById("montoSimulacion").value);
-  const variacion = parseFloat(document.getElementById("variacion").value);
 
-  const resultado = SimulationService.simularInversion(
-    ACTIVO_POR_DEFECTO,
-    monto,
-    variacion,
-  );
+  // Validaciones básicas
+  const simbolo = SELECT_SIMULADORACT.value;
+  if (!simbolo) {
+    ESTADO_CALCULO.textContent = "Seleccioná un activo para simular.";
+    ESTADO_CALCULO.classList.remove("visually-hidden");
+    return;
+  }
 
-  RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
-  RESULTADO_SIMULACION.classList.remove("visually-hidden");
+  const P = Number.parseFloat(INPUT_INITIAL.value);
+  const apr = Number.parseFloat(INPUT_APR.value); // % anual
+  const comp = SELECT_COMPOUND.value;              // daily | monthly | yearly
+  const years = Number.parseInt(INPUT_YEARS.value, 10);
+
+  if (!Number.isFinite(P) || P < 0) {
+    ESTADO_CALCULO.textContent = "El monto inicial debe ser un número válido.";
+    ESTADO_CALCULO.classList.remove("visually-hidden");
+    return;
+  }
+  if (!Number.isFinite(apr) || apr < 0) {
+    ESTADO_CALCULO.textContent = "La tasa anual (APR) debe ser un número válido.";
+    ESTADO_CALCULO.classList.remove("visually-hidden");
+    return;
+  }
+  if (!Number.isInteger(years) || years <= 0) {
+    ESTADO_CALCULO.textContent = "El período debe ser un entero mayor o igual a 1 año.";
+    ESTADO_CALCULO.classList.remove("visually-hidden");
+    return;
+  }
+
+  ESTADO_CALCULO.classList.add("visually-hidden");
+
+  // Interés compuesto: FV = P * (1 + r/m)^(m * years)
+  const m = periodsPerYear(comp);
+  const r = apr / 100;
+  const i = r / m;
+  const n = m * years;
+  const FV = P * Math.pow(1 + i, n);
+
+  const intereses = FV - P;
+  const depositos = 0; // sin aportes periódicos por ahora
+
+  // Actualizar UI de resultados
+  R_INTERES.textContent = toMoney(intereses);
+  R_DEPOSITOS.textContent = toMoney(depositos);
+  R_IMPORTE.textContent = toMoney(P);
+
+  // Mensaje accesible
+  ESTADO_CALCULO.textContent = `Simulación lista. Capital final estimado: ${toMoney(FV)}. Intereses: ${toMoney(intereses)}.`;
+  ESTADO_CALCULO.classList.remove("visually-hidden");
 });
+// El importe incial en resultados no se setea una vez que los valores se calculan
+// no deberia borrarse los datos de los campos cuando doy a calcular
+//Mensaje aclarando que esto es un estimado en caso de no tocar la inversion en el periodo seleccionado 
 
 // ------------------
 // INICIALIZACIÓN DE UI
@@ -487,3 +560,4 @@ mostrarNoticiaActual();
 
 // Cambiar cada 5 segundos
 setInterval(mostrarNoticiaActual, 5000);
+
