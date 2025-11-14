@@ -6,29 +6,64 @@ import { Banco } from "/domain/entities/bank.js";
 import { ExchangeService } from "/domain/services/exchangeService.js";
 import { BankService } from "/domain/services/bankService.js";
 import { SimulationService } from "/domain/services/simulationService.js";
+import { Usuario } from "../domain/entities/user.js";
 //import { AlertService } from "../domain/services/alertService.js";
+
+
+// ------------------
+// VERIFICACIÓN
+// ------------------
+if (!localStorage.getItem("usuario")) {
+  window.location.href = "/login";
+}
 
 // ------------------
 // CONSTANTES GLOBALES
 // ------------------
-const SALDO_INICIAL = 10000;
+
+const usuario = Usuario.fromJSON(JSON.parse(localStorage.getItem("usuario")));
+
 const SIMBOLO_OCULTO = "••••••";
 
 // ------------------
 // INSTANCIAS PRINCIPALES
 // ------------------
-const CUENTA = new Cuenta("Cuenta Principal", SALDO_INICIAL);
+const CUENTA = usuario.getCuentas();
+
+async function actualizarUsuario() {
+  localStorage.setItem("usuario", JSON.stringify(usuario));
+  if (!usuario) return alert("No hay sesión activa.");
+
+  try {
+    const respuesta = await fetch("/updateUser", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(usuario),
+    });
+
+    const data = await respuesta.json();
+
+    if (respuesta.ok) {
+      console.log("Usuario actualizado:", data.mensaje);
+    } else {
+      console.error("Error al actualizar:", data.mensaje);
+    }
+  } catch (error) {
+    console.error("Error de conexión:", error);
+  }
+}
+
 
 // LISTA DE ACTIVOS DISPONIBLES
 const ACTIVOS = [
-  new Activo("USDT", "Dólar Americano", 42),
-  new Activo("AAPL", "Apple Inc.", 150),
-  new Activo("AU", "Oro", 1250),
-  new Activo("TSLA", "Tesla Motors", 250),
-  new Activo("AMZN", "Amazon", 130),
-  new Activo("GOOG", "Alphabet Inc.", 180),
-  new Activo("MC", "MichiCorp", 235),
-  new Activo("MSFT", "Microsoft", 210),
+  new Activo("USDT", "Dólar Americano", 42, "up"),
+  new Activo("AAPL", "Apple Inc.", 150, "up"),
+  new Activo("AU", "Oro", 1250, "up"),
+  new Activo("TSLA", "Tesla Motors", 250, "up"),
+  new Activo("AMZN", "Amazon", 130, "up"),
+  new Activo("GOOG", "Alphabet Inc.", 180, "down"),
+  new Activo("MC", "MichiCorp", 235, "down"),
+  new Activo("MSFT", "Microsoft", 210, "up"),
 ];
 const ACTIVO_POR_DEFECTO = ACTIVOS[0];
 
@@ -48,6 +83,8 @@ const BANCOS_LOCALES = [
 // ------------------
 const SALDO_VALOR = document.getElementById("saldoValor");
 const BOTON_TOGGLE_SALDO = document.getElementById("toggleSaldo");
+const SPAN_USER = document.getElementById("user");
+const LOGOUT = document.getElementById("logout");
 let saldoVisible = true;
 
 const FORM_OPERACION = document.getElementById("formOperacion");
@@ -109,11 +146,11 @@ function renderizarCartera() {
 
     const fila = document.createElement("tr");
     fila.innerHTML = `
-      <td>${simbolo}</td>
-      <td>${cantidad.toFixed(4)}</td>
-      <td class="text-end">$${valorUnitario.toFixed(2)}</td>
-      <td class="text-end">$${valorTotal.toFixed(2)}</td>
-    `;
+<td>${simbolo}</td>
+<td>${cantidad.toFixed(4)}</td>
+<td class="text-end">$${valorUnitario.toFixed(2)}</td>
+<td class="text-end">$${valorTotal.toFixed(2)}</td>
+`;
     T_BODY_CARTERA.appendChild(fila);
   });
 
@@ -129,24 +166,20 @@ function renderizarActivos() {
   ACTIVOS.forEach((activo) => {
     const fila = document.createElement("tr");
     fila.innerHTML = `
-      <td>${activo.getSimbolo()}</td>
-      <td>${activo.getNombre()}</td>
-      <td class="text-end">$${activo.getPrecio().toFixed(2)}</td>
-      <td class="text-center">
-        <div class="d-flex justify-content-center align-items-center gap-2">
-          <input 
-            type="number" 
-            min="1" 
-            value="1" 
-            class="form-control form-control-sm w-25 text-center"
-            data-simbolo="${activo.getSimbolo()}"
-            aria-label="Cantidad a operar para ${activo.getNombre()}"
-          >
-          <button class="btn btn-sm btn-success" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
-          <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
-        </div>
-      </td>
-    `;
+    <td>${activo.getSimbolo()}</td>
+    <td>${activo.getNombre()}</td>
+    <td class="text-end">$${activo.getPrecio().toFixed(2)}</td>
+    <td>
+      <i class="bi bi-arrow-${activo.getEstado()}-right-circle"></i>
+    </td>
+    <td class="text-end">
+      <div class="d-flex justify-content-center align-items-center gap-1">
+        <input type="number" min="1" value="1" class="form-control form-control-sm w-25 text-center"
+          data-simbolo="${activo.getSimbolo()}" aria-label="Cantidad a operar para ${activo.getNombre()}">
+        <button class="btn btn-sm btn-success" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
+        <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
+      </div>
+    </td>`;
     T_BODY_ACTIVOS.appendChild(fila);
   });
 }
@@ -212,14 +245,14 @@ function generarMensajeOperacion({
       : "-";
 
   return `
-    <strong>Tipo:</strong> ${tipo.toUpperCase()}<br>
-    ${activo ? `<strong>Activo:</strong> ${descripcionActivo}<br>` : ""}
-    ${cantidad ? `<strong>Cantidad:</strong> ${cantidad}<br>` : ""}
-    ${precioUnitario ? `<strong>Precio unitario:</strong> $${precioUnitario.toFixed(2)}<br>` : ""}
-    <strong>Subtotal:</strong> $${monto.toFixed(2)}<br>
-    <strong>Comisión (${(comisionPorcentaje * 100).toFixed(1)}%):</strong> $${comisionMonto.toFixed(2)}<br>
-    <strong>Total ${tipo === "venta" ? "a recibir" : "a pagar"}:</strong> $${total.toFixed(2)}
-  `;
+<strong>Tipo:</strong> ${tipo.toUpperCase()}<br>
+${activo ? `<strong>Activo:</strong> ${descripcionActivo}<br>` : ""}
+${cantidad ? `<strong>Cantidad:</strong> ${cantidad}<br>` : ""}
+${precioUnitario ? `<strong>Precio unitario:</strong> $${precioUnitario.toFixed(2)}<br>` : ""}
+<strong>Subtotal:</strong> $${monto.toFixed(2)}<br>
+<strong>Comisión (${(comisionPorcentaje * 100).toFixed(1)}%):</strong> $${comisionMonto.toFixed(2)}<br>
+<strong>Total ${tipo === "venta" ? "a recibir" : "a pagar"}:</strong> $${total.toFixed(2)}
+`;
 }
 
 // ------------------
@@ -240,46 +273,23 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
   if (Number.isNaN(cantidad) || cantidad <= 0) {
     mostrarResultado("Debe ingresar una cantidad válida.", "alert-danger");
     return;
-  }
-
-  const montoTotal = cantidad * activoSeleccionado.getPrecio();
-  const comisionPorcentaje = accion === "compra" ? 0.02 : 0.01;
-
-  operacionPendiente = {
-    tipo: accion,
-    monto: montoTotal,
-    activo: activoSeleccionado,
-    cantidad,
-  };
-
+  } const montoTotal = cantidad * activoSeleccionado.getPrecio(); const comisionPorcentaje = accion === "compra" ?
+    0.02 : 0.01; operacionPendiente = { tipo: accion, monto: montoTotal, activo: activoSeleccionado, cantidad, };
   MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
-    tipo: accion,
-    activo: activoSeleccionado,
-    cantidad,
-    monto: montoTotal,
-    precioUnitario: activoSeleccionado.getPrecio(),
-    comisionPorcentaje,
-  });
-  MODAL.show();
+    tipo: accion, activo: activoSeleccionado, cantidad, monto:
+      montoTotal, precioUnitario: activoSeleccionado.getPrecio(), comisionPorcentaje,
+  }); MODAL.show();
 });
-
-// ------------------
-// FORMULARIO DE OPERACIONES (transferencia)
-// ------------------
+//------------------ // FORMULARIO DE OPERACIONES (transferencia) // ------------------
 FORM_OPERACION.addEventListener("submit", (e) => {
   e.preventDefault();
   const tipo = SELECT_TIPO.value;
   const monto = parseFloat(document.getElementById("montoOperacion").value);
   const simboloActivo = SELECT_ACTIVO.value;
 
-  if (Number.isNaN(monto) || monto <= 0) {
-    mostrarResultado("Monto inválido.", "alert-danger");
-    return;
-  }
-
-  const activoSeleccionado = ACTIVOS.find(
-    (a) => a.getSimbolo() === simboloActivo,
-  );
+  if (Number.isNaN(monto) || monto <= 0) { mostrarResultado("Monto inválido.", "alert-danger"); return; } const
+    activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simboloActivo,
+    );
   let comisionPorcentaje = 0;
   if (tipo === "compra") comisionPorcentaje = 0.02;
   else if (tipo === "venta") comisionPorcentaje = 0.01;
@@ -311,13 +321,13 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 
   try {
     if (tipo === "compra") {
-      ExchangeService.comprarActivo(CUENTA, activo, monto);
+      usuario.agregarTransaccion(ExchangeService.comprarActivo(CUENTA, activo, monto));
       mostrarResultado(
         `Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
         "alert-success",
       );
     } else if (tipo === "venta") {
-      ExchangeService.venderActivo(CUENTA, activo, monto);
+      usuario.agregarTransaccion(ExchangeService.venderActivo(CUENTA, activo, monto));
       mostrarResultado(
         `Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
         "alert-success",
@@ -336,6 +346,7 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
     renderizarCartera();
     MODAL.hide();
     operacionPendiente = null;
+    actualizarUsuario();
   } catch (err) {
     mostrarResultado(err.message, "alert-danger");
     MODAL.hide();
@@ -367,9 +378,19 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
     variacion,
   );
 
-  RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% → $${resultado.resultado}`;
+  RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% →
+    $${resultado.resultado}`;
   RESULTADO_SIMULACION.classList.remove("visually-hidden");
 });
+
+function cargarUser() {
+  SPAN_USER.innerHTML += `${usuario.getNombre()}`;
+}
+
+LOGOUT.addEventListener("click", (e) => {
+  actualizarUsuario();
+  localStorage.clear();
+})
 
 // ------------------
 // INICIALIZACIÓN DE UI
@@ -377,6 +398,8 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
 function initUI() {
   renderizarActivos();
   renderizarCartera();
+  actualizarSaldo();
+  cargarUser();
 }
 
 if (document.readyState === "loading") {
@@ -443,7 +466,7 @@ function mostrarNoticiaActual() {
       <i class="bi ${noticia.icono} ${noticia.color}"></i>
       <span class="ms-2">${noticia.texto}</span>
     </p>
-  `;
+    `;
   indiceNoticia = (indiceNoticia + 1) % NOTICIAS.length;
 }
 

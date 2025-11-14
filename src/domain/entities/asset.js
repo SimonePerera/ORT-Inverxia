@@ -2,11 +2,13 @@ export class Activo {
   #simbolo;
   #nombre;
   #precio;
+  #estado;
 
-  constructor(simbolo, nombre, precio) {
+  constructor(simbolo, nombre, precio, estado) {
     this.#simbolo = simbolo;
     this.#nombre = nombre;
     this.#precio = precio;
+    this.#estado = estado;
     this.validar();
   }
 
@@ -29,6 +31,10 @@ export class Activo {
 
   getPrecio() {
     return this.#precio;
+  }
+
+  getEstado() {
+    return this.#estado;
   }
 
   setPrecio(nuevoPrecio) {

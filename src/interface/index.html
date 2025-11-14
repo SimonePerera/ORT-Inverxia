@@ -47,9 +47,20 @@
           </li>
         </ul>
 
-        <span class="navbar-text text-white-50 small">
-          Proyecto académico – Universidad ORT Uruguay
-        </span>
+        <div class="dropdown">
+          <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="dropdownUser"
+            data-bs-toggle="dropdown" aria-expanded="false">
+
+            <i class="bi bi-person-circle fs-5 text-primary"></i>
+            <span id="user" class="fw-semibold text-primary"></span>
+
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><a class="dropdown-item text-danger fw-semibold" href="/login" id="logout">
+                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+              </a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </nav>
@@ -219,7 +230,8 @@
                 <tr>
                   <th scope="col">Símbolo</th>
                   <th scope="col">Nombre</th>
-                  <th scope="col" class="text-end">Precio (USD)</th>
+                  <th scope="col">Precio (USD)</th>
+                  <th scope="col">Estado</th>
                   <th scope="col" class="text-center">Acciones</th>
                 </tr>
               </thead>
