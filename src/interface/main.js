@@ -168,12 +168,9 @@ function renderizarActivos() {
     fila.innerHTML = `
     <td>${activo.getSimbolo()}</td>
     <td>${activo.getNombre()}</td>
-    <td class="text-end">$${activo.getPrecio().toFixed(2)}</td>
-    <td>
-      <i class="bi bi-arrow-${activo.getEstado()}-right-circle"></i>
-    </td>
+    <td class="">$${activo.getPrecio().toFixed(2)} <i class="bi bi-arrow-${activo.getEstado()}-right-circle"></i></td>
     <td class="text-end">
-      <div class="d-flex justify-content-center align-items-center gap-1">
+      <div class="d-flex justify-content-center flex-column flex-sm-row align-items-center gap-1">
         <input type="number" min="1" value="1" class="form-control form-control-sm w-25 text-center"
           data-simbolo="${activo.getSimbolo()}" aria-label="Cantidad a operar para ${activo.getNombre()}">
         <button class="btn btn-sm btn-success" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
