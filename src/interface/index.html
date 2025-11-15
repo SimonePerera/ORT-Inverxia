@@ -50,15 +50,15 @@
         <div class="dropdown">
           <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="dropdownUser"
             data-bs-toggle="dropdown" aria-expanded="false">
-
             <i class="bi bi-person-circle fs-5 text-primary"></i>
             <span id="user" class="fw-semibold text-primary"></span>
-
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow">
-            <li><a class="dropdown-item text-danger fw-semibold" href="/login" id="logout">
+            <li>
+              <a class="dropdown-item text-danger fw-semibold" href="/login" id="logout">
                 <i class="bi bi-box-arrow-right"></i> Cerrar sesión
-              </a></li>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -96,7 +96,7 @@
             <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
               <h3 class="fs-5 mb-0">Noticias del mercado</h3>
               <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
-                title="Esta sección muestra noticias relevantes al mundo de las financias." style="cursor: pointer;">
+                title="Esta sección muestra noticias relevantes al mundo de las financias." style="cursor: pointer">
               </i>
             </div>
             <div class="card-body bg-light" id="contenedorNoticias">
@@ -115,7 +115,7 @@
           <h2 id="carteraHeading" class="fs-4 mb-0">Mi Cartera</h2>
           <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
             title="Esta sección muestra el saldo disponible en la cartera, separado y detallado por activo comprado."
-            style="cursor: pointer;">
+            style="cursor: pointer">
           </i>
         </div>
         <div class="card-body">
@@ -157,7 +157,7 @@
           </h2>
           <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
             title="Esta sección permite comprar, vender y transferir una parte de los activos o el mismo en su totalidad."
-            style="cursor: pointer;">
+            style="cursor: pointer">
           </i>
         </div>
 
@@ -216,7 +216,7 @@
         <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
           <h2 id="mercadoHeading" class="fs-4 mb-0">Mercado de Activos</h2>
           <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
-            title="Esta sección permite realizar compra y ventas de activos." style="cursor: pointer;">
+            title="Esta sección permite realizar compra y ventas de activos." style="cursor: pointer">
           </i>
         </div>
         <div class="card-body">
@@ -228,10 +228,9 @@
             <table class="table table-striped table-hover align-middle mb-0" id="tablaActivos">
               <thead class="table-primary text-white">
                 <tr>
-                  <th scope="col">Símbolo</th>
-                  <th scope="col">Nombre</th>
-                  <th scope="col">Precio (USD)</th>
-                  <th scope="col" class="text-center">Acciones</th>
+                  <th scope="col">Activo</th>
+                  <th scope="col">Precio</th>
+                  <th scope="col" class="text-center">Operación</th>
                 </tr>
               </thead>
               <tbody id="tbodyActivos">
@@ -252,7 +251,7 @@
           </h2>
           <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
             title="Esta sección permite realizar una simulación de la inversión sin ver un efecto en el total de la cartera."
-            style="cursor: pointer;">
+            style="cursor: pointer">
           </i>
         </div>
         <div class="card-body">

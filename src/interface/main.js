@@ -9,7 +9,6 @@ import { SimulationService } from "/domain/services/simulationService.js";
 import { Usuario } from "../domain/entities/user.js";
 //import { AlertService } from "../domain/services/alertService.js";
 
-
 // ------------------
 // VERIFICACIÓN
 // ------------------
@@ -52,7 +51,6 @@ async function actualizarUsuario() {
     console.error("Error de conexión:", error);
   }
 }
-
 
 // LISTA DE ACTIVOS DISPONIBLES
 const ACTIVOS = [
@@ -114,18 +112,12 @@ let operacionPendiente = null;
 // FUNCIONES AUXILIARES
 // ------------------
 function actualizarSaldo() {
-  SALDO_VALOR.textContent = saldoVisible
-    ? CUENTA.getSaldoReal().toFixed(2)
-    : SIMBOLO_OCULTO;
+  SALDO_VALOR.textContent = saldoVisible ? CUENTA.getSaldoReal().toFixed(2) : SIMBOLO_OCULTO;
 }
 
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
-  RESULTADO_OPERACION.classList.remove(
-    "alert-success",
-    "alert-danger",
-    "visually-hidden",
-  );
+  RESULTADO_OPERACION.classList.remove("alert-success", "alert-danger", "visually-hidden");
   RESULTADO_OPERACION.classList.add(tipo);
   actualizarSaldo();
 }
@@ -166,17 +158,29 @@ function renderizarActivos() {
   ACTIVOS.forEach((activo) => {
     const fila = document.createElement("tr");
     fila.innerHTML = `
-    <td>${activo.getSimbolo()}</td>
-    <td>${activo.getNombre()}</td>
-    <td class="">$${activo.getPrecio().toFixed(2)} <i class="bi bi-arrow-${activo.getEstado()}-right-circle"></i></td>
-    <td class="text-end">
-      <div class="d-flex justify-content-center flex-column flex-sm-row align-items-center gap-1">
-        <input type="number" min="1" value="1" class="form-control form-control-sm w-25 text-center"
-          data-simbolo="${activo.getSimbolo()}" aria-label="Cantidad a operar para ${activo.getNombre()}">
-        <button class="btn btn-sm btn-success" data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
-        <button class="btn btn-sm btn-danger" data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
-      </div>
-    </td>`;
+      <td>
+        <div class="d-flex flex-column">
+          <span>${activo.getNombre()}</span>
+          <small class="text-muted">${activo.getSimbolo()}</small>
+        </div>
+      </td>
+      <td>$${activo.getPrecio().toFixed(2)} <i class="bi bi-arrow-${activo.getEstado()}-right-circle"></i></td>
+      <td class="text-end">
+        <div class="d-flex align-items-start gap-2">
+          <input type="number" min="1" value="1"
+            class="form-control form-control-sm text-center"
+            style="width: 80px;"
+            data-simbolo="${activo.getSimbolo()}"
+            aria-label="Cantidad a operar para ${activo.getNombre()}">
+          <div class="d-flex flex-column gap-1">
+            <button class="btn btn-sm btn-success px-3"
+              data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
+            <button class="btn btn-sm btn-danger px-3"
+              data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
+          </div>
+        </div>
+      </td>
+    `;
     T_BODY_ACTIVOS.appendChild(fila);
   });
 }
@@ -220,26 +224,11 @@ SELECT_TIPO.addEventListener("change", () => {
 // ------------------
 // FUNCIONES DE PRESENTACIÓN (para el modal)
 // ------------------
-function generarMensajeOperacion({
-  tipo,
-  activo,
-  cantidad,
-  monto,
-  precioUnitario,
-  comisionPorcentaje,
-}) {
+function generarMensajeOperacion({ tipo, activo, cantidad, monto, precioUnitario, comisionPorcentaje }) {
   const comisionMonto = monto * comisionPorcentaje;
-  const total =
-    tipo === "compra"
-      ? monto + comisionMonto
-      : tipo === "venta"
-        ? monto - comisionMonto
-        : monto + comisionMonto;
+  const total = tipo === "compra" ? monto + comisionMonto : tipo === "venta" ? monto - comisionMonto : monto + comisionMonto;
 
-  const descripcionActivo =
-    activo && activo.getSimbolo
-      ? `${activo.getSimbolo()} (${activo.getNombre()})`
-      : "-";
+  const descripcionActivo = activo && activo.getSimbolo ? `${activo.getSimbolo()} (${activo.getNombre()})` : "-";
 
   return `
 <strong>Tipo:</strong> ${tipo.toUpperCase()}<br>
@@ -270,12 +259,24 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
   if (Number.isNaN(cantidad) || cantidad <= 0) {
     mostrarResultado("Debe ingresar una cantidad válida.", "alert-danger");
     return;
-  } const montoTotal = cantidad * activoSeleccionado.getPrecio(); const comisionPorcentaje = accion === "compra" ?
-    0.02 : 0.01; operacionPendiente = { tipo: accion, monto: montoTotal, activo: activoSeleccionado, cantidad, };
+  }
+  const montoTotal = cantidad * activoSeleccionado.getPrecio();
+  const comisionPorcentaje = accion === "compra" ? 0.02 : 0.01;
+  operacionPendiente = {
+    tipo: accion,
+    monto: montoTotal,
+    activo: activoSeleccionado,
+    cantidad,
+  };
   MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
-    tipo: accion, activo: activoSeleccionado, cantidad, monto:
-      montoTotal, precioUnitario: activoSeleccionado.getPrecio(), comisionPorcentaje,
-  }); MODAL.show();
+    tipo: accion,
+    activo: activoSeleccionado,
+    cantidad,
+    monto: montoTotal,
+    precioUnitario: activoSeleccionado.getPrecio(),
+    comisionPorcentaje,
+  });
+  MODAL.show();
 });
 //------------------ // FORMULARIO DE OPERACIONES (transferencia) // ------------------
 FORM_OPERACION.addEventListener("submit", (e) => {
@@ -284,9 +285,11 @@ FORM_OPERACION.addEventListener("submit", (e) => {
   const monto = parseFloat(document.getElementById("montoOperacion").value);
   const simboloActivo = SELECT_ACTIVO.value;
 
-  if (Number.isNaN(monto) || monto <= 0) { mostrarResultado("Monto inválido.", "alert-danger"); return; } const
-    activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simboloActivo,
-    );
+  if (Number.isNaN(monto) || monto <= 0) {
+    mostrarResultado("Monto inválido.", "alert-danger");
+    return;
+  }
+  const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simboloActivo);
   let comisionPorcentaje = 0;
   if (tipo === "compra") comisionPorcentaje = 0.02;
   else if (tipo === "venta") comisionPorcentaje = 0.01;
@@ -319,23 +322,14 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
   try {
     if (tipo === "compra") {
       usuario.agregarTransaccion(ExchangeService.comprarActivo(CUENTA, activo, monto));
-      mostrarResultado(
-        `Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
-        "alert-success",
-      );
+      mostrarResultado(`Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
     } else if (tipo === "venta") {
       usuario.agregarTransaccion(ExchangeService.venderActivo(CUENTA, activo, monto));
-      mostrarResultado(
-        `Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
-        "alert-success",
-      );
+      mostrarResultado(`Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
     } else if (tipo === "transferencia") {
       const codigoBanco = SELECT_BANCO.value;
-      const bancoDestino = BANCOS_LOCALES.find(
-        (b) => b.getCodigo() === codigoBanco,
-      );
-      if (!bancoDestino)
-        throw new Error("Debe seleccionar un banco destino válido.");
+      const bancoDestino = BANCOS_LOCALES.find((b) => b.getCodigo() === codigoBanco);
+      if (!bancoDestino) throw new Error("Debe seleccionar un banco destino válido.");
       const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
       mostrarResultado(mensaje, "alert-success");
     }
@@ -356,9 +350,7 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 BOTON_TOGGLE_SALDO.addEventListener("click", () => {
   saldoVisible = !saldoVisible;
   actualizarSaldo();
-  BOTON_TOGGLE_SALDO.textContent = saldoVisible
-    ? "Ocultar saldo"
-    : "Mostrar saldo";
+  BOTON_TOGGLE_SALDO.textContent = saldoVisible ? "Ocultar saldo" : "Mostrar saldo";
 });
 
 // ------------------
@@ -369,11 +361,7 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
   const monto = parseFloat(document.getElementById("montoSimulacion").value);
   const variacion = parseFloat(document.getElementById("variacion").value);
 
-  const resultado = SimulationService.simularInversion(
-    ACTIVO_POR_DEFECTO,
-    monto,
-    variacion,
-  );
+  const resultado = SimulationService.simularInversion(ACTIVO_POR_DEFECTO, monto, variacion);
 
   RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% →
     $${resultado.resultado}`;
@@ -387,7 +375,7 @@ function cargarUser() {
 LOGOUT.addEventListener("click", (e) => {
   actualizarUsuario();
   localStorage.clear();
-})
+});
 
 // ------------------
 // INICIALIZACIÓN DE UI
@@ -407,7 +395,7 @@ if (document.readyState === "loading") {
 
 document.addEventListener("DOMContentLoaded", () => {
   const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-  [...tooltipTriggerList].forEach(el => new bootstrap.Tooltip(el));
+  [...tooltipTriggerList].forEach((el) => new bootstrap.Tooltip(el));
 });
 
 // ------------------
@@ -442,8 +430,7 @@ const NOTICIAS = [
     color: "text-success",
   },
   {
-    texto:
-      "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.",
+    texto: "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.",
     icono: "bi-cpu",
     color: "text-info",
   },

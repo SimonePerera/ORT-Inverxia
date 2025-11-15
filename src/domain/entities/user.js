@@ -39,7 +39,7 @@ export class Usuario {
   agregarTransaccion(transaccion) {
     this.#historial.push({
       fecha: new Date().toISOString(),
-      ...transaccion
+      ...transaccion,
     });
   }
 
@@ -48,7 +48,7 @@ export class Usuario {
       nombre: this.#nombre,
       password: this.#password,
       cuenta: this.#cuenta.toJSON(),
-      historial: this.#historial
+      historial: this.#historial,
     };
   }
 

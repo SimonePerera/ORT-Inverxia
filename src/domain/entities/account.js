@@ -16,7 +16,9 @@ export class Cuenta {
     return this.#id;
   }
 
-  getCartera() { return this.#cartera; }
+  getCartera() {
+    return this.#cartera;
+  }
 
   getSaldo() {
     if (this.#oculto) return "••••••";
@@ -89,5 +91,4 @@ export class Cuenta {
       cartera: Object.fromEntries(this.#cartera), // Convierte el Map a objeto plano
     };
   }
-
 }
