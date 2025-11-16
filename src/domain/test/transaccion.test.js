@@ -1,7 +1,7 @@
 import { describe, test, expect } from "@jest/globals";
 import { Cuenta } from "../entities/account.js";
-import { Activo } from "../entities/asset.js";
-import { Transaccion } from "../entities/transaction.js";
+import { Activo } from "../entities/activo.js";
+import { Transaccion } from "../entities/transaccion.js";
 
 describe("Transaccion", () => {
   test("ejecuta una compra y descuenta el monto más la comisión (RF-19, RF-20)", () => {

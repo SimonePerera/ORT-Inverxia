@@ -1,4 +1,4 @@
-import { Activo } from "./asset.js";
+import { Activo } from "./activo.js";
 import { Cuenta } from "./account.js";
 
 export class Transaccion {
