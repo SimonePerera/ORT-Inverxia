@@ -4,7 +4,6 @@ import { Activo } from "/domain/entities/activo.js";
 import { Banco } from "/domain/entities/banco.js";
 import { ExchangeService } from "/domain/services/exchangeService.js";
 import { BankService } from "/domain/services/bankService.js";
-import { SimulationService } from "/domain/services/simulationService.js";
 import { Usuario } from "../domain/entities/user.js";
 //import { AlertService } from "../domain/services/alertService.js";
 
@@ -97,7 +96,6 @@ function acreditarInteresesPlazoFijoVencidos() {
     bloque.cantidad = 0;
   });
 }
-
 
 function obtenerSimbolosCarteraYPlazos() {
   const simbolos = new Set();
@@ -198,7 +196,6 @@ const T_BODY_CARTERA_NORMAL = document.getElementById("tbodyCarteraNormal");
 const T_BODY_CARTERA_PLAZOS = document.getElementById("tbodyCarteraPlazos");
 const VALOR_CARTERA = document.getElementById("valorCartera");
 
-
 // ------------------
 // MODAL DE CONFIRMACIÓN
 // ------------------
@@ -207,7 +204,6 @@ const MODAL_MENSAJE = document.getElementById("modalMensaje");
 const BOTON_CONFIRMAR = document.getElementById("btnConfirmarOperacion");
 const MODAL = new bootstrap.Modal(MODAL_ELEMENTO);
 let operacionPendiente = null;
-
 
 // ------------------
 // CAMPOS DEPENDIENTES DEL TIPO DE OPERACIÓN PARA  PLAZO FIJO
@@ -275,9 +271,7 @@ function ocultarColumnasCartera() {
     const cantidadNormal = cartera.get(simbolo) || 0;
     const bloquesPF = PLAZOS_FIJOS.filter(
       (pf) =>
-        pf.simbolo === simbolo &&
-        pf.cantidad > 1e-12 &&
-        !pf.interesAcreditado,
+        pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado,
     );
 
     // 1) Tabla de compras normales (montos ocultos)
@@ -312,7 +306,6 @@ function ocultarColumnasCartera() {
   VALOR_CARTERA.textContent = `$${SIMBOLO_OCULTO}`;
 }
 
-
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
   RESULTADO_OPERACION.classList.remove(
@@ -346,9 +339,7 @@ function renderizarCartera() {
     // Bloques de plazo fijo activos (no vencidos / no liquidados)
     const bloquesPF = PLAZOS_FIJOS.filter(
       (pf) =>
-        pf.simbolo === simbolo &&
-        pf.cantidad > 1e-12 &&
-        !pf.interesAcreditado,
+        pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado,
     );
 
     // 1) Tabla de compras normales
@@ -388,7 +379,6 @@ function renderizarCartera() {
 
   VALOR_CARTERA.textContent = `$${total.toFixed(2)}`;
 }
-
 
 // ------------------
 // MERCADO DE ACTIVOS
@@ -684,9 +674,6 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
     } else if (tipo === "venta") {
       if (!activo)
         throw new Error("Debe seleccionar un activo para realizar la venta.");
-
-      const precioUnitario = activo.getPrecio();
-      const cantidadAVender = precioUnitario > 0 ? monto / precioUnitario : 0;
 
       // Si no tiró error, podemos ejecutar la venta normalmente
       usuario.agregarTransaccion(
