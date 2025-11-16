@@ -131,8 +131,18 @@
           <!-- CARD: Noticias del mercado -->
           <div class="col-md-6">
             <div class="card border-0 shadow-sm h-100">
-              <div class="card-header bg-primary text-white">
+              <div
+                class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
+              >
                 <h3 class="fs-5 mb-0">Noticias del mercado</h3>
+                <i
+                  class="bi bi-info-circle text-light"
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="right"
+                  title="Esta sección muestra noticias relevantes al mundo de las financias."
+                  style="cursor: pointer"
+                >
+                </i>
               </div>
               <div class="card-body bg-light" id="contenedorNoticias">
                 <p class="text-muted fst-italic mb-0">Cargando noticias...</p>
@@ -145,8 +155,18 @@
       <!-- SECCIÓN CARTERA -->
       <section aria-labelledby="carteraHeading" class="mb-5">
         <div class="card shadow-sm border-0">
-          <div class="card-header bg-primary text-white">
+          <div
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between d-flex align-items-center justify-content-between"
+          >
             <h2 id="carteraHeading" class="fs-4 mb-0">Mi Cartera</h2>
+            <i
+              class="bi bi-info-circle text-light"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Esta sección muestra el saldo disponible en la cartera, separado y detallado por activo comprado."
+              style="cursor: pointer"
+            >
+            </i>
           </div>
          
           <div class="card-body">
@@ -203,10 +223,20 @@
       <!-- SECCIÓN OPERACIONES -->
       <section aria-labelledby="operacionesHeading" class="mb-5">
         <div class="card">
-          <div class="card-header bg-primary text-white">
+          <div
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
+          >
             <h2 id="operacionesHeading" class="fs-4 mb-0">
               Operaciones financieras
             </h2>
+            <i
+              class="bi bi-info-circle text-light"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Esta sección permite comprar, vender y transferir una parte de los activos o el mismo en su totalidad."
+              style="cursor: pointer"
+            >
+            </i>
           </div>
 
           <div class="card-body">
@@ -311,8 +341,18 @@
       <!-- SECCIÓN MERCADO DE ACTIVOS -->
       <section aria-labelledby="mercadoHeading" class="mb-5">
         <div class="card shadow-sm border-0">
-          <div class="card-header bg-primary text-white">
+          <div
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
+          >
             <h2 id="mercadoHeading" class="fs-4 mb-0">Mercado de Activos</h2>
+            <i
+              class="bi bi-info-circle text-light"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Esta sección permite realizar compra y ventas de activos."
+              style="cursor: pointer"
+            >
+            </i>
           </div>
           <div class="card-body">
             <p class="text-muted mb-3">
@@ -326,10 +366,9 @@
               >
                 <thead class="table-primary text-white">
                   <tr>
-                    <th scope="col">Símbolo</th>
-                    <th scope="col">Nombre</th>
-                    <th scope="col" class="text-end">Precio (USD)</th>
-                    <th scope="col" class="text-center">Acciones</th>
+                    <th scope="col">Activo</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col" class="text-center">Operación</th>
                   </tr>
                 </thead>
                 <tbody id="tbodyActivos">
@@ -346,7 +385,7 @@
     <footer class="bg-dark text-white text-center py-3 mt-5" role="contentinfo">
       <div class="container">
         <p class="mb-1">
-          © 2025 Plataforma de Intercambio de Activos Financieros
+          © 2025 Plataforma de Intercambio de Activos Financieros.
         </p>
         <p class="mb-0 small">
           Proyecto académico – Universidad ORT Uruguay<br />
@@ -411,6 +450,6 @@
 
     <!-- JS de Bootstrap y aplicación -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="main.js"></script>
+    <script type="module" src="/main.js"></script>
   </body>
 </html>

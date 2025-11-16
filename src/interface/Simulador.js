@@ -1,5 +1,3 @@
-// src/interface/Simulador.js
-
 // Lista de activos disponible solo para el simulador
 const ACTIVOS = [
   { simbolo: "USDT", nombre: "Dólar Americano" },
