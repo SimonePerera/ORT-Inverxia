@@ -16,6 +16,10 @@ export class Cuenta {
     return this.#id;
   }
 
+  getCartera() {
+    return this.#cartera;
+  }
+
   getSaldo() {
     if (this.#oculto) return "••••••";
     return this.#saldo.toFixed(2);
@@ -70,5 +74,21 @@ export class Cuenta {
   obtenerCartera() {
     // copia superficial para lectura segura
     return new Map(this.#cartera);
+  }
+
+  static fromJSON(data) {
+    const cuenta = new Cuenta(data.id, data.saldo);
+    if (data.cartera) {
+      cuenta.#cartera = new Map(Object.entries(data.cartera)); // reconstruye el Map
+    }
+    return cuenta;
+  }
+
+  toJSON() {
+    return {
+      id: this.#id,
+      saldo: this.#saldo,
+      cartera: Object.fromEntries(this.#cartera), // Convierte el Map a objeto plano
+    };
   }
 }

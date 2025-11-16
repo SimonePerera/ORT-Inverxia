@@ -1,0 +1,172 @@
+[
+  {
+    "nombre": "test",
+    "password": "test",
+    "cuenta": {
+      "id": "test-main",
+      "saldo": 218.52999999999747,
+      "cartera": {
+        "TSLA": 1.024,
+        "AU": 5.0016
+      }
+    },
+    "historial": [
+      {
+        "fecha": "2025-11-13T03:12:16.480Z",
+        "tipo": "compra",
+        "simbolo": "TSLA",
+        "unidades": 0.016,
+        "precio": 250,
+        "comision": 0.02,
+        "costoTotal": 4.08
+      },
+      {
+        "fecha": "2025-11-14T20:02:42.409Z",
+        "tipo": "compra",
+        "simbolo": "USDT",
+        "unidades": 1,
+        "precio": 42,
+        "comision": 0.02,
+        "costoTotal": 42.84
+      },
+      {
+        "fecha": "2025-11-14T20:02:43.977Z",
+        "tipo": "compra",
+        "simbolo": "MC",
+        "unidades": 1,
+        "precio": 235,
+        "comision": 0.02,
+        "costoTotal": 239.70000000000002
+      },
+      {
+        "fecha": "2025-11-14T20:02:45.537Z",
+        "tipo": "compra",
+        "simbolo": "TSLA",
+        "unidades": 1,
+        "precio": 250,
+        "comision": 0.02,
+        "costoTotal": 255
+      },
+      {
+        "fecha": "2025-11-14T20:04:54.692Z",
+        "tipo": "compra",
+        "simbolo": "TSLA",
+        "unidades": 2,
+        "precio": 250,
+        "comision": 0.02,
+        "costoTotal": 510
+      },
+      {
+        "fecha": "2025-11-14T20:05:20.202Z",
+        "tipo": "compra",
+        "simbolo": "AU",
+        "unidades": 3,
+        "precio": 1250,
+        "comision": 0.02,
+        "costoTotal": 3825
+      },
+      {
+        "fecha": "2025-11-14T20:05:23.683Z",
+        "tipo": "venta",
+        "simbolo": "AU",
+        "unidades": 2,
+        "precio": 1250,
+        "comision": 0.01,
+        "ingresoNeto": 2475
+      },
+      {
+        "fecha": "2025-11-14T22:49:31.712Z",
+        "tipo": "compra",
+        "simbolo": "AU",
+        "unidades": 4,
+        "precio": 1250,
+        "comision": 0.02,
+        "costoTotal": 5100
+      }
+    ]
+  },
+  {
+    "nombre": "admin",
+    "password": "admin",
+    "cuenta": {
+      "id": "admin-main",
+      "saldo": 4122.419999999999,
+      "cartera": {
+        "MSFT": 20.261904761904763,
+        "USDT": 1.0238095238095237,
+        "AMZN": 1
+      }
+    },
+    "historial": [
+      {
+        "fecha": "2025-11-13T03:20:05.421Z",
+        "tipo": "compra",
+        "simbolo": "MSFT",
+        "unidades": 26.452380952380953,
+        "precio": 210,
+        "comision": 0.02,
+        "costoTotal": 5666.1
+      },
+      {
+        "fecha": "2025-11-14T23:03:07.061Z",
+        "tipo": "compra",
+        "monto": 42,
+        "activo": {},
+        "cantidad": 1
+      },
+      {
+        "fecha": "2025-11-14T23:03:26.167Z",
+        "tipo": "compra",
+        "monto": 130,
+        "activo": {},
+        "cantidad": 1
+      },
+      {
+        "fecha": "2025-11-14T23:03:31.047Z",
+        "tipo": "compra",
+        "monto": 1,
+        "activo": {},
+        "comisionPorcentaje": 0.02
+      },
+      {
+        "fecha": "2025-11-14T23:03:43.272Z",
+        "tipo": "venta",
+        "monto": 1300,
+        "activo": {},
+        "comisionPorcentaje": 0.01
+      },
+      {
+        "fecha": "2025-11-14T23:04:39.725Z",
+        "tipo": "transferencia",
+        "monto": 1300,
+        "activo": {},
+        "comisionPorcentaje": 0.015
+      },
+      {
+        "fecha": "2025-11-14T23:04:51.502Z",
+        "tipo": "venta",
+        "monto": 42,
+        "activo": {},
+        "cantidad": 1
+      },
+      {
+        "fecha": "2025-11-14T23:07:09.806Z",
+        "tipo": "compra",
+        "simbolo": "USDT",
+        "unidades": 2,
+        "precio": 42,
+        "comision": 0.02,
+        "costoTotal": 85.68
+      },
+      {
+        "fecha": "2025-11-14T23:07:13.487Z",
+        "tipo": "venta",
+        "simbolo": "USDT",
+        "unidades": 1,
+        "precio": 42,
+        "comision": 0.01,
+        "ingresoNeto": 41.58
+      }
+    ]
+  }
+]
