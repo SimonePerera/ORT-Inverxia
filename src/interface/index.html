@@ -25,7 +25,7 @@
       <div class="container">
         <a
           class="navbar-brand fw-bold d-flex align-items-center gap-2"
-          href="#"
+          href="index.html"
         >
           <i class="bi bi-graph-up"></i>
           Inverxia
@@ -65,7 +65,7 @@
               <a class="nav-link fw-semibold" href="#mercadoHeading">Mercado</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link fw-semibold" href="#simuladorHeading"
+              <a class="nav-link fw-semibold" href="simulador.html"
                 >Simulación</a
               >
             </li>
@@ -139,10 +139,11 @@
                 class="table table-striped align-middle mb-0"
                 id="tablaCartera"
               >
-                <thead class="table-primary text-white">
+               <thead class="table-primary text-white">
                   <tr>
                     <th scope="col">Símbolo</th>
                     <th scope="col">Cantidad</th>
+                    <th scope="col" class="text-center">Días plazo</th>
                     <th scope="col" class="text-end">Precio (USD)</th>
                     <th scope="col" class="text-end">Valor Total (USD)</th>
                   </tr>
@@ -152,12 +153,13 @@
                 </tbody>
                 <tfoot class="table-light">
                   <tr>
-                    <th colspan="3" class="text-end">
+                    <th colspan="4" class="text-end">
                       Valor total de la cartera:
                     </th>
                     <th id="valorCartera" class="text-end">$0.00</th>
                   </tr>
                 </tfoot>
+
               </table>
             </div>            
             <div>
@@ -185,11 +187,12 @@
               <strong>USDT</strong>.
             </p>
 
-            <form id="formOperacion" class="row g-3">
+                       <form id="formOperacion" class="row g-3">
               <div class="col-md-4">
                 <label for="tipoOperacion" class="form-label">Operación</label>
                 <select id="tipoOperacion" class="form-select" required>
                   <option value="compra">Compra</option>
+                  <option value="compra_plazo">Compra en plazo fijo</option>
                   <option value="venta">Venta</option>
                   <option value="transferencia">Transferencia</option>
                 </select>
@@ -214,7 +217,39 @@
                 />
               </div>
 
-              <div class="col-md-6" id="grupoBanco" style="display: none">
+              <!-- Campo PLazo Fijo: plazo en días -->
+              <div class="col-md-4" id="grupoPlazoFijo" style="display: none">
+                <label for="plazoFijoDias" class="form-label">Plazo</label>
+                <div class="input-group">
+                  <select id="plazoFijoDias" class="form-select">
+                    <option value="">Seleccione plazo</option>
+                    <option value="30">30</option>
+                    <option value="60">60</option>
+                    <option value="91">91</option>
+                    <option value="120">120</option>
+                    <option value="181">181</option>
+                    <option value="270">270</option>
+                    <option value="367">367</option>
+                    <option value="547">547</option>
+                    <option value="732">732</option>
+                  </select>
+                  <span class="input-group-text">días</span>
+                </div>
+              </div>
+
+              <!-- Campo PLazo Fijo: tasa anual -->
+              <div class="col-md-4" id="grupoTasaPlazo" style="display: none">
+                <label for="tasaAnualPlazo" class="form-label">Tasa anual (%)</label>
+                <input
+                  type="text"
+                  id="tasaAnualPlazo"
+                  class="form-control"
+                  readonly
+                />
+              </div>
+
+              <!-- Campo Transferencia: banco destino -->
+              <div class="col-md-4" id="grupoBanco" style="display: none">
                 <label for="bancoDestino" class="form-label"
                   >Banco destino</label
                 >
@@ -232,6 +267,7 @@
                 </button>
               </div>
             </form>
+
 
             <div
               id="resultadoOperacion"
@@ -274,137 +310,6 @@
           </div>
         </div>
       </section>
-
-      <!-- SECCIÓN SIMULADOR -->
-      <section aria-labelledby="simuladorHeading" class="mb-5">
-  <div class="card shadow-sm border-0">
-    <!-- header card -->
-    <div class="card-header bg-primary text-white">
-      <h2 id="simuladorHeading" class="fs-4 mb-0">Simulación de Inversión</h2>
-    </div>
-
-    <!-- body card -->
-    <div class="card-body">
-      <!-- help -->
-      <p class="text-muted mb-3">
-        Ingresá los datos para estimar tus <strong>ganancias</strong> con capitalización y depósitos periódicos.
-      </p>
-
-      <!-- form -->
-      <form id="formGanancias" class="row g-3" novalidate>
-        
-        <!-- Activo -->
-        <div class="col-md-6">
-          <label for="activoSimulador" class="form-label">Activo</label>
-          <div class="input-group">
-            <select id="activoSimulador" class="form-select" aria-label="Frecuencia de depósito">
-              <option value="">Seleccione un activo</option>
-              <!-- Se llena dinámicamente -->
-            </select>
-          </div>
-          <div id="ayudaDepositos" class="form-text">Monto y frecuencia de los aportes periódicos.</div>
-        </div>
-
-        <!-- Monto inicial -->
-        <div class="col-md-6">
-          <label for="initialAmount" class="form-label">Monto inicial</label>
-          <div class="input-group">
-            <span class="input-group-text"></span>
-            <input
-              type="number"
-              class="form-control"
-              id="initialAmount"
-              min="0"
-              step="0.01"
-              placeholder="1"
-              required
-              aria-describedby="ayudaInitialAmount"
-            />
-          </div>
-          <div id="ayudaInitialAmount" class="form-text">Capital con el que empezás.</div>
-        </div>
-
-        <!-- APR -->
-        <div class="col-md-6">
-          <label for="apr" class="form-label">Tasa anual</label>
-          <div class="input-group">
-            <span class="input-group-text"></span>
-            <input
-              type="number"
-              class="form-control"
-              id="apr"
-              min="0"
-              step="0.01"
-              placeholder="20"
-              required
-              aria-describedby="ayudaApr"
-            />
-            <span class="input-group-text">%</span>
-          </div>
-          <div id="ayudaApr" class="form-text">Tasa de interés anual estimada.</div>
-        </div>
-
-        <!-- Compounding/Capitalización -->
-        <div class="col-md-6">
-          <label for="compounding" class="form-label">Capitalización</label>
-          <select id="compounding" class="form-select" required aria-describedby="ayudaCompounding">
-            <option value="daily" selected>Diaria</option>
-            <option value="monthly">Mensual</option>
-            <option value="yearly">Anual</option>
-          </select>
-          <div id="ayudaCompounding" class="form-text">Frecuencia de reinversión de intereses.</div>
-        </div>
-
-        <!-- Período -->
-        <div class="col-md-6">
-          <label for="periodYears" class="form-label">Período</label>
-          <div class="input-group">
-            <span class="input-group-text"></span>
-            <input
-              type="number"
-              class="form-control"
-              id="periodYears"
-              min="1"
-              step="1"
-              placeholder="32"
-              required
-              aria-describedby="ayudaPeriodo"
-            />
-            <span class="input-group-text">Año(s)</span>
-          </div>
-          <div id="ayudaPeriodo" class="form-text">Duración total de la inversión.</div>
-        </div>
-
-        <!-- Botón -->
-        <div class="col-md-6 align-self-end">
-          <button type="submit" class="btn btn-primary w-100">Calcular</button>
-        </div>
-      </form>
-
-      <!-- Resultados -->
-      <section class="card p-3 mt-4 border-0 bg-light">
-        <h3 class="h5 mb-3">Resultados</h3>
-        <ul class="list-unstyled mb-0" aria-live="polite">
-          <li class="mb-1">
-            <strong>Interés acumulados:</strong>
-            <span id="rInteres">2 012.93 USDT</span>
-          </li>
-<!--          <li class="mb-1">
-            <strong>Depósitos:</strong>
-            <span id="rDepositos">32 USDT</span>
-          </li>-->
-          <li class="mb-1">
-            <strong>Importe inicial:</strong>
-            <span id="rImporte">1 USDT</span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- área de estado opcional (para mensajes) -->
-      <div id="estadoCalculo" class="visually-hidden" role="status" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
 
     </main>
 

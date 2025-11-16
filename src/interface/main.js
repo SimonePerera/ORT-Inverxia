@@ -14,6 +14,132 @@ import { SimulationService } from "../domain/services/simulationService.js";
 const SALDO_INICIAL = 10000;
 const SIMBOLO_OCULTO = "••••••";
 const SIMBOLO_OCULTO_CARTERA = "•••";
+
+//SP
+// Map de tasas anuales por plazo (en días) para plazos fijos
+const TASAS_PLAZO_FIJO = new Map([
+  [30, 2.5],
+  [60, 3],
+  [91, 4],
+  [120, 6.75],
+  [181, 6.75],
+  [270, 6.75],
+  [367, 7],
+  [547, 7],
+  [732, 7.25],
+]);
+
+// Cada compra en plazo fijo se registra como un “bloque” de unidades bloqueadas
+// { simbolo, cantidad, diasPlazo, tasa, fechaInicio }
+const PLAZOS_FIJOS = [];
+
+function registrarPlazoFijoEnCartera(
+  simbolo,
+  cantidad,
+  diasPlazo,
+  tasaAnual,
+  montoInvertido,
+) {
+  if (!simbolo || !cantidad || !diasPlazo || !montoInvertido) return;
+  PLAZOS_FIJOS.push({
+    simbolo,
+    cantidad,          // unidades de referencia (solo para mostrar)
+    diasPlazo,
+    tasa: tasaAnual,   // % anual
+    fechaInicio: new Date(),
+    montoInvertido,    // dinero que se “bloqueó” en el plazo fijo
+    interesAcreditado: false,
+  });
+}
+
+
+// Para mostrar algo en la columna "Días plazo" de la cartera
+function obtenerResumenPlazoPorSimbolo(simbolo) {
+  const bloques = PLAZOS_FIJOS.filter((pf) => pf.simbolo === simbolo);
+  if (bloques.length === 0) return "NA";
+  // Si hay varios plazos, mostramos el mayor como referencia
+  const maxDias = Math.max(...bloques.map((pf) => pf.diasPlazo));
+  return `${maxDias}`;
+}
+
+function estaPlazoFijoVencido(bloque) {
+  const msPorDia = 24 * 60 * 60 * 1000;
+  const hoy = new Date();
+  const fin = new Date(
+    bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia,
+  );
+  return hoy >= fin;
+}
+
+function acreditarInteresesPlazoFijoVencidos() {
+  PLAZOS_FIJOS.forEach((bloque) => {
+    // Si no venció o ya se acreditó, no hacemos nada
+    if (!estaPlazoFijoVencido(bloque) || bloque.interesAcreditado) return;
+
+    const principal = bloque.montoInvertido;
+    const tasa = bloque.tasa;      // % anual
+    const dias = bloque.diasPlazo;
+
+    // Interés simple proporcional a los días
+    const interes = principal * (tasa / 100) * (dias / 365);
+
+    // Al vencer: devuelvo principal + interés a la cuenta
+    CUENTA.depositar(principal + interes);
+
+    // Marcamos el bloque como ya liquidado y sin unidades
+    bloque.interesAcreditado = true;
+    bloque.cantidad = 0;
+  });
+}
+
+/**
+ * Valida que la cantidad a vender no use unidades de plazos fijos NO vencidos.
+ * Si es válido:
+ *   - Resta la cantidad correspondiente de los bloques de plazos fijos VENCIDOS.
+ * Si no es válido:
+ *   - Lanza Error.
+ */
+function validarYRegistrarVentaConPlazoFijo(simbolo, cantidadAVender) {
+  const cartera = CUENTA.obtenerCartera();
+  const cantidadTotal = cartera.get(simbolo) || 0;
+
+  // Caso 1: no tiene nada de este activo
+  if (cantidadTotal <= 0) {
+    throw new Error(
+      `No cuentas con posiciones en ${simbolo} para realizar la venta.`,
+    );
+  }
+
+  // Caso 2: quiere vender más de lo que tiene
+  if (cantidadAVender > cantidadTotal + 1e-8) {
+    throw new Error(
+      `No es posible vender ${cantidadAVender.toFixed(4)} ${simbolo} ya que solo se cuenta con ${cantidadTotal.toFixed(4)}.`,
+    );
+  }
+
+  // Como los plazos fijos no son vendibles, no tocamos PLAZOS_FIJOS aquí.
+}
+
+function obtenerSimbolosCarteraYPlazos() {
+  const simbolos = new Set();
+  const cartera = CUENTA.obtenerCartera();
+
+  // Símbolos que tienen posiciones normales
+  cartera.forEach((_, simbolo) => {
+    simbolos.add(simbolo);
+  });
+
+  // Símbolos que tienen plazos fijos
+  PLAZOS_FIJOS.forEach((bloque) => {
+    if (bloque.cantidad > 1e-12) {
+      simbolos.add(bloque.simbolo);
+    }
+  });
+
+  return Array.from(simbolos);
+}
+
+
 // ------------------
 // INSTANCIAS PRINCIPALES
 // ------------------
@@ -58,21 +184,17 @@ let montoVisible = true;
 const FORM_OPERACION = document.getElementById("formOperacion");
 const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
 //SP
-const FORM_SIMULACION = document.getElementById("formGanancias"); // id real en index.html
-const SELECT_SIMULADORACT = document.getElementById("activoSimulador");
-const INPUT_INITIAL = document.getElementById("initialAmount");
-const INPUT_APR = document.getElementById("apr");
-const SELECT_COMPOUND = document.getElementById("compounding");
-const INPUT_YEARS = document.getElementById("periodYears");
-const R_INTERES = document.getElementById("rInteres");
-const R_DEPOSITOS = document.getElementById("rDepositos");
-const R_IMPORTE = document.getElementById("rImporte");
-const ESTADO_CALCULO = document.getElementById("estadoCalculo");
 
 const SELECT_TIPO = document.getElementById("tipoOperacion");
 const SELECT_ACTIVO = document.getElementById("activoOperacion");
 const SELECT_BANCO = document.getElementById("bancoDestino");
 const GRUPO_BANCO = document.getElementById("grupoBanco");
+//SP
+const GRUPO_PLAZO_FIJO = document.getElementById("grupoPlazoFijo");
+const GRUPO_TASA_PLAZO = document.getElementById("grupoTasaPlazo");
+const SELECT_PLAZO_FIJO = document.getElementById("plazoFijoDias");
+const INPUT_TASA_PLAZO = document.getElementById("tasaAnualPlazo");
+
 
 const T_BODY_ACTIVOS = document.getElementById("tbodyActivos");
 const T_BODY_CARTERA = document.getElementById("tbodyCartera");
@@ -87,13 +209,57 @@ const BOTON_CONFIRMAR = document.getElementById("btnConfirmarOperacion");
 const MODAL = new bootstrap.Modal(MODAL_ELEMENTO);
 let operacionPendiente = null;
 
+//SP
 // ------------------
-// FUNCIONES AUXILIARES// ------------------
+// CAMPOS DEPENDIENTES DEL TIPO DE OPERACIÓN PARA  PLAZO FIJO
+// ------------------
+function actualizarVisibilidadCamposOperacion() {
+  const tipo = SELECT_TIPO.value;
+  GRUPO_BANCO.style.display = tipo === "transferencia" ? "block" : "none";
+
+  const esPlazoFijo = tipo === "compra_plazo";
+  GRUPO_PLAZO_FIJO.style.display = esPlazoFijo ? "block" : "none";
+  GRUPO_TASA_PLAZO.style.display = esPlazoFijo ? "block" : "none";
+}
+
+function actualizarTasaPlazo() {
+  if (!SELECT_PLAZO_FIJO) return;
+  const dias = parseInt(SELECT_PLAZO_FIJO.value, 10);
+  const tasa = TASAS_PLAZO_FIJO.get(dias);
+  if (tasa != null) {
+    INPUT_TASA_PLAZO.value = `${tasa.toFixed(2)} %`;
+  } else {
+    INPUT_TASA_PLAZO.value = "";
+  }
+}
+
+if (SELECT_TIPO) {
+  SELECT_TIPO.addEventListener("change", () => {
+    actualizarVisibilidadCamposOperacion();
+    actualizarTasaPlazo();
+  });
+  // Estado inicial de los campos dependientes del tipo
+  actualizarVisibilidadCamposOperacion();
+}
+
+if (SELECT_PLAZO_FIJO) {
+  SELECT_PLAZO_FIJO.addEventListener("change", actualizarTasaPlazo);
+}
+
+
+// ------------------
+// FUNCIONES AUXILIARES
+// // ------------------
 function actualizarSaldo() {
+  // Antes de mostrar, liquidamos plazos fijos vencidos
+  acreditarInteresesPlazoFijoVencidos();
+
   SALDO_VALOR.textContent = saldoVisible
     ? CUENTA.getSaldoReal().toFixed(2)
     : SIMBOLO_OCULTO;
 }
+
+
 function actualizarMonto() {
   montoVisible ? 
   renderizarCartera() 
@@ -104,23 +270,52 @@ function ocultarColumnasCartera() {
   const cartera = CUENTA.obtenerCartera();
   T_BODY_CARTERA.innerHTML = "";
 
+  const simbolos = obtenerSimbolosCarteraYPlazos();
 
-  cartera.forEach((cantidad, simbolo) => {
+  simbolos.forEach((simbolo) => {
     const activo = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
     const valorUnitario = activo ? activo.getPrecio() : 0;
 
-    const fila = document.createElement("tr");
-    fila.innerHTML = `
-      <td>${simbolo}</td>
-      <td>${SIMBOLO_OCULTO_CARTERA}</td>
-      <td class="text-end">$${valorUnitario.toFixed(2)}</td>
-      <td class="text-end">$${SIMBOLO_OCULTO_CARTERA}</td>
-    `;
-    T_BODY_CARTERA.appendChild(fila);
+    const cantidadNormal = cartera.get(simbolo) || 0;
+    const bloquesPF = PLAZOS_FIJOS.filter(
+      (pf) => pf.simbolo === simbolo && pf.cantidad > 1e-12,
+    );
+
+    // 1) Fila para la parte normal (si existe)
+    if (cantidadNormal > 1e-12) {
+      const filaNormal = document.createElement("tr");
+      filaNormal.innerHTML = `
+        <td>${simbolo}</td>
+        <td>${SIMBOLO_OCULTO_CARTERA}</td>
+        <td>NA</td>
+        <td class="text-end">$${valorUnitario.toFixed(2)}</td>
+        <td class="text-end">${SIMBOLO_OCULTO_CARTERA}</td>
+      `;
+      T_BODY_CARTERA.appendChild(filaNormal);
+    }
+
+    // 2) Filas de plazos fijos
+    bloquesPF.forEach((bloque) => {
+      const filaPF = document.createElement("tr");
+      filaPF.innerHTML = `
+        <td>${simbolo}</td>
+        <td>${SIMBOLO_OCULTO_CARTERA}</td>
+        <td>${bloque.diasPlazo}</td>
+        <td class="text-end">$${valorUnitario.toFixed(2)}</td>
+        <td class="text-end">${SIMBOLO_OCULTO_CARTERA}</td>
+      `;
+      T_BODY_CARTERA.appendChild(filaPF);
+    });
   });
 
   VALOR_CARTERA.textContent = `$${SIMBOLO_OCULTO}`;
 }
+
+
+
+
+
+
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
   RESULTADO_OPERACION.classList.remove(
@@ -135,29 +330,64 @@ function mostrarResultado(mensaje, tipo) {
 // ------------------
 // CARTERA DEL USUARIO
 // ------------------
+//SP CAMBIOS
 function renderizarCartera() {
   const cartera = CUENTA.obtenerCartera();
   T_BODY_CARTERA.innerHTML = "";
   let total = 0;
 
-  cartera.forEach((cantidad, simbolo) => {
+  const simbolos = obtenerSimbolosCarteraYPlazos();
+
+  simbolos.forEach((simbolo) => {
     const activo = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
     const valorUnitario = activo ? activo.getPrecio() : 0;
-    const valorTotal = cantidad * valorUnitario;
-    total += valorTotal;
 
-    const fila = document.createElement("tr");
-    fila.innerHTML = `
-      <td>${simbolo}</td>
-      <td>${cantidad.toFixed(4)}</td>
-      <td class="text-end">$${valorUnitario.toFixed(2)}</td>
-      <td class="text-end">$${valorTotal.toFixed(2)}</td>
-    `;
-    T_BODY_CARTERA.appendChild(fila);
+    // Cantidad normal: lo que está realmente en la cuenta
+    const cantidadNormal = cartera.get(simbolo) || 0;
+
+    // Bloques de plazo fijo de ese símbolo
+    const bloquesPF = PLAZOS_FIJOS.filter(
+      (pf) => pf.simbolo === simbolo && pf.cantidad > 1e-12,
+    );
+
+    // 1) Fila para la parte normal (si existe)
+    if (cantidadNormal > 1e-12) {
+      const valorNormal = cantidadNormal * valorUnitario;
+      total += valorNormal;
+
+      const filaNormal = document.createElement("tr");
+      filaNormal.innerHTML = `
+        <td>${simbolo}</td>
+        <td>${cantidadNormal.toFixed(4)}</td>
+        <td>NA</td>
+        <td class="text-end">$${valorUnitario.toFixed(2)}</td>
+        <td class="text-end">$${valorNormal.toFixed(2)}</td>
+      `;
+      T_BODY_CARTERA.appendChild(filaNormal);
+    }
+
+    // 2) Filas para cada plazo fijo (también suman al valor total)
+    bloquesPF.forEach((bloque) => {
+      const valorPF = bloque.cantidad * valorUnitario;
+      total += valorPF;
+
+      const filaPF = document.createElement("tr");
+      filaPF.innerHTML = `
+        <td>${simbolo}</td>
+        <td>${bloque.cantidad.toFixed(4)}</td>
+        <td>${bloque.diasPlazo}</td>
+        <td class="text-end">$${valorUnitario.toFixed(2)}</td>
+        <td class="text-end">$${valorPF.toFixed(2)}</td>
+      `;
+      T_BODY_CARTERA.appendChild(filaPF);
+    });
   });
 
   VALOR_CARTERA.textContent = `$${total.toFixed(2)}`;
 }
+
+
+
 
 // ------------------
 // MERCADO DE ACTIVOS
@@ -207,14 +437,7 @@ ACTIVOS.forEach((activo) => {
   SELECT_ACTIVO.appendChild(option);
 });
 
-//sp
-SELECT_SIMULADORACT.innerHTML = '<option value="">Seleccione un activo</option>';
-ACTIVOS.forEach((activo) => {
-  const option = document.createElement("option");
-  option.value = activo.getSimbolo();
-  option.textContent = `${activo.getSimbolo()} - ${activo.getNombre()}`;
-  SELECT_SIMULADORACT.appendChild(option);
-});
+
 
 
 // ------------------
@@ -239,6 +462,7 @@ SELECT_TIPO.addEventListener("change", () => {
 // ------------------
 // FUNCIONES DE PRESENTACIÓN (para el modal)
 // ------------------
+//SP CAMBIOS
 function generarMensajeOperacion({
   tipo,
   activo,
@@ -246,10 +470,12 @@ function generarMensajeOperacion({
   monto,
   precioUnitario,
   comisionPorcentaje,
+  diasPlazo,
+  tasaAnual,
 }) {
   const comisionMonto = monto * comisionPorcentaje;
   const total =
-    tipo === "compra"
+    tipo === "compra" || tipo === "compra_plazo"
       ? monto + comisionMonto
       : tipo === "venta"
         ? monto - comisionMonto
@@ -263,13 +489,17 @@ function generarMensajeOperacion({
   return `
     <strong>Tipo:</strong> ${tipo.toUpperCase()}<br>
     ${activo ? `<strong>Activo:</strong> ${descripcionActivo}<br>` : ""}
-    ${cantidad ? `<strong>Cantidad:</strong> ${cantidad}<br>` : ""}
+    ${cantidad ? `<strong>Cantidad estimada:</strong> ${cantidad.toFixed(6)}<br>` : ""}
+    ${diasPlazo ? `<strong>Días plazo:</strong> ${diasPlazo}<br>` : ""}
+    ${typeof tasaAnual === "number" ? `<strong>Tasa anual:</strong> ${tasaAnual.toFixed(2)}%<br>` : ""}
     ${precioUnitario ? `<strong>Precio unitario:</strong> $${precioUnitario.toFixed(2)}<br>` : ""}
     <strong>Subtotal:</strong> $${monto.toFixed(2)}<br>
     <strong>Comisión (${(comisionPorcentaje * 100).toFixed(1)}%):</strong> $${comisionMonto.toFixed(2)}<br>
     <strong>Total ${tipo === "venta" ? "a recibir" : "a pagar"}:</strong> $${total.toFixed(2)}
   `;
 }
+
+
 
 // ------------------
 // EVENTOS DE MERCADO (botones de compra/venta)
@@ -315,8 +545,10 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
 // ------------------
 // FORMULARIO DE OPERACIONES (transferencia)
 // ------------------
+//SP CAMBIOS
 FORM_OPERACION.addEventListener("submit", (e) => {
   e.preventDefault();
+
   const tipo = SELECT_TIPO.value;
   const monto = parseFloat(document.getElementById("montoOperacion").value);
   const simboloActivo = SELECT_ACTIVO.value;
@@ -329,67 +561,211 @@ FORM_OPERACION.addEventListener("submit", (e) => {
   const activoSeleccionado = ACTIVOS.find(
     (a) => a.getSimbolo() === simboloActivo,
   );
+
   let comisionPorcentaje = 0;
-  if (tipo === "compra") comisionPorcentaje = 0.02;
+
+  if (tipo === "compra" || tipo === "compra_plazo") comisionPorcentaje = 0.02;
   else if (tipo === "venta") comisionPorcentaje = 0.01;
   else if (tipo === "transferencia") comisionPorcentaje = 0.015;
 
+  // --------- manejo especial para compra en plazo fijo ----------
+  let diasPlazo = null;
+  let tasaAnual = null;
+
+  if (tipo === "compra_plazo") {
+    if (!SELECT_PLAZO_FIJO || !SELECT_PLAZO_FIJO.value) {
+      mostrarResultado(
+        "Debe seleccionar un plazo para la compra en plazo fijo.",
+        "alert-danger",
+      );
+      return;
+    }
+    diasPlazo = parseInt(SELECT_PLAZO_FIJO.value, 10);
+    tasaAnual = TASAS_PLAZO_FIJO.get(diasPlazo);
+    if (tasaAnual == null) {
+      mostrarResultado(
+        "No se encontró una tasa para el plazo seleccionado.",
+        "alert-danger",
+      );
+      return;
+    }
+  }
+
+  // Cantidad estimada (solo si hay activo)
+  let precioUnitario = null;
+  let cantidad = null;
+
+  if (activoSeleccionado) {
+    precioUnitario = activoSeleccionado.getPrecio();
+    if (precioUnitario > 0 && (tipo === "compra" || tipo === "compra_plazo" || tipo === "venta")) {
+      cantidad = monto / precioUnitario;
+    }
+  }
+
+  // --------- guardamos la operación pendiente COMPLETA ----------
   operacionPendiente = {
     tipo,
     monto,
-    activo: activoSeleccionado,
+    activo: activoSeleccionado || null,
     comisionPorcentaje,
+    diasPlazo,
+    tasaAnual,
+    cantidad,
   };
 
+  // Previsualización en el modal
   MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
     tipo,
-    activo: activoSeleccionado,
+    activo: activoSeleccionado || null,
     monto,
     comisionPorcentaje,
-    precioUnitario: activoSeleccionado ? activoSeleccionado.getPrecio() : null,
+    diasPlazo,
+    tasaAnual,
+    cantidad: cantidad || null,
+    precioUnitario,
   });
+
   MODAL.show();
 });
+
+
 
 // ------------------
 // CONFIRMAR TRANSACCIÓN (desde el modal)
 // ------------------
+//SP CAMBIOS
 BOTON_CONFIRMAR.addEventListener("click", () => {
   if (!operacionPendiente) return;
-  const { tipo, monto, activo, cantidad } = operacionPendiente;
+
+  const {
+    tipo,
+    monto,
+    activo,
+    comisionPorcentaje,
+    diasPlazo,
+    tasaAnual,
+    cantidad,
+  } = operacionPendiente;
+
 
   try {
     if (tipo === "compra") {
+      if (!activo) throw new Error("Debe seleccionar un activo para realizar la compra.");
       ExchangeService.comprarActivo(CUENTA, activo, monto);
       mostrarResultado(
-        `Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+        `Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(
+          2,
+        )}.`,
+        "alert-success",
+      );
+    } else if (tipo === "compra_plazo") {
+              if (!activo) {
+        throw new Error("Debe seleccionar un activo para realizar la compra");
+      }
+      if (!diasPlazo || tasaAnual == null) {
+        throw new Error(
+          "Faltan datos del plazo fijo (días o tasa anual). Vuelva a cargar la operación.",
+        );
+      }
+
+      // Cantidad de referencia del activo (solo para mostrar)
+      const precioUnitario = activo.getPrecio();
+      const cantidadComprada =
+        precioUnitario > 0 ? monto / precioUnitario : 0;
+
+      // Comisión sobre el monto (la misma que se mostró en el modal)
+      const comisionMonto = monto * (comisionPorcentaje || 0);
+      const totalADebitar = monto + comisionMonto;
+
+      // 🧷 Importante:
+      // En un plazo fijo NO compramos unidades vendibles:
+      // solo bloqueamos dinero (se descuenta principal + comisión del saldo)
+      CUENTA.retirar(totalADebitar);
+
+      // Registramos el plazo fijo (bloqueado hasta el vencimiento)
+      registrarPlazoFijoEnCartera(
+        activo.getSimbolo(),
+        cantidadComprada,
+        diasPlazo,
+        tasaAnual,
+        monto, // principal que se devolverá (más interés) al vencimiento
+      );
+
+      mostrarResultado(
+        `Compra en plazo fijo confirmada para ${activo.getSimbolo()} a ${diasPlazo} día(s) con tasa anual ${tasaAnual.toFixed(
+          2,
+        )}%.`,
         "alert-success",
       );
     } else if (tipo === "venta") {
-      ExchangeService.venderActivo(CUENTA, activo, monto);
-      mostrarResultado(
-        `Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
-        "alert-success",
+      if (!activo) throw new Error("Debe seleccionar un activo para realizar la venta.");
+
+      const precioUnitario = activo.getPrecio();
+      const cantidadAVender =
+        precioUnitario > 0 ? monto / precioUnitario : 0;
+
+      //  Controlamos que no use unidades de plazos fijos NO vencidos
+      validarYRegistrarVentaConPlazoFijo(
+        activo.getSimbolo(),
+        cantidadAVender,
       );
+
+      // Si no tiró error, podemos ejecutar la venta normalmente
+      ExchangeService.venderActivo(CUENTA, activo, monto);
+
+      mostrarResultado(
+        `Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(
+          2,
+        )}.`,
+        "alert-success",
+  );
     } else if (tipo === "transferencia") {
       const codigoBanco = SELECT_BANCO.value;
       const bancoDestino = BANCOS_LOCALES.find(
         (b) => b.getCodigo() === codigoBanco,
       );
-      if (!bancoDestino)
+      if (!bancoDestino) {
         throw new Error("Debe seleccionar un banco destino válido.");
+      }
+
+      // Acreditamos intereses de plazos vencidos antes de transferir
+      acreditarInteresesPlazoFijoVencidos();
+
+      const saldoDisponible = CUENTA.getSaldoReal();
+      if (monto > saldoDisponible + 1e-8) {
+        throw new Error(
+          `Saldo insuficiente para transferir $${monto.toFixed(
+            2,
+          )}. Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
+        );
+      }
+
       const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
       mostrarResultado(mensaje, "alert-success");
     }
 
+    // Después de ejecutar la operación, refrescamos cartera
     renderizarCartera();
-    MODAL.hide();
+
+    // Reset de formulario y estados de campos dependientes
+    FORM_OPERACION.reset();
+    if (SELECT_TIPO) {
+      actualizarVisibilidadCamposOperacion();
+    }
+    if (INPUT_TASA_PLAZO) {
+      INPUT_TASA_PLAZO.value = "";
+    }
+
+    // Limpiamos la operación pendiente y cerramos el modal
     operacionPendiente = null;
+    MODAL.hide();
   } catch (err) {
     mostrarResultado(err.message, "alert-danger");
     MODAL.hide();
   }
 });
+
+
 
 // ------------------
 // MOSTRAR / OCULTAR SALDO
@@ -412,77 +788,6 @@ BOTON_TOGGLE_MONTO.addEventListener("click", () => {
     ? "Ocultar Montos"
     : "Mostrar Montos";
 });
-
-//SP
-// ------------------
-// SIMULADOR DE INVERSIÓN (Earnpark-like)
-// ------------------
-function toMoney(n) {
-  return Number(n).toLocaleString("es-UY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USDT";
-}
-
-function periodsPerYear(kind) {
-  if (kind === "daily") return 365;
-  if (kind === "monthly") return 12;
-  return 1; // yearly
-}
-
-FORM_SIMULACION.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  // Validaciones básicas
-  const simbolo = SELECT_SIMULADORACT.value;
-  if (!simbolo) {
-    ESTADO_CALCULO.textContent = "Seleccioná un activo para simular.";
-    ESTADO_CALCULO.classList.remove("visually-hidden");
-    return;
-  }
-
-  const P = Number.parseFloat(INPUT_INITIAL.value);
-  const apr = Number.parseFloat(INPUT_APR.value); // % anual
-  const comp = SELECT_COMPOUND.value;              // daily | monthly | yearly
-  const years = Number.parseInt(INPUT_YEARS.value, 10);
-
-  if (!Number.isFinite(P) || P < 0) {
-    ESTADO_CALCULO.textContent = "El monto inicial debe ser un número válido.";
-    ESTADO_CALCULO.classList.remove("visually-hidden");
-    return;
-  }
-  if (!Number.isFinite(apr) || apr < 0) {
-    ESTADO_CALCULO.textContent = "La tasa anual (APR) debe ser un número válido.";
-    ESTADO_CALCULO.classList.remove("visually-hidden");
-    return;
-  }
-  if (!Number.isInteger(years) || years <= 0) {
-    ESTADO_CALCULO.textContent = "El período debe ser un entero mayor o igual a 1 año.";
-    ESTADO_CALCULO.classList.remove("visually-hidden");
-    return;
-  }
-
-  ESTADO_CALCULO.classList.add("visually-hidden");
-
-  // Interés compuesto: FV = P * (1 + r/m)^(m * years)
-  const m = periodsPerYear(comp);
-  const r = apr / 100;
-  const i = r / m;
-  const n = m * years;
-  const FV = P * Math.pow(1 + i, n);
-
-  const intereses = FV - P;
-  const depositos = 0; // sin aportes periódicos por ahora
-
-  // Actualizar UI de resultados
-  R_INTERES.textContent = toMoney(intereses);
-  R_DEPOSITOS.textContent = toMoney(depositos);
-  R_IMPORTE.textContent = toMoney(P);
-
-  // Mensaje accesible
-  ESTADO_CALCULO.textContent = `Simulación lista. Capital final estimado: ${toMoney(FV)}. Intereses: ${toMoney(intereses)}.`;
-  ESTADO_CALCULO.classList.remove("visually-hidden");
-});
-// El importe incial en resultados no se setea una vez que los valores se calculan
-// no deberia borrarse los datos de los campos cuando doy a calcular
-//Mensaje aclarando que esto es un estimado en caso de no tocar la inversion en el periodo seleccionado 
 
 // ------------------
 // INICIALIZACIÓN DE UI
