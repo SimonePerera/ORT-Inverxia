@@ -5,7 +5,8 @@ import { Activo } from "../domain/entities/asset.js";
 import { Banco } from "../domain/entities/bank.js";
 import { ExchangeService } from "../domain/services/exchangeService.js";
 import { BankService } from "../domain/services/bankService.js";
-import { SimulationService } from "../domain/services/simulationService.js";
+//SP PREGUNTAR
+//import { SimulationService } from "../domain/services/simulationService.js";
 //import { AlertService } from "../domain/services/alertService.js";
 
 // ------------------
@@ -43,23 +44,13 @@ function registrarPlazoFijoEnCartera(
   if (!simbolo || !cantidad || !diasPlazo || !montoInvertido) return;
   PLAZOS_FIJOS.push({
     simbolo,
-    cantidad,          // unidades de referencia (solo para mostrar)
+    cantidad, // unidades de referencia (solo para mostrar)
     diasPlazo,
-    tasa: tasaAnual,   // % anual
+    tasa: tasaAnual, // % anual
     fechaInicio: new Date(),
-    montoInvertido,    // dinero que se “bloqueó” en el plazo fijo
+    montoInvertido, // dinero que se “bloqueó” en el plazo fijo
     interesAcreditado: false,
   });
-}
-
-
-// Para mostrar algo en la columna "Días plazo" de la cartera
-function obtenerResumenPlazoPorSimbolo(simbolo) {
-  const bloques = PLAZOS_FIJOS.filter((pf) => pf.simbolo === simbolo);
-  if (bloques.length === 0) return "NA";
-  // Si hay varios plazos, mostramos el mayor como referencia
-  const maxDias = Math.max(...bloques.map((pf) => pf.diasPlazo));
-  return `${maxDias}`;
 }
 
 function estaPlazoFijoVencido(bloque) {
@@ -71,13 +62,21 @@ function estaPlazoFijoVencido(bloque) {
   return hoy >= fin;
 }
 
+function obtenerFechaVencimiento(bloque) {
+  const msPorDia = 24 * 60 * 60 * 1000;
+  const fin = new Date(
+    bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia,
+  );
+  return fin.toLocaleDateString("es-UY");
+}
+
 function acreditarInteresesPlazoFijoVencidos() {
   PLAZOS_FIJOS.forEach((bloque) => {
     // Si no venció o ya se acreditó, no hacemos nada
     if (!estaPlazoFijoVencido(bloque) || bloque.interesAcreditado) return;
 
     const principal = bloque.montoInvertido;
-    const tasa = bloque.tasa;      // % anual
+    const tasa = bloque.tasa; // % anual
     const dias = bloque.diasPlazo;
 
     // Interés simple proporcional a los días
@@ -139,7 +138,6 @@ function obtenerSimbolosCarteraYPlazos() {
   return Array.from(simbolos);
 }
 
-
 // ------------------
 // INSTANCIAS PRINCIPALES
 // ------------------
@@ -156,7 +154,6 @@ const ACTIVOS = [
   new Activo("MC", "MichiCorp", 235),
   new Activo("MSFT", "Microsoft", 210),
 ];
-const ACTIVO_POR_DEFECTO = ACTIVOS[0];
 
 // ------------------
 // BANCOS LOCALES
@@ -180,11 +177,9 @@ const BOTON_TOGGLE_MONTO = document.getElementById("toggleMonto");
 let saldoVisible = true;
 let montoVisible = true;
 
-
 const FORM_OPERACION = document.getElementById("formOperacion");
 const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
 //SP
-
 const SELECT_TIPO = document.getElementById("tipoOperacion");
 const SELECT_ACTIVO = document.getElementById("activoOperacion");
 const SELECT_BANCO = document.getElementById("bancoDestino");
@@ -194,11 +189,11 @@ const GRUPO_PLAZO_FIJO = document.getElementById("grupoPlazoFijo");
 const GRUPO_TASA_PLAZO = document.getElementById("grupoTasaPlazo");
 const SELECT_PLAZO_FIJO = document.getElementById("plazoFijoDias");
 const INPUT_TASA_PLAZO = document.getElementById("tasaAnualPlazo");
-
-
 const T_BODY_ACTIVOS = document.getElementById("tbodyActivos");
-const T_BODY_CARTERA = document.getElementById("tbodyCartera");
+const T_BODY_CARTERA_NORMAL = document.getElementById("tbodyCarteraNormal");
+const T_BODY_CARTERA_PLAZOS = document.getElementById("tbodyCarteraPlazos");
 const VALOR_CARTERA = document.getElementById("valorCartera");
+
 
 // ------------------
 // MODAL DE CONFIRMACIÓN
@@ -246,7 +241,6 @@ if (SELECT_PLAZO_FIJO) {
   SELECT_PLAZO_FIJO.addEventListener("change", actualizarTasaPlazo);
 }
 
-
 // ------------------
 // FUNCIONES AUXILIARES
 // // ------------------
@@ -259,16 +253,14 @@ function actualizarSaldo() {
     : SIMBOLO_OCULTO;
 }
 
-
 function actualizarMonto() {
-  montoVisible ? 
-  renderizarCartera() 
-  : ocultarColumnasCartera();
+  montoVisible ? renderizarCartera() : ocultarColumnasCartera();
 }
 
 function ocultarColumnasCartera() {
   const cartera = CUENTA.obtenerCartera();
-  T_BODY_CARTERA.innerHTML = "";
+  T_BODY_CARTERA_NORMAL.innerHTML = "";
+  T_BODY_CARTERA_PLAZOS.innerHTML = "";
 
   const simbolos = obtenerSimbolosCarteraYPlazos();
 
@@ -278,42 +270,43 @@ function ocultarColumnasCartera() {
 
     const cantidadNormal = cartera.get(simbolo) || 0;
     const bloquesPF = PLAZOS_FIJOS.filter(
-      (pf) => pf.simbolo === simbolo && pf.cantidad > 1e-12,
+      (pf) =>
+        pf.simbolo === simbolo &&
+        pf.cantidad > 1e-12 &&
+        !pf.interesAcreditado,
     );
 
-    // 1) Fila para la parte normal (si existe)
+    // 1) Tabla de compras normales (montos ocultos)
     if (cantidadNormal > 1e-12) {
       const filaNormal = document.createElement("tr");
       filaNormal.innerHTML = `
         <td>${simbolo}</td>
         <td>${SIMBOLO_OCULTO_CARTERA}</td>
-        <td>NA</td>
         <td class="text-end">$${valorUnitario.toFixed(2)}</td>
         <td class="text-end">${SIMBOLO_OCULTO_CARTERA}</td>
       `;
-      T_BODY_CARTERA.appendChild(filaNormal);
+      T_BODY_CARTERA_NORMAL.appendChild(filaNormal);
     }
 
-    // 2) Filas de plazos fijos
+    // 2) Tabla de plazos fijos (montos ocultos, pero mostrando plazo y vencimiento)
     bloquesPF.forEach((bloque) => {
+      const fechaVenc = obtenerFechaVencimiento(bloque);
+
       const filaPF = document.createElement("tr");
       filaPF.innerHTML = `
         <td>${simbolo}</td>
         <td>${SIMBOLO_OCULTO_CARTERA}</td>
         <td>${bloque.diasPlazo}</td>
+        <td>${fechaVenc}</td>
         <td class="text-end">$${valorUnitario.toFixed(2)}</td>
         <td class="text-end">${SIMBOLO_OCULTO_CARTERA}</td>
       `;
-      T_BODY_CARTERA.appendChild(filaPF);
+      T_BODY_CARTERA_PLAZOS.appendChild(filaPF);
     });
   });
 
   VALOR_CARTERA.textContent = `$${SIMBOLO_OCULTO}`;
 }
-
-
-
-
 
 
 function mostrarResultado(mensaje, tipo) {
@@ -333,7 +326,8 @@ function mostrarResultado(mensaje, tipo) {
 //SP CAMBIOS
 function renderizarCartera() {
   const cartera = CUENTA.obtenerCartera();
-  T_BODY_CARTERA.innerHTML = "";
+  T_BODY_CARTERA_NORMAL.innerHTML = "";
+  T_BODY_CARTERA_PLAZOS.innerHTML = "";
   let total = 0;
 
   const simbolos = obtenerSimbolosCarteraYPlazos();
@@ -342,15 +336,18 @@ function renderizarCartera() {
     const activo = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
     const valorUnitario = activo ? activo.getPrecio() : 0;
 
-    // Cantidad normal: lo que está realmente en la cuenta
+    // Cantidad normal: lo que está realmente en la cuenta (compras normales)
     const cantidadNormal = cartera.get(simbolo) || 0;
 
-    // Bloques de plazo fijo de ese símbolo
+    // Bloques de plazo fijo activos (no vencidos / no liquidados)
     const bloquesPF = PLAZOS_FIJOS.filter(
-      (pf) => pf.simbolo === simbolo && pf.cantidad > 1e-12,
+      (pf) =>
+        pf.simbolo === simbolo &&
+        pf.cantidad > 1e-12 &&
+        !pf.interesAcreditado,
     );
 
-    // 1) Fila para la parte normal (si existe)
+    // 1) Tabla de compras normales
     if (cantidadNormal > 1e-12) {
       const valorNormal = cantidadNormal * valorUnitario;
       total += valorNormal;
@@ -359,34 +356,34 @@ function renderizarCartera() {
       filaNormal.innerHTML = `
         <td>${simbolo}</td>
         <td>${cantidadNormal.toFixed(4)}</td>
-        <td>NA</td>
         <td class="text-end">$${valorUnitario.toFixed(2)}</td>
         <td class="text-end">$${valorNormal.toFixed(2)}</td>
       `;
-      T_BODY_CARTERA.appendChild(filaNormal);
+      T_BODY_CARTERA_NORMAL.appendChild(filaNormal);
     }
 
-    // 2) Filas para cada plazo fijo (también suman al valor total)
+    // 2) Tabla de plazos fijos
     bloquesPF.forEach((bloque) => {
       const valorPF = bloque.cantidad * valorUnitario;
       total += valorPF;
+
+      const fechaVenc = obtenerFechaVencimiento(bloque);
 
       const filaPF = document.createElement("tr");
       filaPF.innerHTML = `
         <td>${simbolo}</td>
         <td>${bloque.cantidad.toFixed(4)}</td>
         <td>${bloque.diasPlazo}</td>
+        <td>${fechaVenc}</td>
         <td class="text-end">$${valorUnitario.toFixed(2)}</td>
         <td class="text-end">$${valorPF.toFixed(2)}</td>
       `;
-      T_BODY_CARTERA.appendChild(filaPF);
+      T_BODY_CARTERA_PLAZOS.appendChild(filaPF);
     });
   });
 
   VALOR_CARTERA.textContent = `$${total.toFixed(2)}`;
 }
-
-
 
 
 // ------------------
@@ -436,9 +433,6 @@ ACTIVOS.forEach((activo) => {
   option.textContent = `${activo.getSimbolo()} - ${activo.getNombre()}`;
   SELECT_ACTIVO.appendChild(option);
 });
-
-
-
 
 // ------------------
 // COMPORTAMIENTO DE FORMULARIO
@@ -499,8 +493,6 @@ function generarMensajeOperacion({
   `;
 }
 
-
-
 // ------------------
 // EVENTOS DE MERCADO (botones de compra/venta)
 // ------------------
@@ -514,6 +506,7 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
 
   const fila = boton.closest("tr");
   const inputCantidad = fila.querySelector(`input[data-simbolo="${simbolo}"]`);
+  //SP BORRAR
   const cantidad = parseFloat(inputCantidad.value);
 
   if (Number.isNaN(cantidad) || cantidad <= 0) {
@@ -597,7 +590,10 @@ FORM_OPERACION.addEventListener("submit", (e) => {
 
   if (activoSeleccionado) {
     precioUnitario = activoSeleccionado.getPrecio();
-    if (precioUnitario > 0 && (tipo === "compra" || tipo === "compra_plazo" || tipo === "venta")) {
+    if (
+      precioUnitario > 0 &&
+      (tipo === "compra" || tipo === "compra_plazo" || tipo === "venta")
+    ) {
       cantidad = monto / precioUnitario;
     }
   }
@@ -628,8 +624,6 @@ FORM_OPERACION.addEventListener("submit", (e) => {
   MODAL.show();
 });
 
-
-
 // ------------------
 // CONFIRMAR TRANSACCIÓN (desde el modal)
 // ------------------
@@ -637,29 +631,20 @@ FORM_OPERACION.addEventListener("submit", (e) => {
 BOTON_CONFIRMAR.addEventListener("click", () => {
   if (!operacionPendiente) return;
 
-  const {
-    tipo,
-    monto,
-    activo,
-    comisionPorcentaje,
-    diasPlazo,
-    tasaAnual,
-    cantidad,
-  } = operacionPendiente;
-
+  const { tipo, monto, activo, comisionPorcentaje, diasPlazo, tasaAnual } =
+    operacionPendiente;
 
   try {
     if (tipo === "compra") {
-      if (!activo) throw new Error("Debe seleccionar un activo para realizar la compra.");
+      if (!activo)
+        throw new Error("Debe seleccionar un activo para realizar la compra.");
       ExchangeService.comprarActivo(CUENTA, activo, monto);
       mostrarResultado(
-        `Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(
-          2,
-        )}.`,
+        `Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
         "alert-success",
       );
     } else if (tipo === "compra_plazo") {
-              if (!activo) {
+      if (!activo) {
         throw new Error("Debe seleccionar un activo para realizar la compra");
       }
       if (!diasPlazo || tasaAnual == null) {
@@ -670,8 +655,7 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 
       // Cantidad de referencia del activo (solo para mostrar)
       const precioUnitario = activo.getPrecio();
-      const cantidadComprada =
-        precioUnitario > 0 ? monto / precioUnitario : 0;
+      const cantidadComprada = precioUnitario > 0 ? monto / precioUnitario : 0;
 
       // Comisión sobre el monto (la misma que se mostró en el modal)
       const comisionMonto = monto * (comisionPorcentaje || 0);
@@ -698,27 +682,22 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
         "alert-success",
       );
     } else if (tipo === "venta") {
-      if (!activo) throw new Error("Debe seleccionar un activo para realizar la venta.");
+      if (!activo)
+        throw new Error("Debe seleccionar un activo para realizar la venta.");
 
       const precioUnitario = activo.getPrecio();
-      const cantidadAVender =
-        precioUnitario > 0 ? monto / precioUnitario : 0;
+      const cantidadAVender = precioUnitario > 0 ? monto / precioUnitario : 0;
 
       //  Controlamos que no use unidades de plazos fijos NO vencidos
-      validarYRegistrarVentaConPlazoFijo(
-        activo.getSimbolo(),
-        cantidadAVender,
-      );
+      validarYRegistrarVentaConPlazoFijo(activo.getSimbolo(), cantidadAVender);
 
       // Si no tiró error, podemos ejecutar la venta normalmente
       ExchangeService.venderActivo(CUENTA, activo, monto);
 
       mostrarResultado(
-        `Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(
-          2,
-        )}.`,
+        `Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
         "alert-success",
-  );
+      );
     } else if (tipo === "transferencia") {
       const codigoBanco = SELECT_BANCO.value;
       const bancoDestino = BANCOS_LOCALES.find(
@@ -764,8 +743,6 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
     MODAL.hide();
   }
 });
-
-
 
 // ------------------
 // MOSTRAR / OCULTAR SALDO
@@ -865,4 +842,3 @@ mostrarNoticiaActual();
 
 // Cambiar cada 5 segundos
 setInterval(mostrarNoticiaActual, 5000);
-

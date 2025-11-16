@@ -55,7 +55,9 @@
               >
             </li>
             <li class="nav-item">
-              <a class="nav-link fw-semibold" href="index.html#operacionesHeading"
+              <a
+                class="nav-link fw-semibold"
+                href="index.html#operacionesHeading"
                 >Operaciones</a
               >
             </li>
@@ -96,11 +98,9 @@
           <div class="card-body">
             <!-- help -->
             <p class="text-muted mb-3">
-            Ingresá los datos para estimar tus
-            <strong>ganancias</strong> simulando un plazo fijo.
+              Ingresá los datos para estimar tus
+              <strong>ganancias</strong> simulando un plazo fijo.
             </p>
-
-
 
             <!-- form -->
             <form id="formGanancias" class="row g-3" novalidate>
@@ -162,34 +162,33 @@
                 </div>
               </div>
 
-            <!-- Período en días (plazo fijo) -->
-            <div class="col-md-4">
-            <label for="periodYears" class="form-label">
-                Período (plazo fijo)
-            </label>
-            <select
-                id="periodYears"
-                class="form-select"
-                required
-                aria-describedby="ayudaPeriodo"
-            >
-                <option value="">Seleccione un plazo</option>
-                <option value="30">30 días</option>
-                <option value="60">60 días</option>
-                <option value="91">91 días</option>
-                <option value="120">120 días</option>
-                <option value="181">181 días</option>
-                <option value="270">270 días</option>
-                <option value="367">367 días</option>
-                <option value="547">547 días</option>
-                <option value="732">732 días</option>
-            </select>
-            <div id="ayudaPeriodo" class="form-text">
-                Plazo del plazo fijo en días (mismos períodos que la compra de plazo fijo).
-            </div>
-            </div>
-
-
+              <!-- Período en días (plazo fijo) -->
+              <div class="col-md-4">
+                <label for="periodYears" class="form-label">
+                  Período (plazo fijo)
+                </label>
+                <select
+                  id="periodYears"
+                  class="form-select"
+                  required
+                  aria-describedby="ayudaPeriodo"
+                >
+                  <option value="">Seleccione un plazo</option>
+                  <option value="30">30 días</option>
+                  <option value="60">60 días</option>
+                  <option value="91">91 días</option>
+                  <option value="120">120 días</option>
+                  <option value="181">181 días</option>
+                  <option value="270">270 días</option>
+                  <option value="367">367 días</option>
+                  <option value="547">547 días</option>
+                  <option value="732">732 días</option>
+                </select>
+                <div id="ayudaPeriodo" class="form-text">
+                  Plazo del plazo fijo en días (mismos períodos que la compra de
+                  plazo fijo).
+                </div>
+              </div>
 
               <!-- Botón -->
               <div class="col-12 d-flex justify-content-end">
@@ -206,10 +205,7 @@
                 <div class="col-md-4">
                   <div class="border rounded p-3 bg-light h-100">
                     <p class="mb-1 text-muted">Intereses generados</p>
-                    <p
-                      id="rInteres"
-                      class="fs-5 fw-bold text-success mb-0"
-                    >
+                    <p id="rInteres" class="fs-5 fw-bold text-success mb-0">
                       –
                     </p>
                   </div>

@@ -103,19 +103,17 @@ html {
 /* BOTONES PERSONALIZADOS                 */
 /* -------------------------------------- */
 
-
 .simularButton {
-  color: #ffffff;                         
-  background-color: #097b6f;           
-  border-color: #0a7b70;           
-  font-weight : 10;
+  color: #ffffff;
+  background-color: #097b6f;
+  border-color: #0a7b70;
+  font-weight: 10;
   margin-top: 8%;
-
 }
 
 .simularButton:hover {
   color: #000;
-  background-color: #12b0a0;           
+  background-color: #12b0a0;
   border-color: #097b6f;
 }
 
@@ -123,7 +121,6 @@ html {
 .simularButton.active,
 .show > .simularButton.dropdown-toggle {
   color: #000;
-  background-color: #065950;           
+  background-color: #065950;
   border-color: #08574e;
 }
-

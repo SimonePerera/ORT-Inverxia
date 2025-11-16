@@ -16,7 +16,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <!-- Estilos propios -->
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
 
   <body>
@@ -25,7 +25,7 @@
       <div class="container">
         <a
           class="navbar-brand fw-bold d-flex align-items-center gap-2"
-          href="index.html"
+          href="#"
         >
           <i class="bi bi-graph-up"></i>
           Inverxia
@@ -71,9 +71,29 @@
             </li>
           </ul>
 
-          <span class="navbar-text text-white-50 small">
-            Proyecto académico – Universidad ORT Uruguay
-          </span>
+          <div class="dropdown">
+            <button
+              class="btn btn-light dropdown-toggle d-flex align-items-center gap-2"
+              type="button"
+              id="dropdownUser"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-circle fs-5 text-primary"></i>
+              <span id="user" class="fw-semibold text-primary"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li>
+                <a
+                  class="dropdown-item text-danger fw-semibold"
+                  href="/login"
+                  id="logout"
+                >
+                  <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -96,10 +116,7 @@
                   <p class="fs-5 fw-semibold mb-1">
                     Disponible: $<span id="saldoValor">10000</span>
                   </p>
-                  <button
-                    id="toggleSaldo"
-                    class="btn btn-secondary btn-sm"
-                  >
+                  <button id="toggleSaldo" class="btn btn-secondary btn-sm">
                     Ocultar saldo
                   </button>
                 </div>
@@ -131,42 +148,54 @@
           <div class="card-header bg-primary text-white">
             <h2 id="carteraHeading" class="fs-4 mb-0">Mi Cartera</h2>
           </div>
+         
           <div class="card-body">
-            <p class="text-muted mb-3">Resumen de activos que posee</p>
-
-            <div class="table-responsive">
-              <table
-                class="table table-striped align-middle mb-0"
-                id="tablaCartera"
-              >
-               <thead class="table-primary text-white">
+            <!-- Tabla de compras normales -->
+            <h3 class="fs-6 mb-2">Activos en cuenta</h3>
+            <div class="table-responsive mb-3">
+             <table  class="table table-striped align-middle mb-0"              >
+                <thead class="table-primary text-white">
                   <tr>
-                    <th scope="col">Símbolo</th>
-                    <th scope="col">Cantidad</th>
-                    <th scope="col" class="text-center">Días plazo</th>
+                    <th scope="col">Activo</th>
+                    <th scope="col" class="text-top">Cantidad</th>
                     <th scope="col" class="text-end">Precio (USD)</th>
                     <th scope="col" class="text-end">Valor Total (USD)</th>
                   </tr>
                 </thead>
-                <tbody id="tbodyCartera">
-                  <!-- Se llena dinámicamente desde main.js -->
-                </tbody>
+                <tbody id="tbodyCarteraNormal"></tbody>
+              </table>
+            </div>
+
+            <!-- Tabla de plazos fijos -->
+            <h3 class="fs-6 mt-3">Plazos fijos</h3>
+            <div class="table-responsive mb-3">
+             <table  class="table table-striped align-middle mb-0">
+                <thead class="table-primary text-white">
+                  <tr>
+                    <th scope="col">Activo</th>
+                    <th scope="col" class="text-top">Cantidad</th>
+                    <th scope="col">Días plazo</th>
+                    <th scope="col" class="text-top">Fecha vencimiento</th>
+                    <th scope="col" class="text-end">Precio (USD)</th>
+                    <th scope="col" class="text-end">Valor Total (USD)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyCarteraPlazos"></tbody>
                 <tfoot class="table-light">
                   <tr>
-                    <th colspan="4" class="text-end">
+                    <th colspan="5" class="text-end">
                       Valor total de la cartera:
                     </th>
                     <th id="valorCartera" class="text-end">$0.00</th>
                   </tr>
                 </tfoot>
-
               </table>
-            </div>            
-            <div>
-              <button id="toggleMonto" class="btn btn-secondary btn-sm">
-                Ocultar Monto
-              </button>
             </div>
+            <div>
+            <button id="toggleMonto" type="button" class="btn btn-secondary btn-sm">
+                Ocultar Monto
+            </button>
+          </div>
           </div>
         </div>
       </section>
@@ -187,7 +216,7 @@
               <strong>USDT</strong>.
             </p>
 
-                       <form id="formOperacion" class="row g-3">
+            <form id="formOperacion" class="row g-3">
               <div class="col-md-4">
                 <label for="tipoOperacion" class="form-label">Operación</label>
                 <select id="tipoOperacion" class="form-select" required>
@@ -239,7 +268,9 @@
 
               <!-- Campo PLazo Fijo: tasa anual -->
               <div class="col-md-4" id="grupoTasaPlazo" style="display: none">
-                <label for="tasaAnualPlazo" class="form-label">Tasa anual (%)</label>
+                <label for="tasaAnualPlazo" class="form-label"
+                  >Tasa anual (%)</label
+                >
                 <input
                   type="text"
                   id="tasaAnualPlazo"
@@ -268,7 +299,6 @@
               </div>
             </form>
 
-
             <div
               id="resultadoOperacion"
               class="alert mt-4 visually-hidden"
@@ -278,7 +308,7 @@
         </div>
       </section>
 
-<!-- SECCIÓN MERCADO DE ACTIVOS -->
+      <!-- SECCIÓN MERCADO DE ACTIVOS -->
       <section aria-labelledby="mercadoHeading" class="mb-5">
         <div class="card shadow-sm border-0">
           <div class="card-header bg-primary text-white">
@@ -310,7 +340,6 @@
           </div>
         </div>
       </section>
-
     </main>
 
     <!-- FOOTER -->
