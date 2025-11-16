@@ -65,7 +65,7 @@
               <a class="nav-link fw-semibold" href="#mercadoHeading">Mercado</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link fw-semibold" href="#simuladorHeading"
+              <a class="nav-link fw-semibold" href="simulador.html"
                 >Simulación</a
               >
             </li>
@@ -116,10 +116,7 @@
                   <p class="fs-5 fw-semibold mb-1">
                     Disponible: $<span id="saldoValor">10000</span>
                   </p>
-                  <button
-                    id="toggleSaldo"
-                    class="btn btn-outline-primary btn-sm"
-                  >
+                  <button id="toggleSaldo" class="btn btn-secondary btn-sm">
                     Ocultar saldo
                   </button>
                 </div>
@@ -171,28 +168,42 @@
             >
             </i>
           </div>
+         
           <div class="card-body">
-            <p class="text-muted mb-3">Resumen de activos que posee</p>
-
-            <div class="table-responsive">
-              <table
-                class="table table-striped align-middle mb-0"
-                id="tablaCartera"
-              >
+            <!-- Tabla de compras normales -->
+            <h3 class="fs-6 mb-2">Activos en cuenta</h3>
+            <div class="table-responsive mb-3">
+             <table  class="table table-striped align-middle mb-0"              >
                 <thead class="table-primary text-white">
                   <tr>
-                    <th scope="col">Símbolo</th>
-                    <th scope="col">Cantidad</th>
+                    <th scope="col">Activo</th>
+                    <th scope="col" class="text-top">Cantidad</th>
                     <th scope="col" class="text-end">Precio (USD)</th>
                     <th scope="col" class="text-end">Valor Total (USD)</th>
                   </tr>
                 </thead>
-                <tbody id="tbodyCartera">
-                  <!-- Se llena dinámicamente desde main.js -->
-                </tbody>
+                <tbody id="tbodyCarteraNormal"></tbody>
+              </table>
+            </div>
+
+            <!-- Tabla de plazos fijos -->
+            <h3 class="fs-6 mt-3">Plazos fijos</h3>
+            <div class="table-responsive mb-3">
+             <table  class="table table-striped align-middle mb-0">
+                <thead class="table-primary text-white">
+                  <tr>
+                    <th scope="col">Activo</th>
+                    <th scope="col" class="text-top">Cantidad</th>
+                    <th scope="col">Días plazo</th>
+                    <th scope="col" class="text-top">Fecha vencimiento</th>
+                    <th scope="col" class="text-end">Precio (USD)</th>
+                    <th scope="col" class="text-end">Valor Total (USD)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyCarteraPlazos"></tbody>
                 <tfoot class="table-light">
                   <tr>
-                    <th colspan="3" class="text-end">
+                    <th colspan="5" class="text-end">
                       Valor total de la cartera:
                     </th>
                     <th id="valorCartera" class="text-end">$0.00</th>
@@ -200,6 +211,11 @@
                 </tfoot>
               </table>
             </div>
+            <div>
+            <button id="toggleMonto" type="button" class="btn btn-secondary btn-sm">
+                Ocultar Monto
+            </button>
+          </div>
           </div>
         </div>
       </section>
@@ -235,6 +251,7 @@
                 <label for="tipoOperacion" class="form-label">Operación</label>
                 <select id="tipoOperacion" class="form-select" required>
                   <option value="compra">Compra</option>
+                  <option value="compra_plazo">Compra en plazo fijo</option>
                   <option value="venta">Venta</option>
                   <option value="transferencia">Transferencia</option>
                 </select>
@@ -259,7 +276,41 @@
                 />
               </div>
 
-              <div class="col-md-6" id="grupoBanco" style="display: none">
+              <!-- Campo PLazo Fijo: plazo en días -->
+              <div class="col-md-4" id="grupoPlazoFijo" style="display: none">
+                <label for="plazoFijoDias" class="form-label">Plazo</label>
+                <div class="input-group">
+                  <select id="plazoFijoDias" class="form-select">
+                    <option value="">Seleccione plazo</option>
+                    <option value="30">30</option>
+                    <option value="60">60</option>
+                    <option value="91">91</option>
+                    <option value="120">120</option>
+                    <option value="181">181</option>
+                    <option value="270">270</option>
+                    <option value="367">367</option>
+                    <option value="547">547</option>
+                    <option value="732">732</option>
+                  </select>
+                  <span class="input-group-text">días</span>
+                </div>
+              </div>
+
+              <!-- Campo PLazo Fijo: tasa anual -->
+              <div class="col-md-4" id="grupoTasaPlazo" style="display: none">
+                <label for="tasaAnualPlazo" class="form-label"
+                  >Tasa anual (%)</label
+                >
+                <input
+                  type="text"
+                  id="tasaAnualPlazo"
+                  class="form-control"
+                  readonly
+                />
+              </div>
+
+              <!-- Campo Transferencia: banco destino -->
+              <div class="col-md-4" id="grupoBanco" style="display: none">
                 <label for="bancoDestino" class="form-label"
                   >Banco destino</label
                 >
@@ -328,79 +379,6 @@
           </div>
         </div>
       </section>
-
-      <!-- SECCIÓN SIMULADOR -->
-      <section aria-labelledby="simuladorHeading" class="mb-5">
-        <div class="card shadow-sm border-0">
-          <div
-            class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
-          >
-            <h2 id="simuladorHeading" class="fs-4 mb-0">
-              Simulación de Inversión
-            </h2>
-            <i
-              class="bi bi-info-circle text-light"
-              data-bs-toggle="tooltip"
-              data-bs-placement="right"
-              title="Esta sección permite realizar una simulación de la inversión sin ver un efecto en el total de la cartera."
-              style="cursor: pointer"
-            >
-            </i>
-          </div>
-          <div class="card-body">
-            <p class="text-muted mb-3">
-              Ingresá un monto y una variación porcentual para estimar el
-              resultado de una inversión simulada.
-            </p>
-
-            <form id="formSimulacion" class="row g-3">
-              <div class="col-md-4">
-                <label for="montoSimulacion" class="form-label"
-                  >Monto (USD)</label
-                >
-                <input
-                  type="number"
-                  id="montoSimulacion"
-                  class="form-control"
-                  min="1"
-                  required
-                  aria-describedby="ayudaMontoSimulacion"
-                />
-                <div id="ayudaMontoSimulacion" class="form-text">
-                  Es el dinero que invertirías.
-                </div>
-              </div>
-              <div class="col-md-4">
-                <label for="variacion" class="form-label">Variación (%)</label>
-                <input
-                  type="number"
-                  id="variacion"
-                  class="form-control"
-                  required
-                  aria-describedby="ayudaVariacion"
-                />
-                <div id="ayudaVariacion" class="form-text">
-                  Porcentaje estimado de ganancia o pérdida.
-                </div>
-              </div>
-              <div class="col-md-4 d-flex align-items-end">
-                <button
-                  type="submit"
-                  class="btn btn-info w-100 text-white fw-semibold"
-                >
-                  Simular
-                </button>
-              </div>
-            </form>
-
-            <div
-              id="resultadoSimulacion"
-              class="alert alert-secondary mt-4 visually-hidden"
-              role="status"
-            ></div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- FOOTER -->
@@ -411,7 +389,7 @@
         </p>
         <p class="mb-0 small">
           Proyecto académico – Universidad ORT Uruguay<br />
-          Desarrollado por: F. Guldenstern, G. Gonzatto y M. Perera
+          Desarrollado por: F. Guldenstern, A. Gonzatto y S. Perera
         </p>
       </div>
     </footer>
