@@ -19,7 +19,17 @@ export class Activo {
     if (this.#precio <= 0 || isNaN(this.#precio)) {
       throw new Error("El precio del activo debe ser mayor que cero.");
     }
+    const estadosPermitidos = ["up", "down"];
+    if (!estadosPermitidos.includes(this.#estado)) {
+      throw new Error(
+        `El estado es inválido. Debe ser uno de: ${estadosPermitidos.join(", ")}.`,
+      );
+    }
   }
+
+  // ------------------------------------
+  // getters
+  // ------------------------------------
 
   getSimbolo() {
     return this.#simbolo;
@@ -37,11 +47,23 @@ export class Activo {
     return this.#estado;
   }
 
+  // ------------------------------------
+  // setters
+  // ------------------------------------
+
   setPrecio(nuevoPrecio) {
     if (nuevoPrecio <= 0 || isNaN(nuevoPrecio)) {
       throw new Error("El nuevo precio debe ser válido.");
     }
     this.#precio = nuevoPrecio;
+  }
+
+  setEstado(estado) {
+    const estadosPermitidos = ["up", "down"];
+    if (!estadosPermitidos.includes(estado)) {
+      throw new Error("Estado inválido.");
+    }
+    this.#estado = estado;
   }
 
   toString() {

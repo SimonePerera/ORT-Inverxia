@@ -1,6 +1,6 @@
 // src/domain/services/exchangeService.js
 import { Cuenta } from "../entities/account.js";
-import { Activo } from "../entities/asset.js";
+import { Activo } from "../entities/activo.js";
 
 // --------- CONSTANTES (sin números mágicos) ---------
 const COMISION_COMPRA_POR_DEFECTO = 0.02; // 2%

@@ -1,5 +1,5 @@
 //RF18 Controla errores y notificaciones relacionadas con saldos insuficientes o validaciones previas.
-import { Banco } from "../entities/bank.js";
+import { Banco } from "../entities/banco.js";
 import { Cuenta } from "../entities/account.js";
 
 // --------- CONSTANTE GLOBAL (sin números mágicos) ---------

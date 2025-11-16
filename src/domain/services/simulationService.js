@@ -1,5 +1,5 @@
 //RF 21 (simulación de inversiones sin afectar la cuenta).
-import { Activo } from "../entities/asset.js";
+import { Activo } from "../entities/activo.js";
 
 export class SimulationService {
   static simularInversion(activo, monto, variacionPorcentual) {

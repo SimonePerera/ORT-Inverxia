@@ -1,8 +1,7 @@
 // src/interface/main.js
 /* global bootstrap */
-import { Cuenta } from "/domain/entities/account.js";
-import { Activo } from "/domain/entities/asset.js";
-import { Banco } from "/domain/entities/bank.js";
+import { Activo } from "/domain/entities/activo.js";
+import { Banco } from "/domain/entities/banco.js";
 import { ExchangeService } from "/domain/services/exchangeService.js";
 import { BankService } from "/domain/services/bankService.js";
 import { SimulationService } from "/domain/services/simulationService.js";
@@ -112,12 +111,18 @@ let operacionPendiente = null;
 // FUNCIONES AUXILIARES
 // ------------------
 function actualizarSaldo() {
-  SALDO_VALOR.textContent = saldoVisible ? CUENTA.getSaldoReal().toFixed(2) : SIMBOLO_OCULTO;
+  SALDO_VALOR.textContent = saldoVisible
+    ? CUENTA.getSaldoReal().toFixed(2)
+    : SIMBOLO_OCULTO;
 }
 
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
-  RESULTADO_OPERACION.classList.remove("alert-success", "alert-danger", "visually-hidden");
+  RESULTADO_OPERACION.classList.remove(
+    "alert-success",
+    "alert-danger",
+    "visually-hidden",
+  );
   RESULTADO_OPERACION.classList.add(tipo);
   actualizarSaldo();
 }
@@ -159,25 +164,28 @@ function renderizarActivos() {
     const fila = document.createElement("tr");
     fila.innerHTML = `
       <td>
-        <div class="d-flex flex-column">
+        <div class="d-flex flex-column flex-md-row align-items-md-center gap-1">
           <span>${activo.getNombre()}</span>
-          <small class="text-muted">${activo.getSimbolo()}</small>
+          <small class="text-muted">(${activo.getSimbolo()})</small>
         </div>
       </td>
-      <td>$${activo.getPrecio().toFixed(2)} <i class="bi bi-arrow-${activo.getEstado()}-right-circle"></i></td>
-      <td class="text-end">
-        <div class="d-flex align-items-start gap-2">
+      <td>
+        <div class="d-flex flex-column flex-md-row align-items-md-center gap-1">
+          <span>$${activo.getPrecio().toFixed(2)}</span>
+          <i class="bi bi-arrow-${activo.getEstado()}-right-circle"></i>
+        </div>
+      </td>
+      <td class="text-center">
+        <div class="d-flex flex-column flex-md-row justify-content-md-center align-items-md-center gap-2 h-100">
           <input type="number" min="1" value="1"
-            class="form-control form-control-sm text-center"
+            class="form-control form-control-sm text-center d-block d-md-inline mx-auto mx-md-0"
             style="width: 80px;"
             data-simbolo="${activo.getSimbolo()}"
             aria-label="Cantidad a operar para ${activo.getNombre()}">
-          <div class="d-flex flex-column gap-1">
-            <button class="btn btn-sm btn-success px-3"
-              data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
-            <button class="btn btn-sm btn-danger px-3"
-              data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
-          </div>
+          <button class="btn btn-sm btn-success px-3"
+            data-accion="compra" data-simbolo="${activo.getSimbolo()}">Comprar</button>
+          <button class="btn btn-sm btn-danger px-3"
+            data-accion="venta" data-simbolo="${activo.getSimbolo()}">Vender</button>
         </div>
       </td>
     `;
@@ -224,11 +232,26 @@ SELECT_TIPO.addEventListener("change", () => {
 // ------------------
 // FUNCIONES DE PRESENTACIÓN (para el modal)
 // ------------------
-function generarMensajeOperacion({ tipo, activo, cantidad, monto, precioUnitario, comisionPorcentaje }) {
+function generarMensajeOperacion({
+  tipo,
+  activo,
+  cantidad,
+  monto,
+  precioUnitario,
+  comisionPorcentaje,
+}) {
   const comisionMonto = monto * comisionPorcentaje;
-  const total = tipo === "compra" ? monto + comisionMonto : tipo === "venta" ? monto - comisionMonto : monto + comisionMonto;
+  const total =
+    tipo === "compra"
+      ? monto + comisionMonto
+      : tipo === "venta"
+        ? monto - comisionMonto
+        : monto + comisionMonto;
 
-  const descripcionActivo = activo && activo.getSimbolo ? `${activo.getSimbolo()} (${activo.getNombre()})` : "-";
+  const descripcionActivo =
+    activo && activo.getSimbolo
+      ? `${activo.getSimbolo()} (${activo.getNombre()})`
+      : "-";
 
   return `
 <strong>Tipo:</strong> ${tipo.toUpperCase()}<br>
@@ -289,7 +312,9 @@ FORM_OPERACION.addEventListener("submit", (e) => {
     mostrarResultado("Monto inválido.", "alert-danger");
     return;
   }
-  const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simboloActivo);
+  const activoSeleccionado = ACTIVOS.find(
+    (a) => a.getSimbolo() === simboloActivo,
+  );
   let comisionPorcentaje = 0;
   if (tipo === "compra") comisionPorcentaje = 0.02;
   else if (tipo === "venta") comisionPorcentaje = 0.01;
@@ -321,15 +346,28 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 
   try {
     if (tipo === "compra") {
-      usuario.agregarTransaccion(ExchangeService.comprarActivo(CUENTA, activo, monto));
-      mostrarResultado(`Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
+      usuario.agregarTransaccion(
+        ExchangeService.comprarActivo(CUENTA, activo, monto),
+      );
+      mostrarResultado(
+        `Compra confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+        "alert-success",
+      );
     } else if (tipo === "venta") {
-      usuario.agregarTransaccion(ExchangeService.venderActivo(CUENTA, activo, monto));
-      mostrarResultado(`Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
+      usuario.agregarTransaccion(
+        ExchangeService.venderActivo(CUENTA, activo, monto),
+      );
+      mostrarResultado(
+        `Venta confirmada: ${cantidad} unidad(es) de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+        "alert-success",
+      );
     } else if (tipo === "transferencia") {
       const codigoBanco = SELECT_BANCO.value;
-      const bancoDestino = BANCOS_LOCALES.find((b) => b.getCodigo() === codigoBanco);
-      if (!bancoDestino) throw new Error("Debe seleccionar un banco destino válido.");
+      const bancoDestino = BANCOS_LOCALES.find(
+        (b) => b.getCodigo() === codigoBanco,
+      );
+      if (!bancoDestino)
+        throw new Error("Debe seleccionar un banco destino válido.");
       const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
       mostrarResultado(mensaje, "alert-success");
     }
@@ -350,7 +388,9 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 BOTON_TOGGLE_SALDO.addEventListener("click", () => {
   saldoVisible = !saldoVisible;
   actualizarSaldo();
-  BOTON_TOGGLE_SALDO.textContent = saldoVisible ? "Ocultar saldo" : "Mostrar saldo";
+  BOTON_TOGGLE_SALDO.textContent = saldoVisible
+    ? "Ocultar saldo"
+    : "Mostrar saldo";
 });
 
 // ------------------
@@ -361,7 +401,11 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
   const monto = parseFloat(document.getElementById("montoSimulacion").value);
   const variacion = parseFloat(document.getElementById("variacion").value);
 
-  const resultado = SimulationService.simularInversion(ACTIVO_POR_DEFECTO, monto, variacion);
+  const resultado = SimulationService.simularInversion(
+    ACTIVO_POR_DEFECTO,
+    monto,
+    variacion,
+  );
 
   RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% →
     $${resultado.resultado}`;
@@ -372,7 +416,7 @@ function cargarUser() {
   SPAN_USER.innerHTML += `${usuario.getNombre()}`;
 }
 
-LOGOUT.addEventListener("click", (e) => {
+LOGOUT.addEventListener("click", () => {
   actualizarUsuario();
   localStorage.clear();
 });
@@ -394,7 +438,9 @@ if (document.readyState === "loading") {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  const tooltipTriggerList = document.querySelectorAll(
+    '[data-bs-toggle="tooltip"]',
+  );
   [...tooltipTriggerList].forEach((el) => new bootstrap.Tooltip(el));
 });
 
@@ -430,7 +476,8 @@ const NOTICIAS = [
     color: "text-success",
   },
   {
-    texto: "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.",
+    texto:
+      "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.",
     icono: "bi-cpu",
     color: "text-info",
   },

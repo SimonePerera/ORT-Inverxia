@@ -1,341 +1,477 @@
 <!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plataforma de Intercambio de Activos Financieros</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plataforma de Intercambio de Activos Financieros</title>
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Íconos de Bootstrap -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Íconos de Bootstrap -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <!-- Estilos propios -->
-  <link rel="stylesheet" href="/style.css" />
-</head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+      <div class="container">
+        <a
+          class="navbar-brand fw-bold d-flex align-items-center gap-2"
+          href="#"
+        >
+          <i class="bi bi-graph-up"></i>
+          Inverxia
+        </a>
 
-<body>
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-        <i class="bi bi-graph-up"></i>
-        Inverxia
-      </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContenido"
+          aria-controls="navbarContenido"
+          aria-expanded="false"
+          aria-label="Alternar navegación"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContenido"
-        aria-controls="navbarContenido" aria-expanded="false" aria-label="Alternar navegación">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarContenido">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link active fw-semibold" aria-current="page" href="#saldoHeading">Saldo</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link fw-semibold" href="#carteraHeading">Cartera</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link fw-semibold" href="#operacionesHeading">Operaciones</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link fw-semibold" href="#mercadoHeading">Mercado</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link fw-semibold" href="#simuladorHeading">Simulación</a>
-          </li>
-        </ul>
-
-        <div class="dropdown">
-          <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="dropdownUser"
-            data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="bi bi-person-circle fs-5 text-primary"></i>
-            <span id="user" class="fw-semibold text-primary"></span>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow">
-            <li>
-              <a class="dropdown-item text-danger fw-semibold" href="/login" id="logout">
-                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
-              </a>
+        <div class="collapse navbar-collapse" id="navbarContenido">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a
+                class="nav-link active fw-semibold"
+                aria-current="page"
+                href="#saldoHeading"
+                >Saldo</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="#carteraHeading">Cartera</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="#operacionesHeading"
+                >Operaciones</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="#mercadoHeading">Mercado</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="#simuladorHeading"
+                >Simulación</a
+              >
             </li>
           </ul>
+
+          <div class="dropdown">
+            <button
+              class="btn btn-light dropdown-toggle d-flex align-items-center gap-2"
+              type="button"
+              id="dropdownUser"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-circle fs-5 text-primary"></i>
+              <span id="user" class="fw-semibold text-primary"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li>
+                <a
+                  class="dropdown-item text-danger fw-semibold"
+                  href="/login"
+                  id="logout"
+                >
+                  <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <!-- MAIN -->
-  <main class="container my-4">
-    <!-- SECCIÓN SALDOS -->
-    <section aria-labelledby="saldoHeading" class="mb-5">
-      <div class="row g-4">
-        <!-- CARD: Saldo -->
-        <div class="col-md-6">
-          <div class="card bg-light border-0 shadow-sm h-100">
-            <div class="card-body d-flex justify-content-between align-items-center">
-              <div>
-                <h2 id="saldoHeading" class="fs-4 text-primary mb-2">
-                  Mi Saldo
-                </h2>
-                <p class="fs-5 fw-semibold mb-1">
-                  Disponible: $<span id="saldoValor">10000</span>
-                </p>
-                <button id="toggleSaldo" class="btn btn-outline-primary btn-sm">
-                  Ocultar saldo
+    <!-- MAIN -->
+    <main class="container my-4">
+      <!-- SECCIÓN SALDOS -->
+      <section aria-labelledby="saldoHeading" class="mb-5">
+        <div class="row g-4">
+          <!-- CARD: Saldo -->
+          <div class="col-md-6">
+            <div class="card bg-light border-0 shadow-sm h-100">
+              <div
+                class="card-body d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <h2 id="saldoHeading" class="fs-4 text-primary mb-2">
+                    Mi Saldo
+                  </h2>
+                  <p class="fs-5 fw-semibold mb-1">
+                    Disponible: $<span id="saldoValor">10000</span>
+                  </p>
+                  <button
+                    id="toggleSaldo"
+                    class="btn btn-outline-primary btn-sm"
+                  >
+                    Ocultar saldo
+                  </button>
+                </div>
+                <i
+                  class="bi bi-wallet2 text-primary"
+                  style="font-size: 3rem"
+                ></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD: Noticias del mercado -->
+          <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+              <div
+                class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
+              >
+                <h3 class="fs-5 mb-0">Noticias del mercado</h3>
+                <i
+                  class="bi bi-info-circle text-light"
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="right"
+                  title="Esta sección muestra noticias relevantes al mundo de las financias."
+                  style="cursor: pointer"
+                >
+                </i>
+              </div>
+              <div class="card-body bg-light" id="contenedorNoticias">
+                <p class="text-muted fst-italic mb-0">Cargando noticias...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN CARTERA -->
+      <section aria-labelledby="carteraHeading" class="mb-5">
+        <div class="card shadow-sm border-0">
+          <div
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between d-flex align-items-center justify-content-between"
+          >
+            <h2 id="carteraHeading" class="fs-4 mb-0">Mi Cartera</h2>
+            <i
+              class="bi bi-info-circle text-light"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Esta sección muestra el saldo disponible en la cartera, separado y detallado por activo comprado."
+              style="cursor: pointer"
+            >
+            </i>
+          </div>
+          <div class="card-body">
+            <p class="text-muted mb-3">Resumen de activos que posee</p>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped align-middle mb-0"
+                id="tablaCartera"
+              >
+                <thead class="table-primary text-white">
+                  <tr>
+                    <th scope="col">Símbolo</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col" class="text-end">Precio (USD)</th>
+                    <th scope="col" class="text-end">Valor Total (USD)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyCartera">
+                  <!-- Se llena dinámicamente desde main.js -->
+                </tbody>
+                <tfoot class="table-light">
+                  <tr>
+                    <th colspan="3" class="text-end">
+                      Valor total de la cartera:
+                    </th>
+                    <th id="valorCartera" class="text-end">$0.00</th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN OPERACIONES -->
+      <section aria-labelledby="operacionesHeading" class="mb-5">
+        <div class="card">
+          <div
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
+          >
+            <h2 id="operacionesHeading" class="fs-4 mb-0">
+              Operaciones financieras
+            </h2>
+            <i
+              class="bi bi-info-circle text-light"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Esta sección permite comprar, vender y transferir una parte de los activos o el mismo en su totalidad."
+              style="cursor: pointer"
+            >
+            </i>
+          </div>
+
+          <div class="card-body">
+            <p class="text-muted mb-4">
+              Seleccione tipo de operación, activo y monto. Transferencias
+              bancarias solo se permiten en
+              <strong>USDT</strong>.
+            </p>
+
+            <form id="formOperacion" class="row g-3">
+              <div class="col-md-4">
+                <label for="tipoOperacion" class="form-label">Operación</label>
+                <select id="tipoOperacion" class="form-select" required>
+                  <option value="compra">Compra</option>
+                  <option value="venta">Venta</option>
+                  <option value="transferencia">Transferencia</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="activoOperacion" class="form-label">Activo</label>
+                <select id="activoOperacion" class="form-select">
+                  <option value="">Seleccione un activo</option>
+                  <!-- Se llena dinámicamente -->
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="montoOperacion" class="form-label">Monto</label>
+                <input
+                  type="number"
+                  id="montoOperacion"
+                  class="form-control"
+                  min="1"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6" id="grupoBanco" style="display: none">
+                <label for="bancoDestino" class="form-label"
+                  >Banco destino</label
+                >
+                <select id="bancoDestino" class="form-select">
+                  <option value="">Seleccione un banco</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 d-flex align-items-end">
+                <button
+                  type="submit"
+                  class="btn btn-success px-4 py-2 fw-semibold"
+                >
+                  Ejecutar operación
                 </button>
               </div>
-              <i class="bi bi-wallet2 text-primary" style="font-size: 3rem"></i>
+            </form>
+
+            <div
+              id="resultadoOperacion"
+              class="alert mt-4 visually-hidden"
+              role="alert"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN MERCADO DE ACTIVOS -->
+      <section aria-labelledby="mercadoHeading" class="mb-5">
+        <div class="card shadow-sm border-0">
+          <div
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
+          >
+            <h2 id="mercadoHeading" class="fs-4 mb-0">Mercado de Activos</h2>
+            <i
+              class="bi bi-info-circle text-light"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Esta sección permite realizar compra y ventas de activos."
+              style="cursor: pointer"
+            >
+            </i>
+          </div>
+          <div class="card-body">
+            <p class="text-muted mb-3">
+              Seleccione un activo para invertir o vender.
+            </p>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped table-hover align-middle mb-0"
+                id="tablaActivos"
+              >
+                <thead class="table-primary text-white">
+                  <tr>
+                    <th scope="col">Activo</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col" class="text-center">Operación</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyActivos">
+                  <!-- Se llena dinámicamente desde main.js -->
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- CARD: Noticias del mercado -->
-        <div class="col-md-6">
-          <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
-              <h3 class="fs-5 mb-0">Noticias del mercado</h3>
-              <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
-                title="Esta sección muestra noticias relevantes al mundo de las financias." style="cursor: pointer">
-              </i>
-            </div>
-            <div class="card-body bg-light" id="contenedorNoticias">
-              <p class="text-muted fst-italic mb-0">Cargando noticias...</p>
-            </div>
+      <!-- SECCIÓN SIMULADOR -->
+      <section aria-labelledby="simuladorHeading" class="mb-5">
+        <div class="card shadow-sm border-0">
+          <div
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
+          >
+            <h2 id="simuladorHeading" class="fs-4 mb-0">
+              Simulación de Inversión
+            </h2>
+            <i
+              class="bi bi-info-circle text-light"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Esta sección permite realizar una simulación de la inversión sin ver un efecto en el total de la cartera."
+              style="cursor: pointer"
+            >
+            </i>
           </div>
-        </div>
-      </div>
-    </section>
+          <div class="card-body">
+            <p class="text-muted mb-3">
+              Ingresá un monto y una variación porcentual para estimar el
+              resultado de una inversión simulada.
+            </p>
 
-    <!-- SECCIÓN CARTERA -->
-    <section aria-labelledby="carteraHeading" class="mb-5">
-      <div class="card shadow-sm border-0">
-        <div
-          class="card-header bg-primary text-white d-flex align-items-center justify-content-between d-flex align-items-center justify-content-between">
-          <h2 id="carteraHeading" class="fs-4 mb-0">Mi Cartera</h2>
-          <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
-            title="Esta sección muestra el saldo disponible en la cartera, separado y detallado por activo comprado."
-            style="cursor: pointer">
-          </i>
-        </div>
-        <div class="card-body">
-          <p class="text-muted mb-3">Resumen de activos que posee</p>
-
-          <div class="table-responsive">
-            <table class="table table-striped align-middle mb-0" id="tablaCartera">
-              <thead class="table-primary text-white">
-                <tr>
-                  <th scope="col">Símbolo</th>
-                  <th scope="col">Cantidad</th>
-                  <th scope="col" class="text-end">Precio (USD)</th>
-                  <th scope="col" class="text-end">Valor Total (USD)</th>
-                </tr>
-              </thead>
-              <tbody id="tbodyCartera">
-                <!-- Se llena dinámicamente desde main.js -->
-              </tbody>
-              <tfoot class="table-light">
-                <tr>
-                  <th colspan="3" class="text-end">
-                    Valor total de la cartera:
-                  </th>
-                  <th id="valorCartera" class="text-end">$0.00</th>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN OPERACIONES -->
-    <section aria-labelledby="operacionesHeading" class="mb-5">
-      <div class="card">
-        <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
-          <h2 id="operacionesHeading" class="fs-4 mb-0">
-            Operaciones financieras
-          </h2>
-          <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
-            title="Esta sección permite comprar, vender y transferir una parte de los activos o el mismo en su totalidad."
-            style="cursor: pointer">
-          </i>
-        </div>
-
-        <div class="card-body">
-          <p class="text-muted mb-4">
-            Seleccione tipo de operación, activo y monto. Transferencias
-            bancarias solo se permiten en
-            <strong>USDT</strong>.
-          </p>
-
-          <form id="formOperacion" class="row g-3">
-            <div class="col-md-4">
-              <label for="tipoOperacion" class="form-label">Operación</label>
-              <select id="tipoOperacion" class="form-select" required>
-                <option value="compra">Compra</option>
-                <option value="venta">Venta</option>
-                <option value="transferencia">Transferencia</option>
-              </select>
-            </div>
-
-            <div class="col-md-4">
-              <label for="activoOperacion" class="form-label">Activo</label>
-              <select id="activoOperacion" class="form-select">
-                <option value="">Seleccione un activo</option>
-                <!-- Se llena dinámicamente -->
-              </select>
-            </div>
-
-            <div class="col-md-4">
-              <label for="montoOperacion" class="form-label">Monto</label>
-              <input type="number" id="montoOperacion" class="form-control" min="1" required />
-            </div>
-
-            <div class="col-md-6" id="grupoBanco" style="display: none">
-              <label for="bancoDestino" class="form-label">Banco destino</label>
-              <select id="bancoDestino" class="form-select">
-                <option value="">Seleccione un banco</option>
-              </select>
-            </div>
-
-            <div class="col-md-6 d-flex align-items-end">
-              <button type="submit" class="btn btn-success px-4 py-2 fw-semibold">
-                Ejecutar operación
-              </button>
-            </div>
-          </form>
-
-          <div id="resultadoOperacion" class="alert mt-4 visually-hidden" role="alert"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN MERCADO DE ACTIVOS -->
-    <section aria-labelledby="mercadoHeading" class="mb-5">
-      <div class="card shadow-sm border-0">
-        <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
-          <h2 id="mercadoHeading" class="fs-4 mb-0">Mercado de Activos</h2>
-          <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
-            title="Esta sección permite realizar compra y ventas de activos." style="cursor: pointer">
-          </i>
-        </div>
-        <div class="card-body">
-          <p class="text-muted mb-3">
-            Seleccione un activo para invertir o vender.
-          </p>
-
-          <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle mb-0" id="tablaActivos">
-              <thead class="table-primary text-white">
-                <tr>
-                  <th scope="col">Activo</th>
-                  <th scope="col">Precio</th>
-                  <th scope="col" class="text-center">Operación</th>
-                </tr>
-              </thead>
-              <tbody id="tbodyActivos">
-                <!-- Se llena dinámicamente desde main.js -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN SIMULADOR -->
-    <section aria-labelledby="simuladorHeading" class="mb-5">
-      <div class="card shadow-sm border-0">
-        <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
-          <h2 id="simuladorHeading" class="fs-4 mb-0">
-            Simulación de Inversión
-          </h2>
-          <i class="bi bi-info-circle text-light" data-bs-toggle="tooltip" data-bs-placement="right"
-            title="Esta sección permite realizar una simulación de la inversión sin ver un efecto en el total de la cartera."
-            style="cursor: pointer">
-          </i>
-        </div>
-        <div class="card-body">
-          <p class="text-muted mb-3">
-            Ingresá un monto y una variación porcentual para estimar el
-            resultado de una inversión simulada.
-          </p>
-
-          <form id="formSimulacion" class="row g-3">
-            <div class="col-md-4">
-              <label for="montoSimulacion" class="form-label">Monto (USD)</label>
-              <input type="number" id="montoSimulacion" class="form-control" min="1" required
-                aria-describedby="ayudaMontoSimulacion" />
-              <div id="ayudaMontoSimulacion" class="form-text">
-                Es el dinero que invertirías.
+            <form id="formSimulacion" class="row g-3">
+              <div class="col-md-4">
+                <label for="montoSimulacion" class="form-label"
+                  >Monto (USD)</label
+                >
+                <input
+                  type="number"
+                  id="montoSimulacion"
+                  class="form-control"
+                  min="1"
+                  required
+                  aria-describedby="ayudaMontoSimulacion"
+                />
+                <div id="ayudaMontoSimulacion" class="form-text">
+                  Es el dinero que invertirías.
+                </div>
               </div>
-            </div>
-            <div class="col-md-4">
-              <label for="variacion" class="form-label">Variación (%)</label>
-              <input type="number" id="variacion" class="form-control" required aria-describedby="ayudaVariacion" />
-              <div id="ayudaVariacion" class="form-text">
-                Porcentaje estimado de ganancia o pérdida.
+              <div class="col-md-4">
+                <label for="variacion" class="form-label">Variación (%)</label>
+                <input
+                  type="number"
+                  id="variacion"
+                  class="form-control"
+                  required
+                  aria-describedby="ayudaVariacion"
+                />
+                <div id="ayudaVariacion" class="form-text">
+                  Porcentaje estimado de ganancia o pérdida.
+                </div>
               </div>
-            </div>
-            <div class="col-md-4 d-flex align-items-end">
-              <button type="submit" class="btn btn-info w-100 text-white fw-semibold">
-                Simular
-              </button>
-            </div>
-          </form>
+              <div class="col-md-4 d-flex align-items-end">
+                <button
+                  type="submit"
+                  class="btn btn-info w-100 text-white fw-semibold"
+                >
+                  Simular
+                </button>
+              </div>
+            </form>
 
-          <div id="resultadoSimulacion" class="alert alert-secondary mt-4 visually-hidden" role="status"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-dark text-white text-center py-3 mt-5" role="contentinfo">
-    <div class="container">
-      <p class="mb-1">
-        © 2025 Plataforma de Intercambio de Activos Financieros.
-      </p>
-      <p class="mb-0 small">
-        Proyecto académico – Universidad ORT Uruguay<br />
-        Desarrollado por: F. Guldenstern, G. Gonzatto y M. Perera
-      </p>
-    </div>
-  </footer>
-
-  <!-- MODAL DE CONFIRMACIÓN -->
-  <div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header bg-warning text-dark d-flex justify-content-between align-items-center">
-          <div class="d-flex align-items-center gap-2">
-            <h5 class="modal-title fw-semibold mb-0" id="modalConfirmacionLabel">
-              Confirmar transacción
-            </h5>
-            <i class="bi bi-check2-circle text-primary fs-3"></i>
+            <div
+              id="resultadoSimulacion"
+              class="alert alert-secondary mt-4 visually-hidden"
+              role="status"
+            ></div>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
+      </section>
+    </main>
 
-        <div class="modal-body bg-light" id="modalMensaje">
-          ¿Está seguro de que desea realizar esta operación?
-        </div>
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-3 mt-5" role="contentinfo">
+      <div class="container">
+        <p class="mb-1">
+          © 2025 Plataforma de Intercambio de Activos Financieros.
+        </p>
+        <p class="mb-0 small">
+          Proyecto académico – Universidad ORT Uruguay<br />
+          Desarrollado por: F. Guldenstern, G. Gonzatto y M. Perera
+        </p>
+      </div>
+    </footer>
 
-        <div class="modal-footer bg-white">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            Cancelar
-          </button>
-          <button type="button" class="btn btn-primary fw-semibold" id="btnConfirmarOperacion">
-            Aceptar
-          </button>
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div
+      class="modal fade"
+      id="modalConfirmacion"
+      tabindex="-1"
+      aria-labelledby="modalConfirmacionLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div
+            class="modal-header bg-warning text-dark d-flex justify-content-between align-items-center"
+          >
+            <div class="d-flex align-items-center gap-2">
+              <h5
+                class="modal-title fw-semibold mb-0"
+                id="modalConfirmacionLabel"
+              >
+                Confirmar transacción
+              </h5>
+              <i class="bi bi-check2-circle text-primary fs-3"></i>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+
+          <div class="modal-body bg-light" id="modalMensaje">
+            ¿Está seguro de que desea realizar esta operación?
+          </div>
+
+          <div class="modal-footer bg-white">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary fw-semibold"
+              id="btnConfirmarOperacion"
+            >
+              Aceptar
+            </button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- JS de Bootstrap y aplicación -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="/main.js"></script>
-</body>
-
+    <!-- JS de Bootstrap y aplicación -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/main.js"></script>
+  </body>
 </html>
