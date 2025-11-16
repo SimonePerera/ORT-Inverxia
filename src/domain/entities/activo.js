@@ -47,13 +47,10 @@ export class Activo {
     return this.#estado;
   }
 
-<<<<<<< HEAD:src/domain/entities/asset.js
-=======
   // ------------------------------------
   // setters
   // ------------------------------------
 
->>>>>>> dev:src/domain/entities/activo.js
   setPrecio(nuevoPrecio) {
     if (nuevoPrecio <= 0 || isNaN(nuevoPrecio)) {
       throw new Error("El nuevo precio debe ser válido.");

@@ -168,5 +168,64 @@
         "ingresoNeto": 41.58
       }
     ]
+  },
+  {
+    "nombre": "sperera",
+    "password": "sperera",
+    "cuenta": {
+      "id": "sperera-main",
+      "saldo": 8454.85,
+      "cartera": {
+        "AAPL": 0.15333333333333354,
+        "AU": 1
+      }
+    },
+    "historial": [
+      {
+        "fecha": "2025-11-16T21:07:53.371Z",
+        "tipo": "compra",
+        "simbolo": "AAPL",
+        "unidades": 1,
+        "precio": 150,
+        "comision": 0.02,
+        "costoTotal": 153
+      },
+      {
+        "fecha": "2025-11-16T21:09:12.700Z",
+        "tipo": "venta",
+        "simbolo": "AAPL",
+        "unidades": 0.08,
+        "precio": 150,
+        "comision": 0.01,
+        "ingresoNeto": 11.879999999999999
+      },
+      {
+        "fecha": "2025-11-16T21:09:56.060Z",
+        "tipo": "compra",
+        "simbolo": "AU",
+        "unidades": 1,
+        "precio": 1250,
+        "comision": 0.02,
+        "costoTotal": 1275
+      },
+      {
+        "fecha": "2025-11-16T21:10:22.981Z",
+        "tipo": "compra",
+        "simbolo": "AAPL",
+        "unidades": 0.9333333333333333,
+        "precio": 150,
+        "comision": 0.02,
+        "costoTotal": 142.8
+      },
+      {
+        "fecha": "2025-11-16T21:11:00.875Z",
+        "tipo": "venta",
+        "simbolo": "AAPL",
+        "unidades": 1.7,
+        "precio": 150,
+        "comision": 0.01,
+        "ingresoNeto": 252.45
+      }
+    ]
   }
 ]

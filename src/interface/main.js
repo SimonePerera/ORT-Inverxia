@@ -24,7 +24,6 @@ const usuario = Usuario.fromJSON(JSON.parse(localStorage.getItem("usuario")));
 const SIMBOLO_OCULTO = "••••••";
 const SIMBOLO_OCULTO_CARTERA = "•••";
 
-//SP
 // Map de tasas anuales por plazo (en días) para plazos fijos
 const TASAS_PLAZO_FIJO = new Map([
   [30, 2.5],
@@ -99,33 +98,6 @@ function acreditarInteresesPlazoFijoVencidos() {
   });
 }
 
-/**
- * Valida que la cantidad a vender no use unidades de plazos fijos NO vencidos.
- * Si es válido:
- *   - Resta la cantidad correspondiente de los bloques de plazos fijos VENCIDOS.
- * Si no es válido:
- *   - Lanza Error.
- */
-function validarYRegistrarVentaConPlazoFijo(simbolo, cantidadAVender) {
-  const cartera = CUENTA.obtenerCartera();
-  const cantidadTotal = cartera.get(simbolo) || 0;
-
-  // Caso 1: no tiene nada de este activo
-  if (cantidadTotal <= 0) {
-    throw new Error(
-      `No cuentas con posiciones en ${simbolo} para realizar la venta.`,
-    );
-  }
-
-  // Caso 2: quiere vender más de lo que tiene
-  if (cantidadAVender > cantidadTotal + 1e-8) {
-    throw new Error(
-      `No es posible vender ${cantidadAVender.toFixed(4)} ${simbolo} ya que solo se cuenta con ${cantidadTotal.toFixed(4)}.`,
-    );
-  }
-
-  // Como los plazos fijos no son vendibles, no tocamos PLAZOS_FIJOS aquí.
-}
 
 function obtenerSimbolosCarteraYPlazos() {
   const simbolos = new Set();
@@ -212,12 +184,11 @@ let montoVisible = true;
 
 const FORM_OPERACION = document.getElementById("formOperacion");
 const RESULTADO_OPERACION = document.getElementById("resultadoOperacion");
-//SP
 const SELECT_TIPO = document.getElementById("tipoOperacion");
 const SELECT_ACTIVO = document.getElementById("activoOperacion");
 const SELECT_BANCO = document.getElementById("bancoDestino");
 const GRUPO_BANCO = document.getElementById("grupoBanco");
-//SP
+
 const GRUPO_PLAZO_FIJO = document.getElementById("grupoPlazoFijo");
 const GRUPO_TASA_PLAZO = document.getElementById("grupoTasaPlazo");
 const SELECT_PLAZO_FIJO = document.getElementById("plazoFijoDias");
@@ -237,7 +208,7 @@ const BOTON_CONFIRMAR = document.getElementById("btnConfirmarOperacion");
 const MODAL = new bootstrap.Modal(MODAL_ELEMENTO);
 let operacionPendiente = null;
 
-//SP
+
 // ------------------
 // CAMPOS DEPENDIENTES DEL TIPO DE OPERACIÓN PARA  PLAZO FIJO
 // ------------------
@@ -497,7 +468,6 @@ SELECT_TIPO.addEventListener("change", () => {
 // ------------------
 // FUNCIONES DE PRESENTACIÓN (para el modal)
 // ------------------
-//SP CAMBIOS
 function generarMensajeOperacion({
   tipo,
   activo,
@@ -547,7 +517,6 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
 
   const fila = boton.closest("tr");
   const inputCantidad = fila.querySelector(`input[data-simbolo="${simbolo}"]`);
-  //SP BORRAR
   const cantidad = parseFloat(inputCantidad.value);
 
   if (Number.isNaN(cantidad) || cantidad <= 0) {
@@ -660,7 +629,6 @@ FORM_OPERACION.addEventListener("submit", (e) => {
 // ------------------
 // CONFIRMAR TRANSACCIÓN (desde el modal)
 // ------------------
-//SP CAMBIOS
 BOTON_CONFIRMAR.addEventListener("click", () => {
   if (!operacionPendiente) return;
 
@@ -694,7 +662,6 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
       const comisionMonto = monto * (comisionPorcentaje || 0);
       const totalADebitar = monto + comisionMonto;
 
-      // 🧷 Importante:
       // En un plazo fijo NO compramos unidades vendibles:
       // solo bloqueamos dinero (se descuenta principal + comisión del saldo)
       CUENTA.retirar(totalADebitar);
@@ -720,9 +687,6 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 
       const precioUnitario = activo.getPrecio();
       const cantidadAVender = precioUnitario > 0 ? monto / precioUnitario : 0;
-
-      //SP BORRAR FUNC NO USA  Controlamos que no use unidades de plazos fijos NO vencidos  
-      validarYRegistrarVentaConPlazoFijo(activo.getSimbolo(), cantidadAVender);
 
       // Si no tiró error, podemos ejecutar la venta normalmente
       usuario.agregarTransaccion(
@@ -759,7 +723,7 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 
     // Después de ejecutar la operación, refrescamos cartera
     renderizarCartera();
-
+    MODAL.hide();
     // Reset de formulario y estados de campos dependientes
     FORM_OPERACION.reset();
     if (SELECT_TIPO) {
