@@ -1,5 +1,5 @@
 import { Activo } from "./activo.js";
-import { Cuenta } from "./account.js";
+import { Cuenta } from "./cuenta.js";
 
 export class Transaccion {
   #tipo;
@@ -69,8 +69,6 @@ export class Transaccion {
   }
 
   getResumen() {
-    return `${this.#tipo.toUpperCase()} - Monto: $${this.#monto.toFixed(
-      2,
-    )} - Comisión: ${(this.#comision * 100).toFixed(1)}%`;
+    return `${this.#tipo.toUpperCase()} - Monto: $${this.#monto.toFixed(2)} - Comisión: ${(this.#comision * 100).toFixed(1)}%`;
   }
 }

@@ -1,4 +1,4 @@
-import { Cuenta } from "./account.js";
+import { Cuenta } from "./cuenta.js";
 
 export class Usuario {
   #nombre;

@@ -1,5 +1,5 @@
 import { describe, test, expect } from "@jest/globals";
-import { Cuenta } from "../entities/account.js";
+import { Cuenta } from "../entities/cuenta.js";
 import { Activo } from "../entities/activo.js";
 import { ExchangeService } from "../services/exchangeService.js";
 import { BankService } from "../services/bankService.js";

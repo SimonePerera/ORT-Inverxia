@@ -1,6 +1,6 @@
 import { describe, test, expect } from "@jest/globals";
-import { Usuario } from "../entities/user.js";
-import { Cuenta } from "../entities/account.js";
+import { Usuario } from "../entities/usuario.js";
+import { Cuenta } from "../entities/cuenta.js";
 
 describe("Usuario", () => {
   test("crea un usuario con nombre y sin cuentas iniciales", () => {

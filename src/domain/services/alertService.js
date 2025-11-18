@@ -1,4 +1,4 @@
-import { Cuenta } from "../entities/account.js";
+import { Cuenta } from "../entities/cuenta.js";
 
 export class AlertService {
   static verificarSaldo(cuenta, monto) {

@@ -1,5 +1,5 @@
 // src/domain/services/exchangeService.js
-import { Cuenta } from "../entities/account.js";
+import { Cuenta } from "../entities/cuenta.js";
 import { Activo } from "../entities/activo.js";
 
 // --------- CONSTANTES (sin números mágicos) ---------
