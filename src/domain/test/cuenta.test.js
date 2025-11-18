@@ -76,8 +76,9 @@ describe("Cuenta", () => {
     const cuenta = new Cuenta("c1");
     const activo = new Activo("ETH", "Ethereum", 2000, "up");
     cuenta.agregarActivo(activo, 1);
+
     expect(() => cuenta.quitarActivo(activo, 2)).toThrow(
-      "Cantidad insuficiente.",
+      "No tenés suficientes unidades de ETH.",
     );
   });
 

@@ -1,61 +1,49 @@
-import { describe, test, expect } from "@jest/globals";
-import { Usuario } from "../entities/usuario.js";
-import { Cuenta } from "../entities/cuenta.js";
+import { Cuenta } from "./cuenta.js";
 
-describe("Usuario", () => {
-  test("crea un usuario con nombre y sin cuentas iniciales", () => {
-    const u = new Usuario("Félix");
+export class Usuario {
+  #nombre;
+  #cuentas = []; // inicializamos como array vacío
 
-    expect(u.getNombre()).toBe("Félix");
-    expect(u.getCuentas()).toEqual([]);
-    expect(u.getSaldoTotal()).toBe(0);
-  });
+  constructor(nombre) {
+    if (!nombre) throw new Error("El nombre es obligatorio.");
+    this.#nombre = nombre;
+  }
 
-  test("agrega cuentas válidas y calcula el saldo total", () => {
-    const u = new Usuario("Félix");
-    const c1 = new Cuenta("Cuenta Principal", 1000);
-    const c2 = new Cuenta("Ahorros", 500);
+  getNombre() {
+    return this.#nombre;
+  }
 
-    u.agregarCuenta(c1);
-    u.agregarCuenta(c2);
+  agregarCuenta(cuenta) {
+    if (!(cuenta instanceof Cuenta)) {
+      throw new Error("Debe agregarse una instancia válida de Cuenta.");
+    }
+    this.#cuentas.push(cuenta);
+  }
 
-    expect(u.getCuentas()).toHaveLength(2);
-    expect(u.getCuentas()[0]).toBe(c1);
-    expect(u.getCuentas()[1]).toBe(c2);
-    expect(u.getSaldoTotal()).toBe(1500);
-  });
+  getCuentas() {
+    return this.#cuentas;
+  }
 
-  test("lanza error al intentar agregar algo que no es una Cuenta", () => {
-    const u = new Usuario("Félix");
-    const cuentaInvalida = { id: "fake" };
+  getSaldoTotal() {
+    return this.#cuentas.reduce((acc, c) => acc + c.getSaldoReal(), 0);
+  }
 
-    expect(() => u.agregarCuenta(cuentaInvalida)).toThrow(
-      "Debe agregarse una instancia válida de Cuenta.",
-    );
-  });
+  tieneFondosSuficientes(monto) {
+    return this.getSaldoTotal() >= monto;
+  }
 
-  test("indica correctamente si tiene fondos suficientes", () => {
-    const u = new Usuario("Félix");
-    const c1 = new Cuenta("Cuenta Principal", 1000);
-    const c2 = new Cuenta("Ahorros", 500);
+  toJSON() {
+    return {
+      nombre: this.#nombre,
+      cuentas: this.#cuentas.map((c) => c.toJSON()),
+    };
+  }
 
-    u.agregarCuenta(c1);
-    u.agregarCuenta(c2);
-
-    expect(u.tieneFondosSuficientes(1000)).toBe(true);
-    expect(u.tieneFondosSuficientes(1500)).toBe(true);
-    expect(u.tieneFondosSuficientes(1501)).toBe(false);
-  });
-
-  // Tests que validan RF de la entidad Cuenta, los mantengo acá
-  test("permite ocultar el saldo de una cuenta (RF-09)", () => {
-    const c = new Cuenta("Principal", 700);
-    c.toggleOculto();
-    expect(c.getSaldo()).toBe("••••••");
-  });
-
-  test("lanza error por saldo insuficiente al retirar (RF-23)", () => {
-    const c = new Cuenta("Principal", 100);
-    expect(() => c.retirar(300)).toThrow("Saldo insuficiente.");
-  });
-});
+  static fromJSON(json) {
+    const usuario = new Usuario(json.nombre);
+    if (Array.isArray(json.cuentas)) {
+      json.cuentas.forEach((c) => usuario.agregarCuenta(Cuenta.fromJSON(c)));
+    }
+    return usuario;
+  }
+}

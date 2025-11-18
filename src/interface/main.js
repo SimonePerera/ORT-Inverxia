@@ -40,13 +40,7 @@ const TASAS_PLAZO_FIJO = new Map([
 // { simbolo, cantidad, diasPlazo, tasa, fechaInicio }
 const PLAZOS_FIJOS = [];
 
-function registrarPlazoFijoEnCartera(
-  simbolo,
-  cantidad,
-  diasPlazo,
-  tasaAnual,
-  montoInvertido,
-) {
+function registrarPlazoFijoEnCartera(simbolo, cantidad, diasPlazo, tasaAnual, montoInvertido) {
   if (!simbolo || !cantidad || !diasPlazo || !montoInvertido) return;
   PLAZOS_FIJOS.push({
     simbolo,
@@ -62,17 +56,13 @@ function registrarPlazoFijoEnCartera(
 function estaPlazoFijoVencido(bloque) {
   const msPorDia = 24 * 60 * 60 * 1000;
   const hoy = new Date();
-  const fin = new Date(
-    bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia,
-  );
+  const fin = new Date(bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia);
   return hoy >= fin;
 }
 
 function obtenerFechaVencimiento(bloque) {
   const msPorDia = 24 * 60 * 60 * 1000;
-  const fin = new Date(
-    bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia,
-  );
+  const fin = new Date(bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia);
   return fin.toLocaleDateString("es-UY");
 }
 
@@ -248,9 +238,7 @@ function actualizarSaldo() {
   // Antes de mostrar, liquidamos plazos fijos vencidos
   acreditarInteresesPlazoFijoVencidos();
 
-  SALDO_VALOR.textContent = saldoVisible
-    ? CUENTA.getSaldoReal().toFixed(2)
-    : SIMBOLO_OCULTO;
+  SALDO_VALOR.textContent = saldoVisible ? CUENTA.getSaldoReal().toFixed(2) : SIMBOLO_OCULTO;
 }
 
 function actualizarMonto() {
@@ -269,10 +257,7 @@ function ocultarColumnasCartera() {
     const valorUnitario = activo ? activo.getPrecio() : 0;
 
     const cantidadNormal = cartera.get(simbolo) || 0;
-    const bloquesPF = PLAZOS_FIJOS.filter(
-      (pf) =>
-        pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado,
-    );
+    const bloquesPF = PLAZOS_FIJOS.filter((pf) => pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado);
 
     // 1) Tabla de compras normales (montos ocultos)
     if (cantidadNormal > 1e-12) {
@@ -308,11 +293,7 @@ function ocultarColumnasCartera() {
 
 function mostrarResultado(mensaje, tipo) {
   RESULTADO_OPERACION.textContent = mensaje;
-  RESULTADO_OPERACION.classList.remove(
-    "alert-success",
-    "alert-danger",
-    "visually-hidden",
-  );
+  RESULTADO_OPERACION.classList.remove("alert-success", "alert-danger", "visually-hidden");
   RESULTADO_OPERACION.classList.add(tipo);
   actualizarSaldo();
 }
@@ -337,10 +318,7 @@ function renderizarCartera() {
     const cantidadNormal = cartera.get(simbolo) || 0;
 
     // Bloques de plazo fijo activos (no vencidos / no liquidados)
-    const bloquesPF = PLAZOS_FIJOS.filter(
-      (pf) =>
-        pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado,
-    );
+    const bloquesPF = PLAZOS_FIJOS.filter((pf) => pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado);
 
     // 1) Tabla de compras normales
     if (cantidadNormal > 1e-12) {
@@ -458,28 +436,12 @@ SELECT_TIPO.addEventListener("change", () => {
 // ------------------
 // FUNCIONES DE PRESENTACIÓN (para el modal)
 // ------------------
-function generarMensajeOperacion({
-  tipo,
-  activo,
-  cantidad,
-  monto,
-  precioUnitario,
-  comisionPorcentaje,
-  diasPlazo,
-  tasaAnual,
-}) {
+function generarMensajeOperacion({ tipo, activo, cantidad, monto, precioUnitario, comisionPorcentaje, diasPlazo, tasaAnual }) {
   const comisionMonto = monto * comisionPorcentaje;
   const total =
-    tipo === "compra" || tipo === "compra_plazo"
-      ? monto + comisionMonto
-      : tipo === "venta"
-        ? monto - comisionMonto
-        : monto + comisionMonto;
+    tipo === "compra" || tipo === "compra_plazo" ? monto + comisionMonto : tipo === "venta" ? monto - comisionMonto : monto + comisionMonto;
 
-  const descripcionActivo =
-    activo && activo.getSimbolo
-      ? `${activo.getSimbolo()} (${activo.getNombre()})`
-      : "-";
+  const descripcionActivo = activo && activo.getSimbolo ? `${activo.getSimbolo()} (${activo.getNombre()})` : "-";
 
   return `
     <strong>Tipo:</strong> ${tipo.toUpperCase()}<br>
@@ -543,9 +505,7 @@ FORM_OPERACION.addEventListener("submit", (e) => {
     mostrarResultado("Monto inválido.", "alert-danger");
     return;
   }
-  const activoSeleccionado = ACTIVOS.find(
-    (a) => a.getSimbolo() === simboloActivo,
-  );
+  const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simboloActivo);
 
   let comisionPorcentaje = 0;
 
@@ -559,19 +519,13 @@ FORM_OPERACION.addEventListener("submit", (e) => {
 
   if (tipo === "compra_plazo") {
     if (!SELECT_PLAZO_FIJO || !SELECT_PLAZO_FIJO.value) {
-      mostrarResultado(
-        "Debe seleccionar un plazo para la compra en plazo fijo.",
-        "alert-danger",
-      );
+      mostrarResultado("Debe seleccionar un plazo para la compra en plazo fijo.", "alert-danger");
       return;
     }
     diasPlazo = parseInt(SELECT_PLAZO_FIJO.value, 10);
     tasaAnual = TASAS_PLAZO_FIJO.get(diasPlazo);
     if (tasaAnual == null) {
-      mostrarResultado(
-        "No se encontró una tasa para el plazo seleccionado.",
-        "alert-danger",
-      );
+      mostrarResultado("No se encontró una tasa para el plazo seleccionado.", "alert-danger");
       return;
     }
   }
@@ -582,10 +536,7 @@ FORM_OPERACION.addEventListener("submit", (e) => {
 
   if (activoSeleccionado) {
     precioUnitario = activoSeleccionado.getPrecio();
-    if (
-      precioUnitario > 0 &&
-      (tipo === "compra" || tipo === "compra_plazo" || tipo === "venta")
-    ) {
+    if (precioUnitario > 0 && (tipo === "compra" || tipo === "compra_plazo" || tipo === "venta")) {
       cantidad = monto / precioUnitario;
     }
   }
@@ -622,26 +573,18 @@ FORM_OPERACION.addEventListener("submit", (e) => {
 BOTON_CONFIRMAR.addEventListener("click", () => {
   if (!operacionPendiente) return;
 
-  const { tipo, monto, activo, comisionPorcentaje, diasPlazo, tasaAnual } =
-    operacionPendiente;
+  const { tipo, monto, activo, comisionPorcentaje, diasPlazo, tasaAnual } = operacionPendiente;
 
   try {
     if (tipo === "compra") {
-      usuario.agregarTransaccion(
-        ExchangeService.comprarActivo(CUENTA, activo, monto),
-      );
-      mostrarResultado(
-        `Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
-        "alert-success",
-      );
+      usuario.agregarTransaccion(ExchangeService.comprarActivo(CUENTA, activo, monto));
+      mostrarResultado(`Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
     } else if (tipo === "compra_plazo") {
       if (!activo) {
         throw new Error("Debe seleccionar un activo para realizar la compra");
       }
       if (!diasPlazo || tasaAnual == null) {
-        throw new Error(
-          "Faltan datos del plazo fijo (días o tasa anual). Vuelva a cargar la operación.",
-        );
+        throw new Error("Faltan datos del plazo fijo (días o tasa anual). Vuelva a cargar la operación.");
       }
 
       // Cantidad de referencia del activo (solo para mostrar)
@@ -662,32 +605,22 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
         cantidadComprada,
         diasPlazo,
         tasaAnual,
-        monto, // principal que se devolverá (más interés) al vencimiento
+        monto // principal que se devolverá (más interés) al vencimiento
       );
 
       mostrarResultado(
-        `Compra en plazo fijo confirmada para ${activo.getSimbolo()} a ${diasPlazo} día(s) con tasa anual ${tasaAnual.toFixed(
-          2,
-        )}%.`,
-        "alert-success",
+        `Compra en plazo fijo confirmada para ${activo.getSimbolo()} a ${diasPlazo} día(s) con tasa anual ${tasaAnual.toFixed(2)}%.`,
+        "alert-success"
       );
     } else if (tipo === "venta") {
-      if (!activo)
-        throw new Error("Debe seleccionar un activo para realizar la venta.");
+      if (!activo) throw new Error("Debe seleccionar un activo para realizar la venta.");
 
       // Si no tiró error, podemos ejecutar la venta normalmente
-      usuario.agregarTransaccion(
-        ExchangeService.venderActivo(CUENTA, activo, monto),
-      );
-      mostrarResultado(
-        `Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
-        "alert-success",
-      );
+      usuario.agregarTransaccion(ExchangeService.venderActivo(CUENTA, activo, monto));
+      mostrarResultado(`Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`, "alert-success");
     } else if (tipo === "transferencia") {
       const codigoBanco = SELECT_BANCO.value;
-      const bancoDestino = BANCOS_LOCALES.find(
-        (b) => b.getCodigo() === codigoBanco,
-      );
+      const bancoDestino = BANCOS_LOCALES.find((b) => b.getCodigo() === codigoBanco);
       if (!bancoDestino) {
         throw new Error("Debe seleccionar un banco destino válido.");
       }
@@ -697,11 +630,7 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 
       const saldoDisponible = CUENTA.getSaldoReal();
       if (monto > saldoDisponible + 1e-8) {
-        throw new Error(
-          `Saldo insuficiente para transferir $${monto.toFixed(
-            2,
-          )}. Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
-        );
+        throw new Error(`Saldo insuficiente para transferir $${monto.toFixed(2)}. Saldo disponible: $${saldoDisponible.toFixed(2)}.`);
       }
 
       const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
@@ -735,9 +664,7 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
 BOTON_TOGGLE_SALDO.addEventListener("click", () => {
   saldoVisible = !saldoVisible;
   actualizarSaldo();
-  BOTON_TOGGLE_SALDO.textContent = saldoVisible
-    ? "Ocultar saldo"
-    : "Mostrar saldo";
+  BOTON_TOGGLE_SALDO.textContent = saldoVisible ? "Ocultar saldo" : "Mostrar saldo";
 });
 
 // ------------------
@@ -746,9 +673,7 @@ BOTON_TOGGLE_SALDO.addEventListener("click", () => {
 BOTON_TOGGLE_MONTO.addEventListener("click", () => {
   montoVisible = !montoVisible;
   actualizarMonto();
-  BOTON_TOGGLE_MONTO.textContent = montoVisible
-    ? "Ocultar Montos"
-    : "Mostrar Montos";
+  BOTON_TOGGLE_MONTO.textContent = montoVisible ? "Ocultar Montos" : "Mostrar Montos";
 });
 /*SP
 FORM_SIMULACION.addEventListener("submit", (e) => {
@@ -793,9 +718,7 @@ if (document.readyState === "loading") {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const tooltipTriggerList = document.querySelectorAll(
-    '[data-bs-toggle="tooltip"]',
-  );
+  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
   [...tooltipTriggerList].forEach((el) => new bootstrap.Tooltip(el));
 });
 
@@ -831,8 +754,7 @@ const NOTICIAS = [
     color: "text-success",
   },
   {
-    texto:
-      "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.",
+    texto: "Microsoft lanza Azure Quantum AI, impulsando el sector tecnológico.",
     icono: "bi-cpu",
     color: "text-info",
   },
