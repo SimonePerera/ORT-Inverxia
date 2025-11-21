@@ -4,21 +4,25 @@ import { Activo } from "/domain/entities/activo.js";
 import { Banco } from "/domain/entities/banco.js";
 import { ExchangeService } from "/domain/services/exchangeService.js";
 import { BankService } from "/domain/services/bankService.js";
-import { Usuario } from "../domain/entities/usuario.js";
+import {
+  verificarAutenticacion,
+  obtenerUsuarioActual,
+  actualizarUsuario,
+  cerrarSesion,
+  cargarNombreUsuario,
+} from "./utils.js";
 //import { AlertService } from "../domain/services/alertService.js";
 
 // ------------------
 // VERIFICACIÓN
 // ------------------
-if (!localStorage.getItem("usuario")) {
-  window.location.href = "/login";
-}
+verificarAutenticacion();
 
 // ------------------
 // CONSTANTES GLOBALES
 // ------------------
 
-const usuario = Usuario.fromJSON(JSON.parse(localStorage.getItem("usuario")));
+const usuario = obtenerUsuarioActual();
 
 const SIMBOLO_OCULTO = "••••••";
 const SIMBOLO_OCULTO_CARTERA = "•••";
@@ -121,29 +125,6 @@ function obtenerSimbolosCarteraYPlazos() {
 // ------------------
 const CUENTA = usuario.getCuentas();
 
-async function actualizarUsuario() {
-  localStorage.setItem("usuario", JSON.stringify(usuario));
-  if (!usuario) return alert("No hay sesión activa.");
-
-  try {
-    const respuesta = await fetch("/updateUser", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(usuario),
-    });
-
-    const data = await respuesta.json();
-
-    if (respuesta.ok) {
-      console.log("Usuario actualizado:", data.mensaje);
-    } else {
-      console.error("Error al actualizar:", data.mensaje);
-    }
-  } catch (error) {
-    console.error("Error de conexión:", error);
-  }
-}
-
 // LISTA DE ACTIVOS DISPONIBLES
 const ACTIVOS = [
   new Activo("USDT", "Dólar Americano", 42, "up"),
@@ -160,13 +141,12 @@ const ACTIVOS = [
 // BANCOS LOCALES
 // ------------------
 const BANCOS_LOCALES = [
-  new Banco("Banco República (BROU)", "BROU", "001-123456-7"),
-  new Banco("Santander", "SANT", "002-987654-3"),
-  new Banco("Itaú", "ITAU", "003-555777-9"),
-  new Banco("BBVA", "BBVA", "004-444111-6"),
-  new Banco("Scotiabank", "SCOT", "005-222333-1"),
+  { nombre: "Banco República (BROU)", codigo: "BROU", cuenta: "001-123456-7" },
+  { nombre: "Santander", codigo: "SANT", cuenta: "002-987654-3" },
+  { nombre: "Itaú", codigo: "ITAU", cuenta: "003-555777-9" },
+  { nombre: "BBVA", codigo: "BBVA", cuenta: "004-444111-6" },
+  { nombre: "Scotiabank", codigo: "SCOT", cuenta: "005-222333-1" },
 ];
-
 // ------------------
 // ELEMENTOS DEL DOM
 // ------------------
@@ -175,7 +155,6 @@ const SALDO_VALOR = document.getElementById("saldoValor");
 const BOTON_TOGGLE_SALDO = document.getElementById("toggleSaldo");
 const BOTON_TOGGLE_MONTO = document.getElementById("toggleMonto");
 
-const SPAN_USER = document.getElementById("user");
 const LOGOUT = document.getElementById("logout");
 let saldoVisible = true;
 let montoVisible = true;
@@ -186,6 +165,7 @@ const SELECT_TIPO = document.getElementById("tipoOperacion");
 const SELECT_ACTIVO = document.getElementById("activoOperacion");
 const SELECT_BANCO = document.getElementById("bancoDestino");
 const GRUPO_BANCO = document.getElementById("grupoBanco");
+const GRUPO_NUMERO_CUENTA = document.getElementById("grupoNumeroCuenta");
 
 const GRUPO_PLAZO_FIJO = document.getElementById("grupoPlazoFijo");
 const GRUPO_TASA_PLAZO = document.getElementById("grupoTasaPlazo");
@@ -210,7 +190,9 @@ let operacionPendiente = null;
 // ------------------
 function actualizarVisibilidadCamposOperacion() {
   const tipo = SELECT_TIPO.value;
-  GRUPO_BANCO.style.display = tipo === "transferencia" ? "block" : "none";
+  const esTransferencia = tipo === "transferencia";
+  GRUPO_BANCO.style.display = esTransferencia ? "block" : "none";
+  GRUPO_NUMERO_CUENTA.style.display = esTransferencia ? "block" : "none";
 
   const esPlazoFijo = tipo === "compra_plazo";
   GRUPO_PLAZO_FIJO.style.display = esPlazoFijo ? "block" : "none";
@@ -424,8 +406,8 @@ function renderizarActivos() {
 // ------------------
 BANCOS_LOCALES.forEach((banco) => {
   const option = document.createElement("option");
-  option.value = banco.getCodigo();
-  option.textContent = banco.getNombre();
+  option.value = banco.codigo;
+  option.textContent = banco.nombre;
   SELECT_BANCO.appendChild(option);
 });
 
@@ -441,7 +423,9 @@ ACTIVOS.forEach((activo) => {
 // ------------------
 SELECT_TIPO.addEventListener("change", (e) => {
   const tipo = e.target.value;
-  GRUPO_BANCO.style.display = tipo === "transferencia" ? "block" : "none";
+  const esTransferencia = tipo === "transferencia";
+  GRUPO_BANCO.style.display = esTransferencia ? "block" : "none";
+  GRUPO_NUMERO_CUENTA.style.display = esTransferencia ? "block" : "none";
 });
 
 // Si se elige "transferencia", bloquear activo a USDT
@@ -536,6 +520,7 @@ FORM_OPERACION.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const tipo = SELECT_TIPO.value;
+  const numeroCuenta = document.getElementById("numeroCuenta").value;
   const monto = parseFloat(document.getElementById("montoOperacion").value);
   const simboloActivo = SELECT_ACTIVO.value;
 
@@ -546,6 +531,10 @@ FORM_OPERACION.addEventListener("submit", (e) => {
   const activoSeleccionado = ACTIVOS.find(
     (a) => a.getSimbolo() === simboloActivo,
   );
+  if (tipo === "transferencia" && numeroCuenta == "") {
+    mostrarResultado("Debe ingregar número de cuenta.", "alert-danger");
+    return;
+  }
 
   let comisionPorcentaje = 0;
 
@@ -683,12 +672,31 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
       );
     } else if (tipo === "transferencia") {
       const codigoBanco = SELECT_BANCO.value;
-      const bancoDestino = BANCOS_LOCALES.find(
-        (b) => b.getCodigo() === codigoBanco,
-      );
-      if (!bancoDestino) {
-        throw new Error("Debe seleccionar un banco destino válido.");
+      const numeroCuenta = document.getElementById("numeroCuenta").value;
+
+      // Validar que se haya seleccionado un banco
+      if (!codigoBanco) {
+        throw new Error("Debe seleccionar un banco destino.");
       }
+
+      // Validar que se haya ingresado un número de cuenta
+      if (!numeroCuenta || numeroCuenta.trim() === "") {
+        throw new Error("Debe ingresar un número de cuenta.");
+      }
+
+      // Buscar los datos del banco seleccionado
+      const datoBanco = BANCOS_LOCALES.find((b) => b.codigo === codigoBanco);
+
+      if (!datoBanco) {
+        throw new Error("Banco destino no encontrado.");
+      }
+
+      // Crear instancia de Banco con el número de cuenta ingresado
+      const bancoDestino = new Banco(
+        datoBanco.nombre,
+        datoBanco.codigo,
+        numeroCuenta,
+      );
 
       // Acreditamos intereses de plazos vencidos antes de transferir
       acreditarInteresesPlazoFijoVencidos();
@@ -763,14 +771,8 @@ FORM_SIMULACION.addEventListener("submit", (e) => {
   RESULTADO_SIMULACION.classList.remove("visually-hidden");
 } );*/
 
-function cargarUser() {
-  SPAN_USER.innerHTML += `${usuario.getNombre()}`;
-}
-
-LOGOUT.addEventListener("click", () => {
-  actualizarUsuario();
-  localStorage.clear();
-});
+// Configurar logout
+LOGOUT.addEventListener("click", cerrarSesion);
 
 // ------------------
 // INICIALIZACIÓN DE UI
@@ -779,7 +781,7 @@ function initUI() {
   renderizarActivos();
   renderizarCartera();
   actualizarSaldo();
-  cargarUser();
+  cargarNombreUsuario("user");
 }
 
 if (document.readyState === "loading") {

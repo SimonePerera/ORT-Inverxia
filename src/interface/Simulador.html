@@ -18,6 +18,7 @@
     <!-- Estilos propios -->
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
@@ -77,9 +78,29 @@
             </li>
           </ul>
 
-          <span class="navbar-text text-white-50 small">
-            Proyecto académico – Universidad ORT Uruguay
-          </span>
+          <div class="dropdown">
+            <button
+              class="btn btn-light dropdown-toggle d-flex align-items-center gap-2"
+              type="button"
+              id="dropdownUser"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-circle fs-5 text-black"></i>
+              <span id="user" class="fw-semibold text-black"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li>
+                <a
+                  class="dropdown-item text-danger fw-semibold"
+                  href="/login"
+                  id="logout"
+                >
+                  <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>

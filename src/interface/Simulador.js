@@ -1,3 +1,13 @@
+// src/interface/Simulador.js
+import {
+  verificarAutenticacion,
+  cerrarSesion,
+  cargarNombreUsuario,
+} from "./utils.js";
+
+// Verificar autenticación
+verificarAutenticacion();
+
 // Lista de activos disponible solo para el simulador
 const ACTIVOS = [
   { simbolo: "USDT", nombre: "Dólar Americano" },
@@ -113,6 +123,18 @@ if (FORM_SIMULACION) {
     )}. Este cálculo es solo un estimado en caso de no tocar la inversión durante el período seleccionado.`;
     ESTADO_CALCULO.classList.remove("visually-hidden");
   });
+}
+
+// ------------------
+// CONFIGURACIÓN DE USUARIO Y LOGOUT
+// ------------------
+
+cargarNombreUsuario("user");
+
+// Configurar botón de logout
+const LOGOUT = document.getElementById("logout");
+if (LOGOUT) {
+  LOGOUT.addEventListener("click", cerrarSesion);
 }
 
 //SP
