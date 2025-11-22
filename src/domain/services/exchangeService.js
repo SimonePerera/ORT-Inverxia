@@ -65,7 +65,7 @@ export class ExchangeService {
     const disponibles = cuenta.obtenerCantidad(activo);
     if (unidades > disponibles) {
       throw new Error(
-        `Solo tenés ${disponibles.toFixed(6)} unidades de ${activo.getSimbolo()}.`,
+        `Transacción no ejecutada, dispones de: ${disponibles.toFixed(6)} unidades de ${activo.getSimbolo()}.`,
       );
     }
 

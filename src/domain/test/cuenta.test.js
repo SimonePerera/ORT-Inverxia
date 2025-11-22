@@ -86,7 +86,7 @@ describe("Cuenta", () => {
     const cuenta = new Cuenta("c1", 100);
     cuenta.toggleOculto(); // oculta
     cuenta.toggleOculto(); // vuelve a mostrar
-    expect(cuenta.getSaldo()).toBe(100);
+    expect(cuenta.getSaldo()).toBe("100.00");
   });
 
   test("toJSON incluye activos en la cartera", () => {

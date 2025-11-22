@@ -15,14 +15,19 @@ describe("Servicios de dominio", () => {
     expect(cuenta.getSaldoReal()).toBeCloseTo(796);
   });
 
-  test("Transferencia entre cuentas", () => {
-    const origen = new Cuenta("Origen", 1000);
-    const bancoDestino = new Banco("Santander", "SANT", "002-987654-3");
+  test("Transferencia entre cuentas con comisión 1.5%", () => {
+    const origen = new Cuenta("Origen", 10000);
+    // cuenta Santander válida con 12 dígitos
+    const bancoDestino = new Banco("Santander", "SANT", "002987654321");
 
     const mensaje = BankService.transferir(origen, bancoDestino, 300);
 
-    expect(origen.getSaldoReal()).toBeCloseTo(697); // saldo descontado con comisión
-    expect(mensaje).toContain("Transferencia realizada"); // o el texto que devuelva tu servicio
+    // Comisión aplicada: 300 * 0.015 = 4.5
+    // Total debitado: 304.5 → saldo final = 10000 - 304.5 = 9695.5
+    expect(origen.getSaldoReal()).toBeCloseTo(9695.5);
+    expect(mensaje).toContain(
+      "Transferencia de $300.00 enviada al banco Santander (Cuenta 002987654321). Comisión aplicada: 1.5% ($4.50).",
+    );
   });
 
   test("Simulación de inversión", () => {

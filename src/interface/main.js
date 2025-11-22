@@ -64,18 +64,18 @@ function registrarPlazoFijoEnCartera(
 }
 
 function estaPlazoFijoVencido(bloque) {
-  const msPorDia = 24 * 60 * 60 * 1000;
+  const MS_POR_DIA = 24 * 60 * 60 * 1000;
   const hoy = new Date();
   const fin = new Date(
-    bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia,
+    bloque.fechaInicio.getTime() + bloque.diasPlazo * MS_POR_DIA,
   );
   return hoy >= fin;
 }
 
 function obtenerFechaVencimiento(bloque) {
-  const msPorDia = 24 * 60 * 60 * 1000;
+  const MS_POR_DIA = 24 * 60 * 60 * 1000;
   const fin = new Date(
-    bloque.fechaInicio.getTime() + bloque.diasPlazo * msPorDia,
+    bloque.fechaInicio.getTime() + bloque.diasPlazo * MS_POR_DIA,
   );
   return fin.toLocaleDateString("es-UY");
 }
@@ -481,6 +481,40 @@ function generarMensajeOperacion({
 // ------------------
 // EVENTOS DE MERCADO (botones de compra/venta)
 // ------------------
+// 1. Encargada de obtener y validar la cantidad
+// Encargada de obtener y validar la cantidad
+function obtenerCantidadValida(fila, simbolo) {
+  const inputCantidad = fila.querySelector(`input[data-simbolo="${simbolo}"]`);
+  const cantidad = parseFloat(inputCantidad.value);
+
+  if (Number.isNaN(cantidad) || cantidad <= 0) {
+    mostrarResultado("Debe ingresar una cantidad válida.", "alert-danger");
+    return null;
+  }
+  return cantidad;
+}
+
+// 2-bis. Preparar operación desde la tabla de activos (RENOMBRADA)
+function prepararOperacionDesdeTabla(accion, activoSeleccionado, cantidad) {
+  const precioUnitario = activoSeleccionado.getPrecio();
+  const montoTotal = cantidad * precioUnitario;
+  const comisionPorcentaje = accion === "compra" ? 0.02 : 0.01;
+
+  const datos = {
+    tipo: accion,
+    monto: montoTotal,
+    activo: activoSeleccionado,
+    cantidad,
+    precioUnitario,
+    comisionPorcentaje,
+    diasPlazo: null,
+    tasaAnual: null,
+  };
+
+  prepararOperacion(datos);
+}
+
+// 3. Listener principal reducido para la tabla (ajustado a la nueva función)
 T_BODY_ACTIVOS.addEventListener("click", (e) => {
   const boton = e.target.closest("button");
   if (!boton) return;
@@ -490,32 +524,90 @@ T_BODY_ACTIVOS.addEventListener("click", (e) => {
   const activoSeleccionado = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
 
   const fila = boton.closest("tr");
-  const inputCantidad = fila.querySelector(`input[data-simbolo="${simbolo}"]`);
-  const cantidad = parseFloat(inputCantidad.value);
+  const cantidad = obtenerCantidadValida(fila, simbolo);
+  if (!cantidad) return;
 
-  if (Number.isNaN(cantidad) || cantidad <= 0) {
-    mostrarResultado("Debe ingresar una cantidad válida.", "alert-danger");
-    return;
-  }
-  const montoTotal = cantidad * activoSeleccionado.getPrecio();
-  const comisionPorcentaje = accion === "compra" ? 0.02 : 0.01;
-  operacionPendiente = {
-    tipo: accion,
-    monto: montoTotal,
-    activo: activoSeleccionado,
-    cantidad,
-  };
-  MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
-    tipo: accion,
-    activo: activoSeleccionado,
-    cantidad,
-    monto: montoTotal,
-    precioUnitario: activoSeleccionado.getPrecio(),
-    comisionPorcentaje,
-  });
-  MODAL.show();
+  prepararOperacionDesdeTabla(accion, activoSeleccionado, cantidad);
 });
+
 //------------------ // FORMULARIO DE OPERACIONES (transferencia) // ------------------
+// 1. Validar monto
+function validarMonto(monto) {
+  if (Number.isNaN(monto) || monto <= 0) {
+    mostrarResultado("Monto inválido.", "alert-danger");
+    return false;
+  }
+  return true;
+}
+
+// 2. Validar transferencia
+function validarTransferencia(tipo, numeroCuenta) {
+  if (tipo === "transferencia" && numeroCuenta === "") {
+    mostrarResultado("Debe ingresar número de cuenta.", "alert-danger");
+    return false;
+  }
+  return true;
+}
+
+// 3. Calcular comisión
+function calcularComision(tipo) {
+  if (tipo === "compra" || tipo === "compra_plazo") return 0.02;
+  if (tipo === "venta") return 0.01;
+  if (tipo === "transferencia") return 0.015;
+  return 0;
+}
+
+// 4. Manejo especial de plazo fijo
+function obtenerDatosPlazoFijo(tipo) {
+  if (tipo !== "compra_plazo") return { diasPlazo: null, tasaAnual: null };
+
+  if (!SELECT_PLAZO_FIJO || !SELECT_PLAZO_FIJO.value) {
+    mostrarResultado(
+      "Debe seleccionar un plazo para la compra en plazo fijo.",
+      "alert-danger",
+    );
+    return null;
+  }
+
+  const diasPlazo = parseInt(SELECT_PLAZO_FIJO.value, 10);
+  const tasaAnual = TASAS_PLAZO_FIJO.get(diasPlazo);
+
+  if (tasaAnual == null) {
+    mostrarResultado(
+      "No se encontró una tasa para el plazo seleccionado.",
+      "alert-danger",
+    );
+    return null;
+  }
+
+  return { diasPlazo, tasaAnual };
+}
+
+// 5. Calcular cantidad estimada
+function calcularCantidad(activoSeleccionado, tipo, monto) {
+  if (!activoSeleccionado) return { precioUnitario: null, cantidad: null };
+
+  const precioUnitario = activoSeleccionado.getPrecio();
+  let cantidad = null;
+
+  if (
+    precioUnitario > 0 &&
+    ["compra", "compra_plazo", "venta"].includes(tipo)
+  ) {
+    cantidad = monto / precioUnitario;
+  }
+
+  return { precioUnitario, cantidad };
+}
+
+// 6. Preparar operación y mostrar modal (GENÉRICA, única)
+function prepararOperacion(datos) {
+  operacionPendiente = datos;
+  MODAL_MENSAJE.innerHTML = generarMensajeOperacion(datos);
+  MODAL.show();
+}
+
+// Listener del formulario (usa la genérica)
 FORM_OPERACION.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -524,90 +616,152 @@ FORM_OPERACION.addEventListener("submit", (e) => {
   const monto = parseFloat(document.getElementById("montoOperacion").value);
   const simboloActivo = SELECT_ACTIVO.value;
 
-  if (Number.isNaN(monto) || monto <= 0) {
-    mostrarResultado("Monto inválido.", "alert-danger");
-    return;
-  }
+  if (!validarMonto(monto)) return;
+
   const activoSeleccionado = ACTIVOS.find(
     (a) => a.getSimbolo() === simboloActivo,
   );
-  if (tipo === "transferencia" && numeroCuenta == "") {
-    mostrarResultado("Debe ingregar número de cuenta.", "alert-danger");
-    return;
-  }
 
-  let comisionPorcentaje = 0;
+  if (!validarTransferencia(tipo, numeroCuenta)) return;
 
-  if (tipo === "compra" || tipo === "compra_plazo") comisionPorcentaje = 0.02;
-  else if (tipo === "venta") comisionPorcentaje = 0.01;
-  else if (tipo === "transferencia") comisionPorcentaje = 0.015;
+  const comisionPorcentaje = calcularComision(tipo);
 
-  // --------- manejo especial para compra en plazo fijo ----------
-  let diasPlazo = null;
-  let tasaAnual = null;
+  const datosPlazo = obtenerDatosPlazoFijo(tipo);
+  if (datosPlazo === null) return;
 
-  if (tipo === "compra_plazo") {
-    if (!SELECT_PLAZO_FIJO || !SELECT_PLAZO_FIJO.value) {
-      mostrarResultado(
-        "Debe seleccionar un plazo para la compra en plazo fijo.",
-        "alert-danger",
-      );
-      return;
-    }
-    diasPlazo = parseInt(SELECT_PLAZO_FIJO.value, 10);
-    tasaAnual = TASAS_PLAZO_FIJO.get(diasPlazo);
-    if (tasaAnual == null) {
-      mostrarResultado(
-        "No se encontró una tasa para el plazo seleccionado.",
-        "alert-danger",
-      );
-      return;
-    }
-  }
+  const { precioUnitario, cantidad } = calcularCantidad(
+    activoSeleccionado,
+    tipo,
+    monto,
+  );
 
-  // Cantidad estimada (solo si hay activo)
-  let precioUnitario = null;
-  let cantidad = null;
-
-  if (activoSeleccionado) {
-    precioUnitario = activoSeleccionado.getPrecio();
-    if (
-      precioUnitario > 0 &&
-      (tipo === "compra" || tipo === "compra_plazo" || tipo === "venta")
-    ) {
-      cantidad = monto / precioUnitario;
-    }
-  }
-
-  // --------- guardamos la operación pendiente COMPLETA ----------
-  operacionPendiente = {
+  prepararOperacion({
     tipo,
     monto,
     activo: activoSeleccionado || null,
     comisionPorcentaje,
-    diasPlazo,
-    tasaAnual,
+    diasPlazo: datosPlazo.diasPlazo,
+    tasaAnual: datosPlazo.tasaAnual,
     cantidad,
-  };
-
-  // Previsualización en el modal
-  MODAL_MENSAJE.innerHTML = generarMensajeOperacion({
-    tipo,
-    activo: activoSeleccionado || null,
-    monto,
-    comisionPorcentaje,
-    diasPlazo,
-    tasaAnual,
-    cantidad: cantidad || null,
     precioUnitario,
   });
-
-  MODAL.show();
 });
 
 // ------------------
 // CONFIRMAR TRANSACCIÓN (desde el modal)
 // ------------------
+// Auxiliares comunes
+function finalizarOperacionExito(mensaje) {
+  mostrarResultado(mensaje, "alert-success");
+  renderizarCartera();
+  MODAL.hide();
+  FORM_OPERACION.reset();
+  if (SELECT_TIPO) actualizarVisibilidadCamposOperacion();
+  if (INPUT_TASA_PLAZO) INPUT_TASA_PLAZO.value = "";
+  operacionPendiente = null;
+  actualizarUsuario();
+}
+
+function finalizarOperacionError(err) {
+  mostrarResultado(err.message, "alert-danger");
+  MODAL.hide();
+}
+
+function validarActivo(activo, accionTexto) {
+  if (!activo)
+    throw new Error(
+      `Debe seleccionar un activo para realizar la ${accionTexto}.`,
+    );
+}
+
+function validarBancoYCuenta() {
+  const codigoBanco = SELECT_BANCO.value;
+  const numeroCuenta = document.getElementById("numeroCuenta").value;
+
+  if (!codigoBanco) throw new Error("Debe seleccionar un banco destino.");
+  if (!numeroCuenta || numeroCuenta.trim() === "") {
+    throw new Error("Debe ingresar un número de cuenta.");
+  }
+
+  const datoBanco = BANCOS_LOCALES.find((b) => b.codigo === codigoBanco);
+  if (!datoBanco) throw new Error("Banco destino no encontrado.");
+
+  return new Banco(datoBanco.nombre, datoBanco.codigo, numeroCuenta);
+}
+
+function validarSaldoSuficiente(monto) {
+  const saldoDisponible = CUENTA.getSaldoReal();
+  if (monto > saldoDisponible + 1e-8) {
+    throw new Error(
+      `Saldo insuficiente para transferir $${monto.toFixed(2)}. ` +
+        `Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
+    );
+  }
+}
+
+// Handlers por tipo
+function manejarCompra({ activo, monto }) {
+  validarActivo(activo, "compra");
+  usuario.agregarTransaccion(
+    ExchangeService.comprarActivo(CUENTA, activo, monto),
+  );
+  finalizarOperacionExito(
+    `Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+  );
+}
+
+function manejarCompraPlazo({
+  activo,
+  monto,
+  diasPlazo,
+  tasaAnual,
+  comisionPorcentaje,
+}) {
+  validarActivo(activo, "compra en plazo fijo");
+  if (!diasPlazo || tasaAnual == null) {
+    throw new Error(
+      "Faltan datos del plazo fijo (días o tasa anual). Vuelva a cargar la operación.",
+    );
+  }
+
+  const precioUnitario = activo.getPrecio();
+  const cantidadComprada = precioUnitario > 0 ? monto / precioUnitario : 0;
+  const comisionMonto = monto * (comisionPorcentaje || 0);
+  CUENTA.retirar(monto + comisionMonto);
+
+  registrarPlazoFijoEnCartera(
+    activo.getSimbolo(),
+    cantidadComprada,
+    diasPlazo,
+    tasaAnual,
+    monto,
+  );
+
+  finalizarOperacionExito(
+    `Compra en plazo fijo confirmada para ${activo.getSimbolo()} a ${diasPlazo} día(s) con tasa anual ${tasaAnual.toFixed(2)}%.`,
+  );
+}
+
+function manejarVenta({ activo, monto }) {
+  validarActivo(activo, "venta");
+  usuario.agregarTransaccion(
+    ExchangeService.venderActivo(CUENTA, activo, monto),
+  );
+  finalizarOperacionExito(
+    `Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
+  );
+}
+
+function manejarTransferencia({ monto }) {
+  const bancoDestino = validarBancoYCuenta();
+  acreditarInteresesPlazoFijoVencidos();
+  validarSaldoSuficiente(monto);
+
+  const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
+  finalizarOperacionExito(mensaje);
+}
+
+// Listener principal
 BOTON_CONFIRMAR.addEventListener("click", () => {
   if (!operacionPendiente) return;
 
@@ -615,124 +769,32 @@ BOTON_CONFIRMAR.addEventListener("click", () => {
     operacionPendiente;
 
   try {
-    if (tipo === "compra") {
-      usuario.agregarTransaccion(
-        ExchangeService.comprarActivo(CUENTA, activo, monto),
-      );
-      mostrarResultado(
-        `Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
-        "alert-success",
-      );
-    } else if (tipo === "compra_plazo") {
-      if (!activo) {
-        throw new Error("Debe seleccionar un activo para realizar la compra");
-      }
-      if (!diasPlazo || tasaAnual == null) {
-        throw new Error(
-          "Faltan datos del plazo fijo (días o tasa anual). Vuelva a cargar la operación.",
-        );
-      }
-
-      // Cantidad de referencia del activo (solo para mostrar)
-      const precioUnitario = activo.getPrecio();
-      const cantidadComprada = precioUnitario > 0 ? monto / precioUnitario : 0;
-
-      // Comisión sobre el monto (la misma que se mostró en el modal)
-      const comisionMonto = monto * (comisionPorcentaje || 0);
-      const totalADebitar = monto + comisionMonto;
-
-      // En un plazo fijo NO compramos unidades vendibles:
-      // solo bloqueamos dinero (se descuenta principal + comisión del saldo)
-      CUENTA.retirar(totalADebitar);
-
-      // Registramos el plazo fijo (bloqueado hasta el vencimiento)
-      registrarPlazoFijoEnCartera(
-        activo.getSimbolo(),
-        cantidadComprada,
-        diasPlazo,
-        tasaAnual,
-        monto, // principal que se devolverá (más interés) al vencimiento
-      );
-
-      mostrarResultado(
-        `Compra en plazo fijo confirmada para ${activo.getSimbolo()} a ${diasPlazo} día(s) con tasa anual ${tasaAnual.toFixed(2)}%.`,
-        "alert-success",
-      );
-    } else if (tipo === "venta") {
-      if (!activo)
-        throw new Error("Debe seleccionar un activo para realizar la venta.");
-
-      // Si no tiró error, podemos ejecutar la venta normalmente
-      usuario.agregarTransaccion(
-        ExchangeService.venderActivo(CUENTA, activo, monto),
-      );
-      mostrarResultado(
-        `Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
-        "alert-success",
-      );
-    } else if (tipo === "transferencia") {
-      const codigoBanco = SELECT_BANCO.value;
-      const numeroCuenta = document.getElementById("numeroCuenta").value;
-
-      // Validar que se haya seleccionado un banco
-      if (!codigoBanco) {
-        throw new Error("Debe seleccionar un banco destino.");
-      }
-
-      // Validar que se haya ingresado un número de cuenta
-      if (!numeroCuenta || numeroCuenta.trim() === "") {
-        throw new Error("Debe ingresar un número de cuenta.");
-      }
-
-      // Buscar los datos del banco seleccionado
-      const datoBanco = BANCOS_LOCALES.find((b) => b.codigo === codigoBanco);
-
-      if (!datoBanco) {
-        throw new Error("Banco destino no encontrado.");
-      }
-
-      // Crear instancia de Banco con el número de cuenta ingresado
-      const bancoDestino = new Banco(
-        datoBanco.nombre,
-        datoBanco.codigo,
-        numeroCuenta,
-      );
-
-      // Acreditamos intereses de plazos vencidos antes de transferir
-      acreditarInteresesPlazoFijoVencidos();
-
-      const saldoDisponible = CUENTA.getSaldoReal();
-      if (monto > saldoDisponible + 1e-8) {
-        throw new Error(
-          `Saldo insuficiente para transferir $${monto.toFixed(2)}. Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
-        );
-      }
-
-      const mensaje = BankService.transferir(CUENTA, bancoDestino, monto);
-      mostrarResultado(mensaje, "alert-success");
+    switch (tipo) {
+      case "compra":
+        manejarCompra({ activo, monto });
+        break;
+      case "compra_plazo":
+        manejarCompraPlazo({
+          activo,
+          monto,
+          diasPlazo,
+          tasaAnual,
+          comisionPorcentaje,
+        });
+        break;
+      case "venta":
+        manejarVenta({ activo, monto });
+        break;
+      case "transferencia":
+        manejarTransferencia({ monto });
+        break;
+      default:
+        throw new Error("Tipo de operación no soportado.");
     }
-
-    // Después de ejecutar la operación, refrescamos cartera
-    renderizarCartera();
-    MODAL.hide();
-    // Reset de formulario y estados de campos dependientes
-    FORM_OPERACION.reset();
-    if (SELECT_TIPO) {
-      actualizarVisibilidadCamposOperacion();
-    }
-    if (INPUT_TASA_PLAZO) {
-      INPUT_TASA_PLAZO.value = "";
-    }
-
-    // Limpiamos la operación pendiente y cerramos el modal
-    operacionPendiente = null;
-    actualizarUsuario();
   } catch (err) {
-    mostrarResultado(err.message, "alert-danger");
-    MODAL.hide();
+    finalizarOperacionError(err);
   }
 });
-
 // ------------------
 // MOSTRAR / OCULTAR SALDO
 // ------------------

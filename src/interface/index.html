@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ES-es">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,8 +27,8 @@
           class="navbar-brand fw-bold d-flex align-items-center gap-2"
           href="#"
         >
-          <i class="bi bi-graph-up"></i>
-          <h1>Inverxia</h1>
+          <i class="bi bi-graph-up" aria-hidden="true"></i>
+          <h1 class="h4 mb-0">Inverxia</h1>
         </a>
 
         <button
@@ -38,7 +38,7 @@
           data-bs-target="#navbarContenido"
           aria-controls="navbarContenido"
           aria-expanded="false"
-          aria-label="Alternar navegación"
+          aria-label="Mostrar u ocultar navegación"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -78,18 +78,26 @@
               id="dropdownUser"
               data-bs-toggle="dropdown"
               aria-expanded="false"
+              aria-label="Menú de usuario"
             >
-              <i class="bi bi-person-circle fs-5 text-black"></i>
+              <i
+                class="bi bi-person-circle fs-5 text-black"
+                aria-hidden="true"
+              ></i>
               <span id="user" class="fw-semibold text-black"></span>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow">
+            <ul
+              class="dropdown-menu dropdown-menu-end shadow"
+              aria-labelledby="dropdownUser"
+            >
               <li>
                 <a
                   class="dropdown-item text-danger fw-semibold"
                   href="/login"
                   id="logout"
                 >
-                  <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                  <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                  Cerrar sesión
                 </a>
               </li>
             </ul>
@@ -111,18 +119,24 @@
               >
                 <div>
                   <h2 id="saldoHeading" class="fs-4 text-primary mb-2">
-                    Mi Saldo
+                    Mi saldo
                   </h2>
                   <p class="fs-5 fw-semibold mb-1">
                     Disponible: $<span id="saldoValor">10000</span>
                   </p>
-                  <button id="toggleSaldo" class="btn btn-outline-dark btn-sm">
-                    Ocultar Saldo
+                  <button
+                    id="toggleSaldo"
+                    class="btn btn-outline-dark btn-sm"
+                    aria-pressed="false"
+                    aria-label="Mostrar u ocultar saldo"
+                  >
+                    Ocultar saldo
                   </button>
                 </div>
                 <i
                   class="bi bi-wallet2 text-primary"
                   style="font-size: 3rem"
+                  aria-hidden="true"
                 ></i>
               </div>
             </div>
@@ -139,10 +153,10 @@
                   class="bi bi-info-circle text-light"
                   data-bs-toggle="tooltip"
                   data-bs-placement="right"
-                  title="Esta sección muestra noticias relevantes al mundo de las financias."
+                  title="Esta sección muestra noticias relevantes del mundo financiero."
                   style="cursor: pointer"
-                >
-                </i>
+                  aria-label="Información sobre noticias del mercado"
+                ></i>
               </div>
               <div class="card-body bg-light" id="contenedorNoticias">
                 <p class="text-muted fst-italic mb-0">Cargando noticias...</p>
@@ -151,22 +165,21 @@
           </div>
         </div>
       </section>
-
       <!-- SECCIÓN CARTERA -->
       <section aria-labelledby="carteraHeading" class="mb-5">
         <div class="card shadow-sm border-0">
           <div
-            class="card-header bg-primary text-white d-flex align-items-center justify-content-between d-flex align-items-center justify-content-between"
+            class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
           >
-            <h2 id="carteraHeading" class="fs-4 mb-0">Mi Cartera</h2>
+            <h2 id="carteraHeading" class="fs-4 mb-0">Mi cartera</h2>
             <i
               class="bi bi-info-circle text-light"
               data-bs-toggle="tooltip"
               data-bs-placement="right"
               title="Esta sección muestra el saldo disponible en la cartera, separado y detallado por activo comprado."
               style="cursor: pointer"
-            >
-            </i>
+              aria-label="Información sobre la cartera"
+            ></i>
           </div>
 
           <div class="card-body">
@@ -179,7 +192,7 @@
                     <th scope="col">Activo</th>
                     <th scope="col" class="text-top">Cantidad</th>
                     <th scope="col" class="text-end">Precio (USD)</th>
-                    <th scope="col" class="text-end">Valor Total (USD)</th>
+                    <th scope="col" class="text-end">Valor total (USD)</th>
                   </tr>
                 </thead>
                 <tbody id="tbodyCarteraNormal"></tbody>
@@ -194,10 +207,10 @@
                   <tr>
                     <th scope="col">Activo</th>
                     <th scope="col" class="text-top">Cantidad</th>
-                    <th scope="col">Días plazo</th>
-                    <th scope="col" class="text-top">Fecha vencimiento</th>
+                    <th scope="col">Días de plazo</th>
+                    <th scope="col" class="text-top">Fecha de vencimiento</th>
                     <th scope="col" class="text-end">Precio (USD)</th>
-                    <th scope="col" class="text-end">Valor Total (USD)</th>
+                    <th scope="col" class="text-end">Valor total (USD)</th>
                   </tr>
                 </thead>
                 <tbody id="tbodyCarteraPlazos"></tbody>
@@ -216,8 +229,10 @@
                 id="toggleMonto"
                 type="button"
                 class="btn btn-outline-dark btn-sm"
+                aria-pressed="false"
+                aria-label="Mostrar u ocultar monto de la cartera"
               >
-                Ocultar Monto
+                Ocultar monto
               </button>
             </div>
           </div>
@@ -237,23 +252,27 @@
               class="bi bi-info-circle text-light"
               data-bs-toggle="tooltip"
               data-bs-placement="right"
-              title="Esta sección permite comprar, vender y transferir una parte de los activos o el mismo en su totalidad."
+              title="Esta sección permite comprar, vender y transferir activos, ya sea en parte o en su totalidad."
               style="cursor: pointer"
-            >
-            </i>
+              aria-label="Información sobre operaciones financieras"
+            ></i>
           </div>
 
           <div class="card-body">
             <p class="text-muted mb-4">
-              Seleccione tipo de operación, activo y monto. Transferencias
-              bancarias solo se permiten en
-              <strong>USDT</strong>.
+              Seleccione tipo de operación, activo y monto. Las transferencias
+              bancarias solo se permiten en <strong>USDT</strong>.
             </p>
 
             <form id="formOperacion" class="row g-3">
               <div class="col-md-4">
                 <label for="tipoOperacion" class="form-label">Operación</label>
-                <select id="tipoOperacion" class="form-select" required>
+                <select
+                  id="tipoOperacion"
+                  class="form-select"
+                  required
+                  aria-label="Seleccione el tipo de operación"
+                >
                   <option value="compra">Compra</option>
                   <option value="compra_plazo">Compra en plazo fijo</option>
                   <option value="venta">Venta</option>
@@ -263,7 +282,11 @@
 
               <div class="col-md-4">
                 <label for="activoOperacion" class="form-label">Activo</label>
-                <select id="activoOperacion" class="form-select">
+                <select
+                  id="activoOperacion"
+                  class="form-select"
+                  aria-label="Seleccione un activo"
+                >
                   <option value="">Seleccione un activo</option>
                   <!-- Se llena dinámicamente -->
                 </select>
@@ -277,14 +300,19 @@
                   class="form-control"
                   min="1"
                   required
+                  aria-label="Ingrese el monto de la operación"
                 />
               </div>
 
-              <!-- Campo PLazo Fijo: plazo en días -->
+              <!-- Campo Plazo Fijo: plazo en días -->
               <div class="col-md-4" id="grupoPlazoFijo" style="display: none">
                 <label for="plazoFijoDias" class="form-label">Plazo</label>
                 <div class="input-group">
-                  <select id="plazoFijoDias" class="form-select">
+                  <select
+                    id="plazoFijoDias"
+                    class="form-select"
+                    aria-label="Seleccione plazo en días"
+                  >
                     <option value="">Seleccione plazo</option>
                     <option value="30">30</option>
                     <option value="60">60</option>
@@ -300,7 +328,7 @@
                 </div>
               </div>
 
-              <!-- Campo PLazo Fijo: tasa anual -->
+              <!-- Campo Plazo Fijo: tasa anual -->
               <div class="col-md-4" id="grupoTasaPlazo" style="display: none">
                 <label for="tasaAnualPlazo" class="form-label"
                   >Tasa anual (%)</label
@@ -310,6 +338,7 @@
                   id="tasaAnualPlazo"
                   class="form-control"
                   readonly
+                  aria-label="Tasa anual del plazo fijo"
                 />
               </div>
 
@@ -318,7 +347,11 @@
                 <label for="bancoDestino" class="form-label"
                   >Banco destino</label
                 >
-                <select id="bancoDestino" class="form-select">
+                <select
+                  id="bancoDestino"
+                  class="form-select"
+                  aria-label="Seleccione banco destino"
+                >
                   <option value="">Seleccione un banco</option>
                 </select>
               </div>
@@ -337,6 +370,7 @@
                   id="numeroCuenta"
                   class="form-control"
                   placeholder="Ingrese el número de cuenta"
+                  aria-label="Ingrese el número de cuenta bancaria"
                 />
               </div>
 
@@ -344,6 +378,7 @@
                 <button
                   type="submit"
                   class="btn btn-success px-4 py-2 fw-semibold"
+                  aria-label="Ejecutar operación"
                 >
                   Ejecutar operación
                 </button>
@@ -354,26 +389,26 @@
               id="resultadoOperacion"
               class="alert mt-4 visually-hidden"
               role="alert"
+              aria-live="polite"
             ></div>
           </div>
         </div>
       </section>
-
       <!-- SECCIÓN MERCADO DE ACTIVOS -->
       <section aria-labelledby="mercadoHeading" class="mb-5">
         <div class="card shadow-sm border-0">
           <div
             class="card-header bg-primary text-white d-flex align-items-center justify-content-between"
           >
-            <h2 id="mercadoHeading" class="fs-4 mb-0">Mercado de Activos</h2>
+            <h2 id="mercadoHeading" class="fs-4 mb-0">Mercado de activos</h2>
             <i
               class="bi bi-info-circle text-light"
               data-bs-toggle="tooltip"
               data-bs-placement="right"
-              title="Esta sección permite realizar compra y ventas de activos."
+              title="Esta sección permite realizar compras y ventas de activos."
               style="cursor: pointer"
-            >
-            </i>
+              aria-label="Información sobre el mercado de activos"
+            ></i>
           </div>
           <div class="card-body">
             <p class="text-muted mb-3">
@@ -435,13 +470,16 @@
               >
                 Confirmar transacción
               </p>
-              <i class="bi bi-check2-circle text-primary fs-3"></i>
+              <i
+                class="bi bi-check2-circle text-primary fs-3"
+                aria-hidden="true"
+              ></i>
             </div>
             <button
               type="button"
               class="btn-close"
               data-bs-dismiss="modal"
-              aria-label="Cerrar"
+              aria-label="Cerrar ventana de confirmación"
             ></button>
           </div>
 
@@ -454,6 +492,7 @@
               type="button"
               class="btn btn-secondary"
               data-bs-dismiss="modal"
+              aria-label="Cancelar operación"
             >
               Cancelar
             </button>
@@ -461,6 +500,7 @@
               type="button"
               class="btn btn-primary fw-semibold"
               id="btnConfirmarOperacion"
+              aria-label="Aceptar y confirmar operación"
             >
               Aceptar
             </button>
