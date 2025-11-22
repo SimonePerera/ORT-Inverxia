@@ -153,7 +153,3 @@ if (LOGOUT) {
   LOGOUT.addEventListener("click", cerrarSesion);
 }
 
-//SP
-// El importe inicial en resultados ahora se calcula correctamente y se muestra en la moneda del activo seleccionado.
-// No se borran los datos del formulario al simular, para poder reajustar parámetros.
-// Se añade un mensaje aclarando que esto es solo una estimación.
