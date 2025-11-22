@@ -21,8 +21,6 @@ export class ExchangeService {
       throw new Error("Comisión fuera de rango.");
 
     const precio = activo.getPrecio();
-    if (precio <= 0 || Number.isNaN(precio))
-      throw new Error("Precio de activo inválido.");
 
     // Unidades fraccionarias para que la UI y los tests conserven su comportamiento
     const unidades = montoDinero / precio;
@@ -58,8 +56,6 @@ export class ExchangeService {
       throw new Error("Comisión fuera de rango.");
 
     const precio = activo.getPrecio();
-    if (precio <= 0 || Number.isNaN(precio))
-      throw new Error("Precio de activo inválido.");
 
     const unidades = montoDinero / precio;
     const disponibles = cuenta.obtenerCantidad(activo);

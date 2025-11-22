@@ -11,7 +11,6 @@ import {
   cerrarSesion,
   cargarNombreUsuario,
 } from "./utils.js";
-//import { AlertService } from "../domain/services/alertService.js";
 
 // ------------------
 // VERIFICACIÓN
@@ -694,7 +693,7 @@ function validarSaldoSuficiente(monto) {
   if (monto > saldoDisponible + 1e-8) {
     throw new Error(
       `Saldo insuficiente para transferir $${monto.toFixed(2)}. ` +
-        `Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
+      `Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
     );
   }
 }

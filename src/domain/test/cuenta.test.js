@@ -96,4 +96,100 @@ describe("Cuenta", () => {
     const json = cuenta.toJSON();
     expect(json.cartera).toHaveProperty("BTC", 2);
   });
+
+  test("getCartera devuelve el Map de la cartera", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("BTC", "Bitcoin", 50000, "up");
+    cuenta.agregarActivo(activo, 1.5);
+    const cartera = cuenta.getCartera();
+    expect(cartera).toBeInstanceOf(Map);
+    expect(cartera.get("BTC")).toBe(1.5);
+  });
+
+  test("agregarActivo lanza error si cantidad es 0", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("ETH", "Ethereum", 2000, "up");
+    expect(() => cuenta.agregarActivo(activo, 0)).toThrow("Cantidad inválida.");
+  });
+
+  test("agregarActivo lanza error si cantidad es negativa", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("ETH", "Ethereum", 2000, "up");
+    expect(() => cuenta.agregarActivo(activo, -5)).toThrow(
+      "Cantidad inválida.",
+    );
+  });
+
+  test("agregarActivo lanza error si cantidad es NaN", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("ETH", "Ethereum", 2000, "up");
+    expect(() => cuenta.agregarActivo(activo, NaN)).toThrow(
+      "Cantidad inválida.",
+    );
+  });
+
+  test("quitarActivo lanza error si cantidad es 0", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("BTC", "Bitcoin", 50000, "up");
+    cuenta.agregarActivo(activo, 2);
+    expect(() => cuenta.quitarActivo(activo, 0)).toThrow("Cantidad inválida.");
+  });
+
+  test("quitarActivo lanza error si cantidad es negativa", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("BTC", "Bitcoin", 50000, "up");
+    cuenta.agregarActivo(activo, 2);
+    expect(() => cuenta.quitarActivo(activo, -1)).toThrow("Cantidad inválida.");
+  });
+
+  test("quitarActivo lanza error si cantidad es NaN", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("BTC", "Bitcoin", 50000, "up");
+    cuenta.agregarActivo(activo, 2);
+    expect(() => cuenta.quitarActivo(activo, NaN)).toThrow(
+      "Cantidad inválida.",
+    );
+  });
+
+  test("fromJSON reconstruye correctamente una cuenta con cartera", () => {
+    const data = {
+      id: "c1",
+      saldo: 1000,
+      cartera: { BTC: 2, ETH: 5 },
+    };
+    const cuenta = Cuenta.fromJSON(data);
+    expect(cuenta.getId()).toBe("c1");
+    expect(cuenta.getSaldoReal()).toBe(1000);
+    expect(cuenta.getCartera().get("BTC")).toBe(2);
+    expect(cuenta.getCartera().get("ETH")).toBe(5);
+  });
+
+  test("quitarActivo elimina el activo del Map cuando la cantidad llega a 0", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("BTC", "Bitcoin", 50000, "up");
+    cuenta.agregarActivo(activo, 2);
+    cuenta.quitarActivo(activo, 2); // Elimina todas las unidades
+    expect(cuenta.obtenerCantidad(activo)).toBe(0);
+    expect(cuenta.getCartera().has("BTC")).toBe(false);
+  });
+
+  test("quitarActivo lanza error cuando no hay unidades del activo", () => {
+    const cuenta = new Cuenta("c1");
+    const activo = new Activo("ETH", "Ethereum", 2000, "up");
+    // No agregamos el activo, por lo que la cantidad es 0
+    expect(() => cuenta.quitarActivo(activo, 1)).toThrow(
+      "No tenés suficientes unidades de ETH.",
+    );
+  });
+
+  test("fromJSON reconstruye correctamente una cuenta sin cartera", () => {
+    const data = {
+      id: "c2",
+      saldo: 500,
+    };
+    const cuenta = Cuenta.fromJSON(data);
+    expect(cuenta.getId()).toBe("c2");
+    expect(cuenta.getSaldoReal()).toBe(500);
+    expect(cuenta.getCartera().size).toBe(0);
+  });
 });

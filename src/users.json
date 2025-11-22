@@ -91,11 +91,12 @@
     "password": "admin",
     "cuenta": {
       "id": "admin-main",
-      "saldo": 4122.419999999999,
+      "saldo": 3926.579999999999,
       "cartera": {
         "MSFT": 20.261904761904763,
-        "USDT": 1.0238095238095237,
-        "AMZN": 1
+        "USDT": 2.0238095238095237,
+        "AMZN": 1,
+        "AAPL": 1
       }
     },
     "historial": [
