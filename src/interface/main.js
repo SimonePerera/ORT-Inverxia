@@ -816,22 +816,7 @@ BOTON_TOGGLE_MONTO.addEventListener("click", () => {
     ? "Ocultar Montos"
     : "Mostrar Montos";
 });
-/*SP
-FORM_SIMULACION.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const monto = parseFloat(document.getElementById("montoSimulacion").value);
-  const variacion = parseFloat(document.getElementById("variacion").value);
 
-  const resultado = SimulationService.simularInversion(
-    ACTIVO_POR_DEFECTO,
-    monto,
-    variacion,
-  );
-
-  RESULTADO_SIMULACION.textContent = `Inversión simulada en ${resultado.activo}: ${resultado.variacion}% →
-    $${resultado.resultado}`;
-  RESULTADO_SIMULACION.classList.remove("visually-hidden");
-} );*/
 
 // Configurar logout
 LOGOUT.addEventListener("click", cerrarSesion);
