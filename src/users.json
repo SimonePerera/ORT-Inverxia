@@ -4,10 +4,11 @@
     "password": "test",
     "cuenta": {
       "id": "test-main",
-      "saldo": 218.52999999999747,
+      "saldo": 4995.909999999997,
       "cartera": {
         "TSLA": 1.024,
-        "AU": 5.0016
+        "AU": 1.0015999999999998,
+        "USDT": 4
       }
     },
     "historial": [
@@ -237,5 +238,14 @@
       "cartera": {}
     },
     "historial": []
+  },
+  {
+    "nombre": "agustin",
+    "password": "agustin",
+    "cuenta": {
+      "id": "agustin-main",
+      "saldo": 10000,
+      "cartera": {}
+    }
   }
 ]

@@ -659,7 +659,7 @@ function finalizarOperacionExito(mensaje) {
   if (SELECT_TIPO) actualizarVisibilidadCamposOperacion();
   if (INPUT_TASA_PLAZO) INPUT_TASA_PLAZO.value = "";
   operacionPendiente = null;
-  actualizarUsuario();
+  actualizarUsuario(usuario);
 }
 
 function finalizarOperacionError(err) {
@@ -702,9 +702,7 @@ function validarSaldoSuficiente(monto) {
 // Handlers por tipo
 function manejarCompra({ activo, monto }) {
   validarActivo(activo, "compra");
-  usuario.agregarTransaccion(
-    ExchangeService.comprarActivo(CUENTA, activo, monto),
-  );
+  ExchangeService.comprarActivo(CUENTA, activo, monto);
   finalizarOperacionExito(
     `Compra confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
   );
@@ -744,9 +742,7 @@ function manejarCompraPlazo({
 
 function manejarVenta({ activo, monto }) {
   validarActivo(activo, "venta");
-  usuario.agregarTransaccion(
-    ExchangeService.venderActivo(CUENTA, activo, monto),
-  );
+  ExchangeService.venderActivo(CUENTA, activo, monto);
   finalizarOperacionExito(
     `Venta confirmada de ${activo.getSimbolo()} por $${monto.toFixed(2)}.`,
   );
@@ -816,7 +812,6 @@ BOTON_TOGGLE_MONTO.addEventListener("click", () => {
     ? "Ocultar Montos"
     : "Mostrar Montos";
 });
-
 
 // Configurar logout
 LOGOUT.addEventListener("click", cerrarSesion);

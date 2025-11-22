@@ -4,7 +4,6 @@ export class Usuario {
   #nombre;
   #password;
   #cuenta;
-  #historial;
 
   constructor(nombre, password, saldoInicial = 0) {
     if (!nombre) {
@@ -12,19 +11,11 @@ export class Usuario {
     }
     this.#nombre = nombre;
     this.#password = password;
-    this.#cuenta = [new Cuenta(`${nombre}-main`, saldoInicial)];
-    this.#historial = [];
+    this.#cuenta = new Cuenta(`${nombre}-main`, saldoInicial);
   }
 
   getNombre() {
     return this.#nombre;
-  }
-
-  agregarCuenta(cuenta) {
-    if (!(cuenta instanceof Cuenta)) {
-      throw new Error("Debe agregarse una instancia válida de Cuenta.");
-    }
-    this.#cuenta.push(cuenta);
   }
 
   getCuentas() {
@@ -32,35 +23,25 @@ export class Usuario {
   }
 
   getSaldoTotal() {
-    return this.#cuenta.reduce((acc, c) => acc + c.getSaldoReal(), 0);
+    return this.#cuenta.getSaldoReal();
   }
 
   tieneFondosSuficientes(monto) {
     return this.getSaldoTotal() >= monto;
   }
 
-  agregarTransaccion(transaccion) {
-    this.#historial.push({
-      fecha: new Date().toISOString(),
-      ...transaccion,
-    });
-  }
-
   toJSON() {
     return {
       nombre: this.#nombre,
       password: this.#password,
-      cuentas: this.#cuenta.map((c) => c.toJSON()), // array de cuentas serializadas
-      historial: this.#historial,
+      cuenta: this.#cuenta.toJSON(),
     };
   }
 
   static fromJSON(data) {
-    const usuario = new Usuario(data.nombre, data.password, 0);
-    usuario.#cuenta = Array.isArray(data.cuentas)
-      ? data.cuentas.map((c) => Cuenta.fromJSON(c))
-      : [];
-    usuario.#historial = data.historial || [];
+    const cuenta = Cuenta.fromJSON(data.cuenta);
+    const usuario = new Usuario(data.nombre, data.password, cuenta.getSaldo());
+    usuario.#cuenta = cuenta;
     return usuario;
   }
 }

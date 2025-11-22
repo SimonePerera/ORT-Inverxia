@@ -152,4 +152,3 @@ const LOGOUT = document.getElementById("logout");
 if (LOGOUT) {
   LOGOUT.addEventListener("click", cerrarSesion);
 }
-
