@@ -1,4 +1,4 @@
-// src/domain/entities/account.js
+// src/domain/entities/cuenta.js
 export class Cuenta {
   #id;
   #saldo;

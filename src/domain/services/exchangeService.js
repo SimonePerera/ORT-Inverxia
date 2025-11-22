@@ -1,5 +1,5 @@
 // src/domain/services/exchangeService.js
-import { Cuenta } from "../entities/account.js";
+import { Cuenta } from "../entities/cuenta.js";
 import { Activo } from "../entities/activo.js";
 
 // --------- CONSTANTES (sin números mágicos) ---------
@@ -65,7 +65,7 @@ export class ExchangeService {
     const disponibles = cuenta.obtenerCantidad(activo);
     if (unidades > disponibles) {
       throw new Error(
-        `Solo tenés ${disponibles.toFixed(6)} unidades de ${activo.getSimbolo()}.`,
+        `Transacción no ejecutada, dispones de: ${disponibles.toFixed(6)} unidades de ${activo.getSimbolo()}.`,
       );
     }
 

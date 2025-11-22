@@ -1,6 +1,6 @@
 //RF18 Controla errores y notificaciones relacionadas con saldos insuficientes o validaciones previas.
 import { Banco } from "../entities/banco.js";
-import { Cuenta } from "../entities/account.js";
+import { Cuenta } from "../entities/cuenta.js";
 
 // --------- CONSTANTE GLOBAL (sin números mágicos) ---------
 const COMISION_TRANSFERENCIA_POR_DEFECTO = 0.015; // 1.5%
