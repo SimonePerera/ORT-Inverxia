@@ -7,9 +7,12 @@ export class Usuario {
   #historial;
 
   constructor(nombre, password, saldoInicial = 0) {
+    if (!nombre) {
+      throw new Error("El nombre es obligatorio.");
+    }
     this.#nombre = nombre;
     this.#password = password;
-    this.#cuenta = new Cuenta(`${nombre}-main`, saldoInicial);
+    this.#cuenta = [new Cuenta(`${nombre}-main`, saldoInicial)];
     this.#historial = [];
   }
 
@@ -47,15 +50,16 @@ export class Usuario {
     return {
       nombre: this.#nombre,
       password: this.#password,
-      cuenta: this.#cuenta.toJSON(),
+      cuentas: this.#cuenta.map((c) => c.toJSON()), // array de cuentas serializadas
       historial: this.#historial,
     };
   }
 
   static fromJSON(data) {
-    const cuenta = Cuenta.fromJSON(data.cuenta);
-    const usuario = new Usuario(data.nombre, data.password, cuenta.getSaldo());
-    usuario.#cuenta = cuenta;
+    const usuario = new Usuario(data.nombre, data.password, 0);
+    usuario.#cuenta = Array.isArray(data.cuentas)
+      ? data.cuentas.map((c) => Cuenta.fromJSON(c))
+      : [];
     usuario.#historial = data.historial || [];
     return usuario;
   }
