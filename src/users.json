@@ -235,8 +235,11 @@
     "password": "1234",
     "cuenta": {
       "id": "felix-main",
-      "saldo": 10000,
-      "cartera": {}
+      "saldo": 1236.279999999999,
+      "cartera": {
+        "USDT": 3,
+        "MC": 34.00425531914894
+      }
     },
     "historial": []
   },

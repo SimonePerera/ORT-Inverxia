@@ -301,7 +301,6 @@ function mostrarResultado(mensaje, tipo) {
 // ------------------
 // CARTERA DEL USUARIO
 // ------------------
-//SP CAMBIOS
 function renderizarCartera() {
   const cartera = CUENTA.obtenerCartera();
   T_BODY_CARTERA_NORMAL.innerHTML = "";
@@ -693,7 +692,7 @@ function validarSaldoSuficiente(monto) {
   if (monto > saldoDisponible + 1e-8) {
     throw new Error(
       `Saldo insuficiente para transferir $${monto.toFixed(2)}. ` +
-      `Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
+        `Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
     );
   }
 }
