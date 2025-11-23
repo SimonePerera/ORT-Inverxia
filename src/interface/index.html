@@ -74,7 +74,6 @@
         <!-- CARD: Saldo -->
         <div class="col-md-6">
           <div class="card bg-light border-0 shadow-sm h-100">
-
             <!-- Franja superior como título -->
             <div class="card-header bg-primary text-white">
               <h2 id="saldoHeading" class="fs-5 mb-0">Mi saldo</h2>
@@ -141,33 +140,49 @@
 
           <!-- Tabla de plazos fijos -->
           <h3 class="fs-6 mt-3">Plazos fijos</h3>
+
           <div class="table-responsive mb-3">
             <table class="table table-striped align-middle mb-0">
               <thead class="table-primary text-white">
                 <tr>
                   <th scope="col">Activo</th>
                   <th scope="col" class="text-top">Cantidad</th>
-                  <th scope="col">Días de plazo</th>
-                  <th scope="col" class="text-top">Fecha de vencimiento</th>
-                  <th scope="col" class="text-end">Precio (USD)</th>
-                  <th scope="col" class="text-end">Valor total (USD)</th>
+                  <th scope="col" class="d-none d-md-table-cell">
+                    Días/plazo
+                  </th>
+                  <th scope="col" class="text-top d-none d-md-table-cell">
+                    Vencimiento
+                  </th>
+                  <th scope="col" class="text-end d-none d-md-table-cell">
+                    Precio (USD)
+                  </th>
+                  <th scope="col" class="text-end" style="min-width: 110px">
+                    <span class="d-block d-sm-none">Valor<br />Total (USD)</span>
+                    <span class="d-none d-sm-block">Valor total (USD)</span>
+                  </th>
                 </tr>
               </thead>
               <tbody id="tbodyCarteraPlazos"></tbody>
               <tfoot class="table-light">
                 <tr>
-                  <th colspan="5" class="text-end">
+                  <th colspan="6" class="text-end" style="min-width: 110px">
                     Valor total de la cartera:
+                    <span id="valorCartera">$0.00</span>
                   </th>
-                  <th id="valorCartera" class="text-end">$0.00</th>
                 </tr>
               </tfoot>
             </table>
           </div>
-          <div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
             <button id="toggleMonto" type="button" class="btn btn-outline-dark btn-sm" aria-pressed="false"
               aria-label="Mostrar u ocultar monto de la cartera">
               Ocultar monto
+            </button>
+
+            <!-- Botón de aviso solo en móvil -->
+            <button type="button" class="btn btn-primary btn-sm d-block d-md-none" data-bs-toggle="tooltip"
+              data-bs-placement="left" title="Para ver la tabla completa, gira el dispositivo o expande la pantalla">
+              <i class="bi bi-exclamation-circle"></i>
             </button>
           </div>
         </div>
