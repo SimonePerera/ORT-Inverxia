@@ -21,6 +21,7 @@ La documentación completa del proyecto se encuentra en la carpeta `docs`.
 Para levantar el entorno de desarrollo, utiliza el siguiente comando:
 
 ```bash
+npm install
 npm run start
 ```
 
