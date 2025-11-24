@@ -41,7 +41,7 @@ const TASAS_PLAZO_FIJO = new Map([
 
 // Cada compra en plazo fijo se registra como un “bloque” de unidades bloqueadas
 // { simbolo, cantidad, diasPlazo, tasa, fechaInicio }
-const PLAZOS_FIJOS = [];
+const PLAZOS_FIJOS = usuario.getCuentas().getPlazosFijos();
 
 function registrarPlazoFijoEnCartera(
   simbolo,
@@ -255,19 +255,19 @@ function ocultarColumnasCartera() {
         pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado,
     );
 
-    // 1) Tabla de compras normales (montos ocultos)
+    // 1) Activos en cuenta (NO ocultar columnas; solo camuflar montos)
     if (cantidadNormal > 1e-12) {
       const filaNormal = document.createElement("tr");
       filaNormal.innerHTML = `
         <td>${simbolo}</td>
         <td>${SIMBOLO_OCULTO_CARTERA}</td>
         <td class="text-end">$${valorUnitario.toFixed(2)}</td>
-        <td class="text-end">${SIMBOLO_OCULTO_CARTERA}</td>
+        <td class="text-end">$${SIMBOLO_OCULTO_CARTERA}</td>
       `;
       T_BODY_CARTERA_NORMAL.appendChild(filaNormal);
     }
 
-    // 2) Tabla de plazos fijos (montos ocultos, pero mostrando plazo y vencimiento)
+    // 2) Tabla de plazos fijos (montos ocultos, respetando breakpoints)
     bloquesPF.forEach((bloque) => {
       const fechaVenc = obtenerFechaVencimiento(bloque);
 
@@ -275,9 +275,9 @@ function ocultarColumnasCartera() {
       filaPF.innerHTML = `
         <td>${simbolo}</td>
         <td>${SIMBOLO_OCULTO_CARTERA}</td>
-        <td>${bloque.diasPlazo}</td>
-        <td>${fechaVenc}</td>
-        <td class="text-end">$${valorUnitario.toFixed(2)}</td>
+        <td class="d-none d-md-table-cell">${bloque.diasPlazo}</td>
+        <td class="d-none d-md-table-cell">${fechaVenc}</td>
+        <td class="text-end d-none d-md-table-cell">$${valorUnitario.toFixed(2)}</td>
         <td class="text-end">${SIMBOLO_OCULTO_CARTERA}</td>
       `;
       T_BODY_CARTERA_PLAZOS.appendChild(filaPF);
@@ -301,7 +301,6 @@ function mostrarResultado(mensaje, tipo) {
 // ------------------
 // CARTERA DEL USUARIO
 // ------------------
-//SP CAMBIOS
 function renderizarCartera() {
   const cartera = CUENTA.obtenerCartera();
   T_BODY_CARTERA_NORMAL.innerHTML = "";
@@ -314,16 +313,13 @@ function renderizarCartera() {
     const activo = ACTIVOS.find((a) => a.getSimbolo() === simbolo);
     const valorUnitario = activo ? activo.getPrecio() : 0;
 
-    // Cantidad normal: lo que está realmente en la cuenta (compras normales)
     const cantidadNormal = cartera.get(simbolo) || 0;
-
-    // Bloques de plazo fijo activos (no vencidos / no liquidados)
     const bloquesPF = PLAZOS_FIJOS.filter(
       (pf) =>
         pf.simbolo === simbolo && pf.cantidad > 1e-12 && !pf.interesAcreditado,
     );
 
-    // 1) Tabla de compras normales
+    // 1) Tabla de compras normales — NO TOCAR
     if (cantidadNormal > 1e-12) {
       const valorNormal = cantidadNormal * valorUnitario;
       total += valorNormal;
@@ -338,7 +334,7 @@ function renderizarCartera() {
       T_BODY_CARTERA_NORMAL.appendChild(filaNormal);
     }
 
-    // 2) Tabla de plazos fijos
+    // 2) Tabla de plazos fijos — AJUSTE: usar d-md-table-cell como en los <th>
     bloquesPF.forEach((bloque) => {
       const valorPF = bloque.cantidad * valorUnitario;
       total += valorPF;
@@ -349,9 +345,9 @@ function renderizarCartera() {
       filaPF.innerHTML = `
         <td>${simbolo}</td>
         <td>${bloque.cantidad.toFixed(4)}</td>
-        <td>${bloque.diasPlazo}</td>
-        <td>${fechaVenc}</td>
-        <td class="text-end">$${valorUnitario.toFixed(2)}</td>
+        <td class="d-none d-md-table-cell">${bloque.diasPlazo}</td>
+        <td class="d-none d-md-table-cell">${fechaVenc}</td>
+        <td class="text-end d-none d-md-table-cell">$${valorUnitario.toFixed(2)}</td>
         <td class="text-end">$${valorPF.toFixed(2)}</td>
       `;
       T_BODY_CARTERA_PLAZOS.appendChild(filaPF);
@@ -693,7 +689,7 @@ function validarSaldoSuficiente(monto) {
   if (monto > saldoDisponible + 1e-8) {
     throw new Error(
       `Saldo insuficiente para transferir $${monto.toFixed(2)}. ` +
-      `Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
+        `Saldo disponible: $${saldoDisponible.toFixed(2)}.`,
     );
   }
 }

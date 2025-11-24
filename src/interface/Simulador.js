@@ -64,6 +64,8 @@ function toMoney(n, simbolo) {
 function validarActivo(simbolo, estadoEl) {
   if (!simbolo) {
     estadoEl.textContent = "Seleccioná un activo para simular.";
+    estadoEl.classList.remove("text-success");
+    estadoEl.classList.add("text-danger");
     estadoEl.classList.remove("visually-hidden");
     return false;
   }
@@ -73,6 +75,8 @@ function validarActivo(simbolo, estadoEl) {
 function validarMontoInicial(P, estadoEl) {
   if (!Number.isFinite(P) || P < 0) {
     estadoEl.textContent = "El monto inicial debe ser un número válido.";
+    estadoEl.classList.remove("text-success");
+    estadoEl.classList.add("text-danger");
     estadoEl.classList.remove("visually-hidden");
     return false;
   }
@@ -82,6 +86,8 @@ function validarMontoInicial(P, estadoEl) {
 function validarAPR(apr, estadoEl) {
   if (!Number.isFinite(apr) || apr < 0) {
     estadoEl.textContent = "La tasa anual (APR) debe ser un número válido.";
+    estadoEl.classList.remove("text-success");
+    estadoEl.classList.add("text-danger");
     estadoEl.classList.remove("visually-hidden");
     return false;
   }
@@ -91,6 +97,8 @@ function validarAPR(apr, estadoEl) {
 function validarDias(dias, estadoEl) {
   if (!Number.isInteger(dias) || dias <= 0) {
     estadoEl.textContent = "Seleccioná un período de plazo fijo válido.";
+    estadoEl.classList.remove("text-success");
+    estadoEl.classList.add("text-danger");
     estadoEl.classList.remove("visually-hidden");
     return false;
   }
@@ -116,6 +124,8 @@ function mostrarResultados({ FV, intereses, depositos }, simbolo, estadoEl) {
     `Simulación lista. Capital final estimado: ${toMoney(FV, simbolo)}. ` +
     `Intereses: ${toMoney(intereses, simbolo)}. ` +
     `Este cálculo es solo un estimado en caso de no tocar la inversión durante el período seleccionado.`;
+  estadoEl.classList.remove("text-danger");
+  estadoEl.classList.add("text-success");
   estadoEl.classList.remove("visually-hidden");
 }
 

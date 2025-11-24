@@ -16,6 +16,17 @@ La documentación completa del proyecto se encuentra en la carpeta `docs`.
 
 ---
 
+## 🚀 Ejecución del proyecto
+
+Para levantar el entorno de desarrollo, utiliza el siguiente comando:
+
+```bash
+npm install
+npm run start
+```
+
+---
+
 ## 📂 Estructura del proyecto
 
 - `docs/`: Contiene toda la documentación, informes y especificaciones del proyecto.
