@@ -1,27 +1,21 @@
-import { Cuenta } from "./account.js";
+import { Cuenta } from "./cuenta.js";
 
 export class Usuario {
   #nombre;
   #password;
   #cuenta;
-  #historial;
 
   constructor(nombre, password, saldoInicial = 0) {
+    if (!nombre) {
+      throw new Error("El nombre es obligatorio.");
+    }
     this.#nombre = nombre;
     this.#password = password;
     this.#cuenta = new Cuenta(`${nombre}-main`, saldoInicial);
-    this.#historial = [];
   }
 
   getNombre() {
     return this.#nombre;
-  }
-
-  agregarCuenta(cuenta) {
-    if (!(cuenta instanceof Cuenta)) {
-      throw new Error("Debe agregarse una instancia válida de Cuenta.");
-    }
-    this.#cuenta.push(cuenta);
   }
 
   getCuentas() {
@@ -29,18 +23,11 @@ export class Usuario {
   }
 
   getSaldoTotal() {
-    return this.#cuenta.reduce((acc, c) => acc + c.getSaldoReal(), 0);
+    return this.#cuenta.getSaldoReal();
   }
 
   tieneFondosSuficientes(monto) {
     return this.getSaldoTotal() >= monto;
-  }
-
-  agregarTransaccion(transaccion) {
-    this.#historial.push({
-      fecha: new Date().toISOString(),
-      ...transaccion,
-    });
   }
 
   toJSON() {
@@ -48,7 +35,6 @@ export class Usuario {
       nombre: this.#nombre,
       password: this.#password,
       cuenta: this.#cuenta.toJSON(),
-      historial: this.#historial,
     };
   }
 
@@ -56,7 +42,6 @@ export class Usuario {
     const cuenta = Cuenta.fromJSON(data.cuenta);
     const usuario = new Usuario(data.nombre, data.password, cuenta.getSaldo());
     usuario.#cuenta = cuenta;
-    usuario.#historial = data.historial || [];
     return usuario;
   }
 }

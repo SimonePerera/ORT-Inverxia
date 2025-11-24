@@ -1,15 +1,17 @@
-// src/domain/entities/account.js
+// src/domain/entities/cuenta.js
 export class Cuenta {
   #id;
   #saldo;
   #oculto;
-  #cartera; // Map<simbolo, cantidad> — admite fracciones
+  #cartera;
+  #plazosFijos;
 
   constructor(id, saldoInicial = 0) {
     this.#id = id;
     this.#saldo = saldoInicial;
     this.#oculto = false;
     this.#cartera = new Map();
+    this.#plazosFijos = [];
   }
 
   getId() {
@@ -76,10 +78,25 @@ export class Cuenta {
     return new Map(this.#cartera);
   }
 
+  // ------------ PLAZOS FIJOS ------------
+  getPlazosFijos() {
+    return this.#plazosFijos;
+  }
+
+  agregarPlazoFijo(bloque) {
+    this.#plazosFijos.push(bloque);
+  }
+
   static fromJSON(data) {
     const cuenta = new Cuenta(data.id, data.saldo);
     if (data.cartera) {
-      cuenta.#cartera = new Map(Object.entries(data.cartera)); // reconstruye el Map
+      cuenta.#cartera = new Map(Object.entries(data.cartera));
+    }
+    if (data.plazosFijos) {
+      cuenta.#plazosFijos = data.plazosFijos.map((bloque) => ({
+        ...bloque,
+        fechaInicio: new Date(bloque.fechaInicio),
+      }));
     }
     return cuenta;
   }
@@ -88,7 +105,8 @@ export class Cuenta {
     return {
       id: this.#id,
       saldo: this.#saldo,
-      cartera: Object.fromEntries(this.#cartera), // Convierte el Map a objeto plano
+      cartera: Object.fromEntries(this.#cartera),
+      plazosFijos: this.#plazosFijos,
     };
   }
 }

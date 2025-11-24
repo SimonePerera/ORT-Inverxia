@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import * as fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Usuario } from "./domain/entities/user.js";
+import { Usuario } from "./domain/entities/usuario.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,105 +38,106 @@ function guardarUsuarios(usuarios) {
 }
 
 // --- Servidor principal ---
-const server = createServer((req, res) => {
-  // /login (POST)
-  if (req.method === "POST" && req.url === "/login") {
-    let body = "";
-    req.on("data", (chunk) => (body += chunk));
-    req.on("end", () => {
-      try {
-        const { usuario, password } = JSON.parse(body);
+// ----- Auxiliares comunes -----
+function enviarJSON(res, statusCode, payload) {
+  res.writeHead(statusCode, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(payload));
+}
 
-        if (!usuario || !password) {
-          res.writeHead(400, { "Content-Type": "application/json" });
-          return res.end(JSON.stringify({ mensaje: "Faltan datos" }));
-        }
+function leerBody(req, callback) {
+  let body = "";
+  req.on("data", (chunk) => (body += chunk));
+  req.on("end", () => callback(body));
+}
 
-        const usuarios = leerUsuarios();
-        const existente = usuarios.find((u) => u.nombre === usuario);
-
-        if (!existente) {
-          // 🔹 Crear usuario con cuenta vacía
-          const nuevoUsuario = new Usuario(usuario, password, 10000);
-
-          usuarios.push(nuevoUsuario.toJSON());
-          guardarUsuarios(usuarios);
-
-          res.writeHead(200, { "Content-Type": "application/json" });
-          return res.end(
-            JSON.stringify({
-              mensaje: `Usuario ${usuario} registrado exitosamente.`,
-              usuario: nuevoUsuario,
-            }),
-          );
-        }
-
-        // 🔹 Usuario ya existe
-        if (existente.password === password) {
-          res.writeHead(200, { "Content-Type": "application/json" });
-          return res.end(
-            JSON.stringify({
-              mensaje: `Bienvenido ${usuario}.`,
-              usuario: existente,
-            }),
-          );
-        } else {
-          res.writeHead(401, { "Content-Type": "application/json" });
-          return res.end(JSON.stringify({ mensaje: "Contraseña incorrecta." }));
-        }
-      } catch (err) {
-        console.error(err);
-        res.writeHead(500, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify({ mensaje: "Error del servidor" }));
-      }
-    });
-    return;
+// ----- Handlers -----
+// Auxiliar: validar datos de login
+function validarCredenciales(usuario, password, res) {
+  if (!usuario || !password) {
+    enviarJSON(res, 400, { mensaje: "Faltan datos" });
+    return false;
   }
-  // /updateUser (PUT)
-  if (req.method === "PUT" && req.url === "/updateUser") {
-    let body = "";
-    req.on("data", (chunk) => (body += chunk));
-    req.on("end", () => {
-      try {
-        const data = JSON.parse(body);
-        const { nombre, cuenta, historial } = data;
+  return true;
+}
 
-        if (!nombre || !cuenta) {
-          res.writeHead(400, { "Content-Type": "application/json" });
-          return res.end(JSON.stringify({ mensaje: "Datos incompletos." }));
-        }
+// Auxiliar: registrar nuevo usuario
+function registrarNuevoUsuario(usuario, password, usuarios, res) {
+  const nuevoUsuario = new Usuario(usuario, password, 10000);
+  usuarios.push(nuevoUsuario.toJSON());
+  guardarUsuarios(usuarios);
+  enviarJSON(res, 200, {
+    mensaje: `Usuario ${usuario} registrado exitosamente.`,
+    usuario: nuevoUsuario,
+  });
+}
 
-        // Leemos el archivo actual
-        const usuarios = leerUsuarios();
-        const index = usuarios.findIndex((u) => u.nombre === nombre);
-
-        if (index === -1) {
-          res.writeHead(404, { "Content-Type": "application/json" });
-          return res.end(JSON.stringify({ mensaje: "Usuario no encontrado." }));
-        }
-
-        // Actualizamos usuario
-        usuarios[index].cuenta = cuenta;
-        usuarios[index].historial = historial || usuarios[index].historial;
-
-        guardarUsuarios(usuarios);
-
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(
-          JSON.stringify({ mensaje: "Usuario actualizado correctamente." }),
-        );
-      } catch (err) {
-        console.error(err);
-        res.writeHead(500, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ mensaje: "Error en el servidor." }));
-      }
+// Auxiliar: autenticar usuario existente (ahora recibe password)
+function autenticarUsuario(usuario, existente, password, res) {
+  if (existente.password === password) {
+    enviarJSON(res, 200, {
+      mensaje: `Bienvenido ${usuario}.`,
+      usuario: existente,
     });
-    return;
+  } else {
+    enviarJSON(res, 401, { mensaje: "Contraseña incorrecta." });
   }
+}
 
-  // Servir archivos estáticos
+// Función principal reducida
+function manejarLogin(req, res) {
+  leerBody(req, (body) => {
+    try {
+      const { usuario, password } = JSON.parse(body);
+
+      if (!validarCredenciales(usuario, password, res)) return;
+
+      const usuarios = leerUsuarios();
+      const existente = usuarios.find((u) => u.nombre === usuario);
+
+      if (!existente) {
+        return registrarNuevoUsuario(usuario, password, usuarios, res);
+      }
+
+      return autenticarUsuario(usuario, existente, password, res);
+    } catch (err) {
+      console.error(err);
+      enviarJSON(res, 500, { mensaje: "Error del servidor" });
+    }
+  });
+}
+
+function manejarUpdateUser(req, res) {
+  leerBody(req, (body) => {
+    try {
+      const { nombre, cuenta, historial } = JSON.parse(body);
+
+      if (!nombre || !cuenta) {
+        return enviarJSON(res, 400, { mensaje: "Datos incompletos." });
+      }
+
+      const usuarios = leerUsuarios();
+      const index = usuarios.findIndex((u) => u.nombre === nombre);
+
+      if (index === -1) {
+        return enviarJSON(res, 404, { mensaje: "Usuario no encontrado." });
+      }
+
+      usuarios[index].cuenta = cuenta;
+      usuarios[index].historial = historial || usuarios[index].historial;
+      guardarUsuarios(usuarios);
+
+      return enviarJSON(res, 200, {
+        mensaje: "Usuario actualizado correctamente.",
+      });
+    } catch (err) {
+      console.error(err);
+      return enviarJSON(res, 500, { mensaje: "Error en el servidor." });
+    }
+  });
+}
+
+function manejarArchivosEstaticos(req, res) {
   let filePath;
-
   if (req.url.startsWith("/domain/")) {
     filePath = path.join(__dirname, req.url);
   } else if (req.url.startsWith("/login")) {
@@ -145,7 +146,6 @@ const server = createServer((req, res) => {
     filePath = path.join(publicDir, req.url === "/" ? "index.html" : req.url);
   }
 
-  // Seguridad: evita accesos fuera de interface/domain
   if (!(filePath.startsWith(publicDir) || filePath.startsWith(domainDir))) {
     res.writeHead(403);
     return res.end("Forbidden");
@@ -162,6 +162,17 @@ const server = createServer((req, res) => {
     res.writeHead(200, { "Content-Type": contentType });
     res.end(data);
   });
+}
+
+// ----- Servidor principal -----
+const server = createServer((req, res) => {
+  if (req.method === "POST" && req.url === "/login") {
+    return manejarLogin(req, res);
+  }
+  if (req.method === "PUT" && req.url === "/updateUser") {
+    return manejarUpdateUser(req, res);
+  }
+  return manejarArchivosEstaticos(req, res);
 });
 
 // Iniciar servidor
