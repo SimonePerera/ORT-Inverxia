@@ -57,7 +57,7 @@ describe("Cuenta", () => {
   test("toJSON devuelve un objeto plano", () => {
     const cuenta = new Cuenta("c1", 50);
     const json = cuenta.toJSON();
-    expect(json).toEqual({ id: "c1", saldo: 50, cartera: {} });
+    expect(json).toEqual({ id: "c1", saldo: 50, cartera: {}, plazosFijos: [] });
   });
 
   test("depositar lanza error si monto es inválido", () => {
@@ -168,7 +168,7 @@ describe("Cuenta", () => {
     const cuenta = new Cuenta("c1");
     const activo = new Activo("BTC", "Bitcoin", 50000, "up");
     cuenta.agregarActivo(activo, 2);
-    cuenta.quitarActivo(activo, 2); // Elimina todas las unidades
+    cuenta.quitarActivo(activo, 2);
     expect(cuenta.obtenerCantidad(activo)).toBe(0);
     expect(cuenta.getCartera().has("BTC")).toBe(false);
   });
@@ -176,7 +176,6 @@ describe("Cuenta", () => {
   test("quitarActivo lanza error cuando no hay unidades del activo", () => {
     const cuenta = new Cuenta("c1");
     const activo = new Activo("ETH", "Ethereum", 2000, "up");
-    // No agregamos el activo, por lo que la cantidad es 0
     expect(() => cuenta.quitarActivo(activo, 1)).toThrow(
       "No tenés suficientes unidades de ETH.",
     );
@@ -191,5 +190,134 @@ describe("Cuenta", () => {
     expect(cuenta.getId()).toBe("c2");
     expect(cuenta.getSaldoReal()).toBe(500);
     expect(cuenta.getCartera().size).toBe(0);
+  });
+
+  test("getPlazosFijos devuelve un array vacío inicialmente", () => {
+    const cuenta = new Cuenta("c1");
+    expect(cuenta.getPlazosFijos()).toEqual([]);
+  });
+
+  test("agregarPlazoFijo agrega un plazo fijo correctamente", () => {
+    const cuenta = new Cuenta("c1");
+    const plazoFijo = {
+      simbolo: "USDT",
+      cantidad: 100,
+      diasPlazo: 30,
+      tasa: 2.5,
+      fechaInicio: new Date(),
+      montoInvertido: 4200,
+      interesAcreditado: false,
+    };
+    cuenta.agregarPlazoFijo(plazoFijo);
+    expect(cuenta.getPlazosFijos()).toHaveLength(1);
+    expect(cuenta.getPlazosFijos()[0]).toEqual(plazoFijo);
+  });
+
+  test("agregarPlazoFijo permite agregar múltiples plazos fijos", () => {
+    const cuenta = new Cuenta("c1");
+    const plazo1 = {
+      simbolo: "USDT",
+      cantidad: 100,
+      diasPlazo: 30,
+      tasa: 2.5,
+      fechaInicio: new Date(),
+      montoInvertido: 4200,
+      interesAcreditado: false,
+    };
+    const plazo2 = {
+      simbolo: "AAPL",
+      cantidad: 10,
+      diasPlazo: 60,
+      tasa: 3,
+      fechaInicio: new Date(),
+      montoInvertido: 1500,
+      interesAcreditado: false,
+    };
+    cuenta.agregarPlazoFijo(plazo1);
+    cuenta.agregarPlazoFijo(plazo2);
+    expect(cuenta.getPlazosFijos()).toHaveLength(2);
+  });
+
+  test("toJSON incluye plazos fijos en la serialización", () => {
+    const cuenta = new Cuenta("c1", 1000);
+    const plazoFijo = {
+      simbolo: "USDT",
+      cantidad: 100,
+      diasPlazo: 30,
+      tasa: 2.5,
+      fechaInicio: new Date("2025-01-01"),
+      montoInvertido: 4200,
+      interesAcreditado: false,
+    };
+    cuenta.agregarPlazoFijo(plazoFijo);
+    const json = cuenta.toJSON();
+    expect(json.plazosFijos).toHaveLength(1);
+    expect(json.plazosFijos[0].simbolo).toBe("USDT");
+    expect(json.plazosFijos[0].diasPlazo).toBe(30);
+  });
+
+  test("fromJSON reconstruye correctamente plazos fijos con fechas como objetos Date", () => {
+    const data = {
+      id: "c1",
+      saldo: 1000,
+      cartera: {},
+      plazosFijos: [
+        {
+          simbolo: "USDT",
+          cantidad: 100,
+          diasPlazo: 30,
+          tasa: 2.5,
+          fechaInicio: "2025-01-01T00:00:00.000Z",
+          montoInvertido: 4200,
+          interesAcreditado: false,
+        },
+      ],
+    };
+    const cuenta = Cuenta.fromJSON(data);
+    expect(cuenta.getPlazosFijos()).toHaveLength(1);
+    expect(cuenta.getPlazosFijos()[0].fechaInicio).toBeInstanceOf(Date);
+    expect(cuenta.getPlazosFijos()[0].simbolo).toBe("USDT");
+  });
+
+  test("fromJSON reconstruye correctamente múltiples plazos fijos", () => {
+    const data = {
+      id: "c1",
+      saldo: 5000,
+      cartera: { BTC: 0.5 },
+      plazosFijos: [
+        {
+          simbolo: "USDT",
+          cantidad: 100,
+          diasPlazo: 30,
+          tasa: 2.5,
+          fechaInicio: "2025-01-01T00:00:00.000Z",
+          montoInvertido: 4200,
+          interesAcreditado: false,
+        },
+        {
+          simbolo: "AAPL",
+          cantidad: 10,
+          diasPlazo: 60,
+          tasa: 3,
+          fechaInicio: "2025-01-15T00:00:00.000Z",
+          montoInvertido: 1500,
+          interesAcreditado: false,
+        },
+      ],
+    };
+    const cuenta = Cuenta.fromJSON(data);
+    expect(cuenta.getPlazosFijos()).toHaveLength(2);
+    expect(cuenta.getPlazosFijos()[0].fechaInicio).toBeInstanceOf(Date);
+    expect(cuenta.getPlazosFijos()[1].fechaInicio).toBeInstanceOf(Date);
+  });
+
+  test("fromJSON funciona correctamente sin plazos fijos en los datos", () => {
+    const data = {
+      id: "c1",
+      saldo: 1000,
+      cartera: { BTC: 1 },
+    };
+    const cuenta = Cuenta.fromJSON(data);
+    expect(cuenta.getPlazosFijos()).toEqual([]);
   });
 });
