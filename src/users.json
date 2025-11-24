@@ -20,5 +20,15 @@
         }
       ]
     }
+  },
+  {
+    "nombre": "test2",
+    "password": "test",
+    "cuenta": {
+      "id": "test2-main",
+      "saldo": 10000,
+      "cartera": {},
+      "plazosFijos": []
+    }
   }
 ]
