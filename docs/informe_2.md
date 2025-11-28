@@ -125,10 +125,142 @@ A continuación se listan las funcionalidades que **no se integraron para la ent
 
 ## Usabilidad y Accesibilidad
 
-* Describir cómo se diseñó la **interfaz de usuario (UI)** y la **experiencia de usuario (UX)**.
-* Mostrar capturas de pantallas, wireframes o prototipos.
-* Explicar cómo se aplicaron principios de **usabilidad** (ej: Heurísticas de Nielsen).
-* Indicar cómo se contemplaron **criterios de accesibilidad** (ej: WCAG).
+### Diseño de Interfaz de Usuario (UI)
+
+En el obligatorio 1 no se hizo prototipo de la interfaz pero se definió que seria simple e intuitiva, por lo que se diseñó con principios de diseño centrado en el usuario, utilizando Bootstrap para consistencia visual y responsividad.
+
+#### Componentes Principales
+
+**Pantalla de Login**
+
+* Diseño minimalista y centrado
+
+* Campos claramente etiquetados
+
+* Botón de visibilidad de contraseña
+
+* Mensajes de error contextuales
+
+![Raíz](/docs/assets/Captura_5.png)
+
+**Dashboard Principal**
+
+Organizado en secciones diferenciadas:
+
+* Navbar superior: navegación con nombre de usuario y logout
+
+* Sección de Saldo: tarjeta con saldo y botón para ocultarlo
+
+* Noticias del Mercado: panel con últimas noticias financieras
+
+* Mi Cartera: tabla detallada de activos con valorización
+
+* Operaciones Financieras: formulario para compras, ventas y transferencias
+
+* Mercado de Activos: listado de activos con precios actuales y opciones de compra y venta por unidad.
+
+![Raíz](/docs/assets/Captura_6.png)
+
+**Simulador**
+
+* Interfaz similar al modo real para facilitar aprendizaje
+
+* Saldo virtual independiente del saldo real
+
+![Raíz](/docs/assets/Captura_7.png)
+
+### Experiencia de Usuario (UX)
+
+  
+
+#### Flujo de Navegación Intuitivo
+
+  
+
+```
+
+Login → Dashboard → Selección de Activo → Confirmación → Resultado
+
+```
+
+  
+
+* Mínimo número de clics para operaciones comunes
+
+#### Feedback Inmediato
+
+* Alertas de éxito/error con colores semánticos (verde/rojo)
+
+* Modales de confirmación para operaciones críticas
+
+* Actualización automática de saldos post-operación
+
+#### Prevención de Errores
+
+* Validación de formularios en tiempo real
+
+* Mensajes de error descriptivos
+
+* Confirmación obligatoria para operaciones críticas
+
+### Principios de Usabilidad (Heurísticas de Nielsen)
+
+| Heurística | Aplicación |
+|------------|------------|
+| **Visibilidad del estado del sistema** | Feedback inmediato en operaciones |
+| **Relación entre el sistema y el mundo real** | Terminología financiera familiar |
+| **Control y libertad del usuario** | Modales cancelables |
+| **Consistencia y estándares** | Bootstrap garantiza uniformidad |
+| **Prevención de errores** | Validaciones y confirmaciones |
+| **Reconocimiento en lugar de recuerdo** | Información siempre visible |
+| **Flexibilidad y eficiencia de uso** | Acceso rápido a funciones comunes |
+| **Estética y diseño minimalista** | Interfaz limpia |
+| **Ayuda a usuarios a reconocer, entender y recuperarse de errores** | Mensajes claros con soluciones |
+| **Ayuda y documentación** | Tooltips informativos |
+
+  
+
+### Criterios de Accesibilidad (WCAG 2.1)
+
+Se uso la extension de Wave para verificar la accesibilidad de la aplicacion.
+
+#### Nivel A (Básico)
+
+* Contenido no textual: iconos con texto alternativo
+
+* Info y relaciones: estructura semántica HTML5
+
+* Teclado: navegación completa por teclado
+
+* Titulado de páginas: títulos descriptivos
+
+* Identificación de errores: mensajes claros
+
+  
+
+#### Nivel AA (Medio)
+
+  
+
+* Contraste entre texto y fondo
+
+* Foco visible: indicadores de foco claros
+
+* Identificación consistente: componentes uniformes
+
+#### Características Adicionales
+
+* Atributos ARIA: `aria-label`, `aria-labelledby`, `aria-controls`
+
+* Semántica HTML: uso apropiado de `<button>`, `<label>`, `<input>`
+
+* Responsive Design: adaptación a diferentes dispositivos
+
+* Tooltips informativos: ayuda contextual
+
+Ejemplo de accesibilidad previo al 10/10 de Wave:
+
+![Raíz](/docs/assets/Captura_8.png)
 
 ---
 
