@@ -293,7 +293,7 @@ En consecuencia, la estrategia de pruebas adoptada se resume en:
 ### Resultados de ejecución
 
 Todas las pruebas unitarias definidas se ejecutaron correctamente con Jest, resultando en una suite de pruebas en estado **verde**. La cobertura obtenida y las capturas de ejecución correspondientes se incluyen como anexo:
-
+![Raíz](/docs/assets/Captura_9.png)
 
 ---
 
