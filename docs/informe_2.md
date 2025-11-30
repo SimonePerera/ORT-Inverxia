@@ -290,18 +290,18 @@ La calidad del código del proyecto se abordó siguiendo criterios del modelo **
 
 | Nº | Responsable | Link | Observaciones |
 |----|-------------|------|----------------|
-| 1  | Felix       | [Restriccion de campos](ruta) | Funcionabilidad correcta. |
-| 2  | Felix       | [Operaciones incompletas](ruta) | Usabilidad mejorable. |
-| 3  | Agustín     | [Explora Simulador](ruta) | Ejecucion correcta con detalles. |
-| 4  | Agustín     | [Pruebas Interfaz](ruta) | Comportamiento mejorable en pantallas reducidas. |
-| 5  | Simone      | [Flujo de op. finacieras](ruta) | Error en persistencia de Plaz F. |
-| 6  | Simone      | [Enfoque en Accesibilidad](ruta) | Detalles a mejorar. |
+| 1  | Felix       | [Restriccion de campos](/docs/assets/Test_Exploratorio_1.xlsx) | Funcionabilidad correcta. |
+| 2  | Felix       | [Operaciones incompletas](/docs/assets/Test_Exploratorio_2.xlsx) | Usabilidad mejorable. |
+| 3  | Agustín     | [Explora Simulador](/docs/assets/Test_Exploratorio_3.xlsx) | Ejecucion correcta con detalles. |
+| 4  | Agustín     | [Pruebas Interfaz](/docs/assets/Test_Exploratorio_4.xlsx) | Comportamiento mejorable en pantallas reducidas. |
+| 5  | Simone      | [Flujo de op. finacieras](/docs/assets/Test_Exploratorio_5.xlsx) | Error en persistencia de Plaz F. |
+| 6  | Simone      | [Enfoque en Accesibilidad](/docs/assets/Test_Exploratorio_6.xlsx) | Detalles a mejorar. |
 
 
 - **Documentación de ciclos de prueba**  
   Se generaron dos documentos de validación:  
-  - un documento inicial con un ciclo de prueba [Ciclo de Prueba](ruta)   
-  - un documento posterior con dos ciclos adicionales, luego de resolver los errores hallados [Ciclo de Prueba](ruta) 
+  - un documento inicial con un ciclo de prueba [Ciclo de Prueba](/docs/assets/CP_Met_Inverxia_2do_ciclo.xlsx)   
+  - un documento posterior con dos ciclos adicionales, luego de resolver los errores hallados [Ciclo de Prueba](/docs/assets/CP_Met_Inverxia_2do_ciclo.xlsx) 
 
 
 
