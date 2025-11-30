@@ -266,9 +266,98 @@ Ejemplo de accesibilidad previo al 10/10 de Wave:
 
 ## Calidad de código
 
-* Describir estándares de calidad seguidos (ej: ESLint).
-* Explicar cómo se estructuró el código (Interfaz independiente de lógica de negocio).
-* Indicar herramientas utilizadas para análisis estático, formateo o linting.
+La calidad del código del proyecto se abordó siguiendo criterios del modelo **ISO/IEC 25010**, parte de la familia **ISO 25000**, orientada a evaluar de manera integral la calidad del software. Las prácticas aplicadas durante el desarrollo se enfocaron, principalmente, en herramientas de análisis estático, formateo automático, pruebas unitarias y pruebas exploratorias.
+
+
+
+
+#### ✔ Herramientas empleadas
+
+- **ESLint**  
+  Utilizado como analizador estático para reforzar buenas prácticas, evitar errores comunes y mantener consistencia en el estilo del código. Las reglas establecidas ayudaron a limitar la complejidad de las funciones, evitar anidaciones profundas, desalentar el uso de patrones obsoletos y asegurar que el formato general cumpliera con estándares definidos.
+
+- **Prettier**  
+  Integrado al flujo de desarrollo para garantizar un estilo uniforme en todos los archivos. Aporta claridad visual al código y reduce la fricción en el trabajo en equipo al automatizar decisiones de formato.
+
+- **Jest**  
+  Herramienta utilizada para validar la lógica del dominio mediante pruebas unitarias. Se alcanzó una **cobertura del 100%**, garantizando que todos los módulos principales fueran verificados de forma sistemática. Esto permitió detectar y corregir errores tempranamente y refactorizar con seguridad.
+
+- **Bootstrap**  
+  Implementado para mantener una interfaz coherente, accesible y visualmente consistente reduciendo la cantidad de estilos manuales. Esto mejora la mantenibilidad visual y simplifica futuras modificaciones de la UI.
+
+- **Pruebas exploratorias**  
+  Se realizaron **6 pruebas exploratorias** (2 por cada integrante del equipo), donde se identificaron fallos de funcionamiento y oportunidades de mejora. Los hallazgos fueron abordados antes de la entrega final. Las mismas de detallan a continuacion:
+
+| Nº | Responsable | Link | Observaciones |
+|----|-------------|------|----------------|
+| 1  | Felix       | [Restriccion de campos](ruta) | Funcionabilidad correcta. |
+| 2  | Felix       | [Operaciones incompletas](ruta) | Usabilidad mejorable. |
+| 3  | Agustín     | [Explora Simulador](ruta) | Ejecucion correcta con detalles. |
+| 4  | Agustín     | [Pruebas Interfaz](ruta) | Comportamiento mejorable en pantallas reducidas. |
+| 5  | Simone      | [Flujo de op. finacieras](ruta) | Error en persistencia de Plaz F. |
+| 6  | Simone      | [Enfoque en Accesibilidad](ruta) | Detalles a mejorar. |
+
+
+- **Documentación de ciclos de prueba**  
+  Se generaron dos documentos de validación:  
+  - un documento inicial con un ciclo de prueba [Ciclo de Prueba](ruta)   
+  - un documento posterior con dos ciclos adicionales, luego de resolver los errores hallados [Ciclo de Prueba](ruta) 
+
+
+
+#### Estructura general del código
+
+El proyecto fue organizado siguiendo principios de separación de responsabilidades, desacoplamiento y cohesión interna. La estructura se divide en tres capas principales:
+
+#### *Interfaz (HTML, JavaScript y Bootstrap)*
+
+- Aplicación basada en un único archivo HTML.
+- La interacción con la UI se maneja desde JavaScript, manteniendo la presentación desacoplada de la lógica del dominio.
+- Se prioriza el uso de clases de Bootstrap, reduciendo al mínimo el CSS manual.
+- Esto favorece la consistencia visual, disminuye la carga cognitiva y mejora la mantenibilidad de la presentación.
+
+#### *Domain*
+
+- Contiene las **entidades** que representan el modelo del negocio, y sus .test correspondientes.
+- Incluye **servicios** que encapsulan la lógica principal (exchange, simulation, bank).
+- Esta separación permite que la lógica sea testeable, independiente de la interfaz.
+
+#### *main.js*
+
+- Funciona como **punto de orquestación** del sistema.
+- Las funciones están agrupadas y separadas por comentarios claros.
+- Algunas funciones interactúan con el DOM, mientras que otras delegan responsabilidades a los servicios del dominio.
+- Promueve una estructura limpia con bajo acoplamiento y alta cohesión.
+
+
+#### **Relación con los atributos de calidad de ISO/IEC 25010**
+
+
+#### Mantenibilidad
+
+- **Modularidad:** el código está dividido en entidades, servicios e interfaz, facilitando su comprensión.
+- **Claridad estructural:** funciones bien delimitadas, comentadas y con responsabilidades claras.
+- **Analizabilidad:** herramientas como ESLint y Prettier aseguran formato consistente y detectan errores tempranos.
+- **Modificabilidad:** la arquitectura en capas permite realizar cambios sin comprometer otros módulos.
+- **Capacidad de pruebas:** la lógica está diseñada para ser testeada mediante Jest, aumentando la seguridad de las modificaciones.
+
+#### Fiabilidad
+
+- Pruebas unitarias con **cobertura total** aumentan la confianza en la estabilidad del sistema.
+- Pruebas exploratorias permiten identificar fallos en escenarios reales no contemplados inicialmente.
+- La combinación de ambas técnicas facilita detectar defectos y mantener un comportamiento estable.
+
+#### Adecuación funcional
+
+- Las pruebas unitarias validan que cada método cumpla su función correctamente.
+- Los servicios centralizan la lógica del negocio y aseguran un comportamiento homogéneo.
+- La estructura modular facilita la validación del comportamiento esperado ante distintas entradas.
+
+#### Usabilidad
+
+- El uso de Bootstrap facilita la coherencia visual y reduce la necesidad de diseñar componentes desde cero.
+- Minimizar el CSS manual reduce inconsistencias potenciales.
+- La interfaz simple y directa mejora la experiencia del usuario final.
 
 ---
 
