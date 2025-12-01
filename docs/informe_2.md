@@ -400,14 +400,12 @@ Todas las pruebas unitarias definidas se ejecutaron correctamente con Jest, resu
 ---
 
 ## Reflexión
-
-* Analizar cómo funcionó el equipo en esta etapa:
-
-  * Organización y comunicación.
-  * Cómo resolvieron problemas surgidos durante la implementación.
-  * Desafíos técnicos y de coordinación.
-  * Aprendizajes respecto a la entrega anterior.
-* Ser críticos y específicos, no sólo describir.
-* Señalar qué mejorarían para próximas etapas del proyecto.
+* En esta etapa el equipo ya contaba con la ventaja de errores y aciertos de la etapa anterior. Esto contribuyó a la mejor comprensión y coordinación a la hora de desarrollar tareas. 
+El hecho de realizar reuniones(llamadas) imprevistas en funcion de la necesidad de algun integrante por comunicar algo de manera más detallada, favorecio a reducir tiempo de respuestas. 
+* El inicio de la segunda parte fue algo confuso debido a que inicialmente no se sabia por donde comenzar a encarar el proyecto. Se tomó como referencia y punto de partida el proyecto de countries. Comprender como estaba estructurado éste ultimo, fue clave para desarrollar de manera clara cada carpeta, tipo de archivo, y funcionalidades y responsabilidades
+* Se tuvo especial cuidado en que cada integrante no pisara o sobreescribiera codigo a menos que sea estrictamente necesario. Esto definitivamente se tradujo en commits mas eficientes evitanto casi totalmente conflictos en procesos de merge. Ademas al detectar problemas o algo que se debia solucionar se daba aviso que esa rama sería intervenida por determinado integrante, o en su defecto, se crearía una rama extra para desarrollar en simultaneo una funcionalidad. Al igual que la posibilidad de compartir la vista de pantalla suma al momento de revisar codigo, evaluar funcionalidades y obtener devolucion u opinion en directo. 
+* Compartir archivos o partes de codigo que en algunos casos debido a que un integrante estaba trabajando en esa rama, ayudó a reducir burocracias y a dar celeridad. Como contrapartida de este proceso es que alguno podía subir en su commit algun detalle o archivo resuelto por mas de un integrante. (este aspecto depende del enfoque que se lo quiera analizar por supuesto, en este caso se apostó a la dinámica  mejora constante del código, nadie exigió tener mayor o menor protagonismo de commits.)
+* El proyecto abordó mucha carga teórico-práctica. Los tiempos fueron perceptiblemente cortos, se hizo lo posible por llegar a la meta de una presentación completamente funcional, accesible con cobertura al 100% de los requerimientos solicitados y algunos extras para obtener un proyecto sólido. Aunque por supuesto... siempre con detalles a mejorar.  
+* En resumen, aunque se pretenda dar un enfoque Crítico, el balance fue sumamente positivo. Algo que hubiese sido interesante agregar es el apartado de TypeScript. El cual dieron una clase especifica los 3 compañeros adjuntos del curso. Para quienes no lo hemos utilizado, nos pareció sumamente interesante pero los tiempos y la curva de aprendizaje y aplicación de cada complemento se vuelve complicada. 
 
 ---
