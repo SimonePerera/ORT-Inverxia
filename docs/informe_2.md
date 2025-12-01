@@ -388,14 +388,9 @@ Todas las pruebas unitarias definidas se ejecutaron correctamente con Jest, resu
 
 ## Descripción del Trabajo Individual
 
-* Detallar el aporte de cada integrante en esta entrega:
+Decidimos utilizar una planilla de Excel para registrar y detallar las tareas realizadas, junto con el tiempo empleado en cada una
 
-  * Funcionalidades implementadas.
-  * Tests realizados.
-  * Diseño de UI/UX.
-  * Validaciones con usuarios.
-* Incluir fechas, tareas, horas y responsables.
-* Presentar una tabla resumen con el total de horas y actividades clave por persona.
+* [Reporte de Actividades y horarios](/docs/assets/Reporte%20de%20actividades%20y%20horarios-2.xlsx)
 
 ---
 
