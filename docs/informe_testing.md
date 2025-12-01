@@ -30,14 +30,14 @@ Adjuntamos las sesiones de prueba exploratoria en los archivos:
 
 | Categoría                 | Cantidad |
 |---------------------------|----------|
-| **Total de Issues**       | 9        |
+| **Total de Issues**       | 10       |
 | **Por Tipo**              |          |
 | • Funcionales             | 6        |
-| • UI/Usabilidad           | 3        |
+| • UI/Usabilidad           | 4        |
 | **Por Severidad**         |          |
 | • Crítico                 | 2        |
 | • Mayor                   | 2        |
-| • Menor                   | 5        |
+| • Menor                   | 6        |
 
 ### Detalle de Issues Reportados
 
@@ -52,58 +52,63 @@ Adjuntamos las sesiones de prueba exploratoria en los archivos:
 | ISSUE-07 | Monto depositado de banco a billetera actualiza saldo de banco incorrectamente | Funcional      | Critico    | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/39) |
 | ISSUE-08 | Opciones Bancarias - Muestra Retiro & Depósito simultaneo                      | UI/Usabilidad  | Menor      | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/40) |
 | ISSUE-09 | Icono de Pagina muestra animacion sin realizar accion                          | UI/Usabilidad  | Menor      | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/41) |
+| ISSUE-10 | Errores y Alerts detectados por WAVE                                           | UI/Usabilidad  | Menor      | [Ver](https://github.com/IngSoft-FIS-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/42) |
 ---
 
 ## Evaluación Global de Calidad
 
-
-La evaluación general del software se basa en los resultados consolidados de las sesiones de prueba exploratoria y casos de pruebas, en las cuales se registraron numerosos casos con resultado fallido. Esto permite obtener una visión clara del estado actual del proyecto y de los aspectos que requieren atención prioritaria.
+La evaluación global del software surge del análisis conjunto de las sesiones de prueba exploratoria y de los casos de prueba ejecutados. Los resultados indican la presencia de múltiples fallos, tanto funcionales como de usabilidad, varios de ellos catalogados como mayores o críticos. 
 
 1. Funcionalidad
 
-El análisis realizado evidencia que el sistema presenta fallos funcionales tanto en la sección de billetera como en la de simulación. Identificamos que los flujos no se ejecutan correctamente lo que indica que las funcionalidades evaluadas no cumplen con los criterios esperados de comportamiento.
+El sistema presenta errores funcionales relevantes en módulos clave como billetera, banco, y simulación. Los fallos detectados afectan directamente la correcta ejecución de los flujos principales, impidiendo en algunos casos completar operaciones críticas.
 
-Los principales problemas identificados incluyen:
+Los principales problemas identificados son:
+ - Acciones que no generan el resultado esperado o no tienen efecto.
+ - Flujos incompletos o interrumpidos por errores lógicos.
+ - Cálculos incorrectos (por ejemplo, saldos y montos finales inconsistentes).
+ - Inconsistencias entre pantallas, tanto en datos como en estados.
+ - Ausencia o insuficiencia de validaciones, generando comportamientos inesperados.
 
-- Funciones que no se ejecutan o no generan el resultado esperado.
-- Flujos incompletos o interrumpidos por errores.
-- Inconsistencias entre pantallas, acciones que no producen efecto, o comportamientos no contemplados.
-- Falta de manejo adecuado de errores o validaciones, lo que deriva en comportamientos impredecibles.
-
-Este escenario sugiere que algunas funcionalidades principales aún no alcanzan un nivel operativo aceptable y requieren corrección inmediata para asegurar el cumplimiento de los requisitos del sistema.
+La presencia de issues críticos como saldo incorrecto tras depósito (ISSUE-07) o historial de transacciones no funcional (ISSUE-06) evidencia que funcionalidades esenciales no están operativas, lo que compromete la estabilidad global del sistema.
 
 2. Usabilidad y Accesibilidad
 
-La usabilidad del sistema también se ve afectada como consecuencia de los múltiples fallos funcionales, pero además por elementos propios de la interfaz:
+La experiencia del usuario se ve afectada tanto por fallos funcionales como por problemas propios de la interfaz:
+ - Elementos visuales que no responden correctamente, como el botón hamburguesa (ISSUE-02) o íconos con animaciones no asociadas a acciones reales (ISSUE-09).
+ - Falta de retroalimentación clara tras ejecutar acciones.
+ - Breves parpadeos o cambios de estado no deseados, como el saldo inicial que cambia momentáneamente al cargar (ISSUE-05).
+ - Comportamientos confusos en la navegación o en la presentación simultánea de opciones no compatibles, como retiro y depósito mostrados a la vez (ISSUE-08).
 
-- Se observan problemas en la adaptación de la interfaz a distintos tamaños de pantalla.
-- Falta de retroalimentación clara ante acciones del usuario, lo cual dificulta comprender si una operación se ejecutó o no.
-
-Estos factores combinados impactan directamente en la experiencia del usuario final, generando confusión y dificultades de navegación.
+Estos aspectos reducen la claridad, aumentan la fricción de uso y generan incertidumbre sobre si una acción se realizó correctamente.
 
 3. Confiabilidad
 
-Desde la perspectiva de confiabilidad, los fallos documentados indican problemas significativos:
+Los fallos detectados evidencian problemas importantes en la confiabilidad del sistema:
+ - Alta tasa de errores en interacciones básicas.
+ - Inconsistencias visibles entre operaciones consecutivas (compraventa, depósitos, consultas).
+ - Ausencia de mecanismos robustos de validación o manejo de errores.
+ - Imposibilidad de completar flujos esenciales sin encontrar fallas (por ejemplo, simulaciones o transacciones).
 
-- Alta tasa de errores y comportamientos inconsistentes ante acciones básicas.
-- Imposibilidad de completar algunos flujos sin encontrar fallas.
-- Ausencia de mecanismos robustos de validación o recuperación ante errores.
+Esto indica que el sistema aún no alcanza un nivel estable que permita su uso continuo sin interrupciones.
 
 4. Recomendaciones de Mejora
-
-A partir de los hallazgos obtenidos, se proponen las siguientes recomendaciones priorizadas para mejorar la calidad del sistema:
-
 Prioridad Alta
-- Corregir los fallos funcionales críticos que impiden la ejecución de los flujos principales.
-- Implementar validaciones y manejo de errores para evitar comportamientos inesperados.
-- Revisar la arquitectura de los módulos afectados para identificar problemas de lógica o dependencia.
+ - Corregir los issues funcionales críticos (ISSUE-06, ISSUE-07, ISSUE-03, ISSUE-04).
+ - Revisar la lógica de cálculo de saldos y movimientos.
+ - Implementar validaciones robustas y manejo de errores para evitar comportamientos inesperados.
+ - Revisar la arquitectura de los módulos afectados para detectar dependencias incorrectas o flujos mal definidos.
 
 Prioridad Media
-- Optimizar la adaptación responsive para dispositivos y tamaños de pantalla variados.
-- Agregar mensajes claros de retroalimentación, tanto para acciones exitosas como para errores.
+ - Mejorar la adaptación responsive para distintos tamaños de pantalla.
+ - Incorporar mensajes claros de estado (éxito, error, carga) para guiar al usuario.
+ - Corregir inconsistencias visuales y mejorar la coherencia de la interfaz.
 
 Conclusión
 
-El software se encuentra en un estado inicial, con una cantidad considerable de fallos que afectan directamente la funcionalidad, la usabilidad y la confiabilidad. Antes de avanzar hacia nuevas funcionalidades, se recomienda enfocar los esfuerzos en corregir los errores existentes, estabilizar la base del sistema y asegurar que los flujos principales funcionen correctamente.
+En términos generales, el proyecto presenta una base funcional completa, aunque con una cantidad considerable de fallos que afectan directamente su funcionalidad, usabilidad y confiabilidad. Antes de avanzar con nuevas funcionalidades, es indispensable:
+ - Corregir los errores existentes, especialmente los críticos y mayores.
+ - Estabilizar los flujos principales para garantizar un comportamiento consistente.
+ - Fortalecer la base funcional antes de ampliar el alcance del sistema.
 
 ---
