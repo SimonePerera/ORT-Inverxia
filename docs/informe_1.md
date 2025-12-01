@@ -11,7 +11,7 @@ La estructura principal se definió para separar el código fuente, la documenta
 proyecto-n3a-guldenstern-gonzatto-perera/
 ├─ src/                 → Código fuente de la aplicación
 │  ├─ domain/           → Lógica de negocio principal y sus respectivos tests.
-│  └─ interface/        → Componentes de la interfaz de usuario y la lógica de presentación.   
+│  └─ interface/        → Componentes de la interfaz de usuario y la lógica de presentación.
 ├─ docs/                → Documentación del proyecto
 │  └─ assets/           → Material complementario a la documentación (Diagramas, PDF, capturas y otros anexos)
 ├─ package.json         → Archivo de configuración de npm, que gestiona dependencias y scripts.
@@ -29,13 +29,13 @@ Esta organización permite que cada integrante del equipo trabaje de forma indep
 Adoptamos una estrategia basada en **Git Flow**, adaptada al tamaño del equipo.
 Las ramas principales y secundarias se utilizan de la siguiente manera:
 
-| Rama | Descripción |
-| ---- | ----------- |
-| `main` | Contiene el código estable y las versiones finales del proyecto. Solo se fusiona código probado desde `dev`.                                   |
-| `dev` | Rama de integración donde se combinan las funcionalidades antes de una entrega.                                                                    |
+| Rama               | Descripción                                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main`             | Contiene el código estable y las versiones finales del proyecto. Solo se fusiona código probado desde `dev`.                                   |
+| `dev`              | Rama de integración donde se combinan las funcionalidades antes de una entrega.                                                                |
 | `feature/<nombre>` | Ramas temporales creadas a partir de `dev` para el desarrollo de nuevas funcionalidades. Ejemplo: `feature/login`, `feature/registro-usuario`. |
-| `fix/<nombre>`     | Ramas destinadas a la corrección de errores puntuales.                                                   |
-| `docs/<nombre>`    | Ramas creadas para actualizar o mejorar documentación sin interferir con el código.                                                                |
+| `fix/<nombre>`     | Ramas destinadas a la corrección de errores puntuales.                                                                                         |
+| `docs/<nombre>`    | Ramas creadas para actualizar o mejorar documentación sin interferir con el código.                                                            |
 
 **Flujo de trabajo resumido:**
 
@@ -47,7 +47,7 @@ Las ramas principales y secundarias se utilizan de la siguiente manera:
 
 ---
 
-#### Pautas de *commits*
+#### Pautas de _commits_
 
 Para mantener un historial claro y legible, adoptamos la convención **Conventional Commits**, que facilita entender el propósito de cada cambio.
 
@@ -84,11 +84,11 @@ Este archivo permite que cualquier usuario o colaborador comprenda rápidamente 
 
 El archivo `README.md` contiene:
 
-* **Título y descripción general** del proyecto.
-* **Objetivos principales** del sistema.
-* **Integrantes del equipo.**
-* **Instrucciones de instalación y ejecución**, incluyendo dependencias y pasos para configurar el entorno.
-* **Estructura del repositorio** y explicación de carpetas principales.
+- **Título y descripción general** del proyecto.
+- **Objetivos principales** del sistema.
+- **Integrantes del equipo.**
+- **Instrucciones de instalación y ejecución**, incluyendo dependencias y pasos para configurar el entorno.
+- **Estructura del repositorio** y explicación de carpetas principales.
 
 ---
 
@@ -101,16 +101,19 @@ A continuación se presentan capturas de la estructura del repositorio y las ram
 ```
 /
 ```
+
 ![Raíz](/docs/assets/Captura_1.png)
 
 ```
 /docs/
 ```
+
 ![Raíz](/docs/assets/Captura_2.png)
 
 ```
 /src/
 ```
+
 ![Raíz](/docs/assets/Captura_3.png)
 **Evidencia 2 – Ramas activas en GitHub previo a la fase de desarrollo**
 
@@ -120,40 +123,35 @@ A continuación se presentan capturas de la estructura del repositorio y las ram
 
 ## Investigación
 
-
 #### Métodos de Investigación Utilizados
 
 Para la definición de los requisitos del proyecto se aplicó una investigación mixta, combinando métodos cualitativos y cuantitativos con el fin de obtener una visión integral de las necesidades de los usuarios y del funcionamiento de soluciones similares.
 
 Se utilizaron los siguientes métodos:
 
-* **Encuesta:** aplicada a potenciales usuarios para recopilar datos cuantitativos sobre hábitos, preferencias y expectativas respecto al uso del sistema.
-  * [Análisis de la encuesta](assets/Resultado%20de%20encuestas%20Presentacion.pdf)
-  * [Respuestas de la encuesta](/docs/assets/Resultados%20de%20la%20encuesta.pdf)
+- **Encuesta:** aplicada a potenciales usuarios para recopilar datos cuantitativos sobre hábitos, preferencias y expectativas respecto al uso del sistema.
+  - [Análisis de la encuesta](assets/Resultado%20de%20encuestas%20Presentacion.pdf)
+  - [Respuestas de la encuesta](/docs/assets/Resultados%20de%20la%20encuesta.pdf)
 
-* **Entrevista:** realizada a un usuario con conocimiento en el dominio, con el fin de obtener información cualitativa más profunda sobre sus necesidades, frustraciones y criterios de uso.
+- **Entrevista:** realizada a un usuario con conocimiento en el dominio, con el fin de obtener información cualitativa más profunda sobre sus necesidades, frustraciones y criterios de uso.
+  - [Transcripcion Entrevista Nicolas Weisz](assets/Entrevista%20a%20Nicolas%20Weisz.pdf)
+  - [Resumen entrevista Nicolas Weisz](assets/Resumen%20de%20entrevista%20a%20Nicolas%20Weisz.pdf)
 
-  * [Transcripcion Entrevista Nicolas Weisz](assets/Entrevista%20a%20Nicolas%20Weisz.pdf)
-  * [Resumen entrevista Nicolas Weisz](assets/Resumen%20de%20entrevista%20a%20Nicolas%20Weisz.pdf)
+- **Segunda Entrevista:** realizada a un usuario con conocimiento en el area de la contaduria y trabajo con clientes, con el fin de obtener de su experiecia directa con usuarios información cualitativa más profunda sobre las necesidades, frustraciones y criterios de uso de las personas con poco o ningun conocimento en inversiones .
+  - [Transcripcion Entrevista a Contador](assets/Entrevista%20a%20Valentin%20Aranda.pdf)
+  - [Resumen entrevista con Contador](assets/Resumen%20de%20Entrevista%20a%20Valentin%20Aranda.pdf)
 
-* **Segunda Entrevista:** realizada a un usuario con conocimiento en el area de la contaduria y trabajo con clientes, con el fin de obtener de su experiecia directa con usuarios información cualitativa más profunda sobre las necesidades, frustraciones y criterios de uso de las personas con poco o ningun conocimento en inversiones .
+- **Análisis de GUI (Ingeniería Reversa):** se analizaron plataformas similares existentes (particularmente Binance) para identificar buenas prácticas, características valoradas y aspectos mejorables en la experiencia de usuario y en las funcionalidades principales.
+  - [Análisis de GUI](assets/Análisis%20de%20GUI.pdf)
 
-  * [Transcripcion Entrevista a Contador](assets/Entrevista%20a%20Valentin%20Aranda.pdf)
-  * [Resumen entrevista con Contador](assets/Resumen%20de%20Entrevista%20a%20Valentin%20Aranda.pdf)
-
-
-* **Análisis de GUI (Ingeniería Reversa):** se analizaron plataformas similares existentes (particularmente Binance) para identificar buenas prácticas, características valoradas y aspectos mejorables en la experiencia de usuario y en las funcionalidades principales.
-  * [Análisis de GUI](assets/Análisis%20de%20GUI.pdf)
-
-* **Análisis Documental:** consistió en la revisión de materiales existentes relevantes para el diseño y desarrollo de la plataforma. Se examinaron normativas regulatorias locales e internacionales. Además, se analizaron los términos y condiciones de diversas aplicaciones, así como las pautas de accesibilidad digital. Permitiendo identificar requerimientos de seguridad, accesibilidad y cumplimiento normativo
-  * [Análisis Documental](assets/Análisis%20Documental.pdf)
-
+- **Análisis Documental:** consistió en la revisión de materiales existentes relevantes para el diseño y desarrollo de la plataforma. Se examinaron normativas regulatorias locales e internacionales. Además, se analizaron los términos y condiciones de diversas aplicaciones, así como las pautas de accesibilidad digital. Permitiendo identificar requerimientos de seguridad, accesibilidad y cumplimiento normativo
+  - [Análisis Documental](assets/Análisis%20Documental.pdf)
 
 #### Conclusión
+
 La investigación permitió comprender a fondo las necesidades de los usuarios y las limitaciones de las soluciones actuales. Los hallazgos obtenidos justifican las decisiones tomadas en el diseño y desarrollo del proyecto, asegurando que la solución propuesta sea funcional, centrada en el usuario y competitiva frente a las alternativas existentes.
 
 ---
-
 
 ## RF & RNF (Requisitos Funcionales y No Funcionales)
 
@@ -164,7 +162,7 @@ El conjunto de **Requisitos Funcionales (RF)** y **Requisitos No Funcionales (RN
 
 ## User Stories & Use Cases
 
-Al igual que en la sección anterior, los **Use Cases (UC)** fueron definidos en un archivo excel al que le corresponde un ID por hoja de cálculo y  las **User Stories (US)** en un pdf.
+Al igual que en la sección anterior, los **Use Cases (UC)** fueron definidos en un archivo excel al que le corresponde un ID por hoja de cálculo y las **User Stories (US)** en un pdf.
 [Use Cases](/docs/assets/USE%20CASES.xlsx)
 [User Stories](/docs/assets/User%20Stories.pdf)
 
@@ -172,98 +170,93 @@ Al igual que en la sección anterior, los **Use Cases (UC)** fueron definidos en
 
 ## Modelo de Dominio
 
-* En base a la información que se obtuvo, se realizó el siguiente diagrama UML ![UML](/docs/assets/Diagrama_UML.png)
-* Detalle de principales relaciones:
+- En base a la información que se obtuvo, se realizó el siguiente diagrama UML ![UML](/docs/assets/Diagrama_UML.png)
+- Detalle de principales relaciones:
 
-| Nº | Relación | Descripción |
-|----|-----------|-------------|
-| 1 | **Usuario – Sesión (inicia)** | Un usuario puede iniciar una sesión en la plataforma para autenticarse y acceder a su cuenta. |
-| 2 | **Sesión – Autenticación (valida 2FA)** | La sesión se valida mediante el sistema de autenticación, que incluye mecanismos de seguridad como doble factor. |
-| 3 | **Usuario – Términos y Condiciones (acepta)** | Para operar, el usuario debe aceptar los términos legales de uso y privacidad del servicio. |
-| 4 | **Usuario – Preferencia de Privacidad (define)** | Cada usuario puede configurar su nivel de visibilidad y control sobre sus datos (por ejemplo, ocultar saldos). |
-| 5 | **Usuario – Documento de Identidad (presenta)** | El usuario debe presentar su documentación para validación KYC y cumplir con la normativa del BCU. |
-| 6 | **BCU – Cuenta (supervisa)** | El Banco Central del Uruguay supervisa la correcta regulación de las cuentas y movimientos financieros. |
-| 7 | **Usuario – Cuenta (posee)** | El usuario puede tener una o varias cuentas de inversión dentro de la plataforma. |
-| 8 | **Cuenta – Método de Pago (usa)** | Cada cuenta puede asociarse con uno o varios medios de pago locales (tarjeta, PREX, transferencia). |
-| 9 | **Cuenta – Billetera Cripto (vincula)** | La cuenta puede estar vinculada a una billetera de criptomonedas para operar con activos digitales. |
-| 10 | **Cuenta – Depósito (acredita)** | Registra los movimientos de entrada de dinero hacia la cuenta. |
-| 11 | **Depósito – Comisión (aplica)** | Las operaciones de depósito pueden incluir un cargo por comisión. |
-| 12 | **Cuenta – Retiro (debita)** | Registra los movimientos de salida de dinero desde la cuenta del usuario hacia un medio externo. |
-| 13 | **Cuenta – Orden (genera)** | El usuario puede generar órdenes de compra o venta de activos desde su cuenta. |
-| 14 | **Orden – Operación (ejecuta)** | Cada orden, una vez validada, se convierte en una operación ejecutada en el mercado. |
-| 15 | **Operación – Comisión (cobra)** | Las operaciones de trading generan una comisión cobrada por la plataforma. |
-| 16 | **Orden – Activo (opera sobre)** | Una orden se asocia a un activo específico (por ejemplo, una acción o criptomoneda). |
-| 17 | **Cuenta – Simulación (realiza)** | La cuenta puede ejecutar simulaciones para practicar estrategias sin riesgo real. |
-| 18 | **Simulación – Activo (involucra)** | Las simulaciones usan los mismos activos disponibles en el entorno real. |
-| 19 | **Activo – Cotización (cotiza)** | Cada activo tiene una cotización actual que refleja su valor de mercado. |
-| 20 | **Cotización – Mercado (pertenece a)** | La cotización forma parte del mercado al que pertenece el activo (por ejemplo, Forex o Cripto). |
-| 21 | **Activo – Gráfico en Tiempo Real (visualiza)** | El activo se puede analizar a través de gráficos de precios actualizados al instante. |
-| 22 | **Activo – Histórico de Precio (almacena)** | Registra las variaciones de precios pasadas para análisis técnico o histórico. |
-| 23 | **Usuario – Favorito (marca)** | El usuario puede marcar activos o mercados como favoritos para acceso rápido. |
-| 24 | **Favorito – Activo (referencia)** | El favorito apunta a un activo o mercado específico. |
-| 25 | **Cuenta – Alerta (dispara)** | La cuenta puede generar alertas automáticas sobre eventos o cambios relevantes. |
-| 26 | **Cuenta – Notificación (recibe)** | Las cuentas reciben notificaciones del sistema (depósitos, alertas, confirmaciones, etc.). |
-| 27 | **Noticia – Activo (relacionada con)** | Las noticias se asocian a los activos que pueden verse afectados por ellas. |
-| 28 | **Calendario Económico – Activo (impacta)** | Los eventos económicos impactan en los precios o el rendimiento de los activos. |
-| 29 | **Noticia – Notificación (genera aviso)** | Una noticia relevante puede generar una notificación automática para los usuarios. |
-| 30 | **Usuario – Tutorial (sigue)** | El usuario puede acceder a tutoriales interactivos dentro de la plataforma. |
-| 31 | **Usuario – Glosario de Términos (consulta)** | El usuario puede consultar definiciones y conceptos financieros básicos. |
-| 32 | **Glosario de Términos – Tutorial (referencia)** | Los tutoriales pueden contener enlaces a definiciones dentro del glosario. |
-| 33 | **FAQ – Glosario de Términos (incluye)** | La sección de preguntas frecuentes puede remitir a términos del glosario. |
-| 34 | **Centro de Contacto – Ticket de Soporte (gestiona)** | El área de soporte administra los tickets abiertos por los usuarios. |
-| 35 | **Usuario – Ticket de Soporte (abre)** | El usuario puede abrir un ticket para reportar un problema o solicitar asistencia. |
-| 36 | **Cuenta – Ticket de Soporte (vincula)** | Cada ticket puede estar asociado a una cuenta específica. |
-| 37 | **Cuenta – Reporte Mensual (emite)** | La cuenta genera reportes mensuales con movimientos y resultados. |
-| 38 | **Usuario – Reporte Mensual (recibe)** | El usuario recibe su reporte mensual consolidado por correo o dentro del sistema. |
-| 39 | **Usuario – Perfil Público (expone)** | El usuario puede optar por mostrar un perfil visible para la comunidad. |
-| 40 | **Perfil Público – Publicación (crea)** | Los perfiles públicos pueden generar publicaciones o análisis. |
-| 41 | **Usuario – Seguimiento (realiza)** | El usuario puede seguir a otros perfiles dentro de la comunidad. |
-| 42 | **Seguimiento – Perfil Público (sigue)** | El seguimiento establece una conexión entre usuarios interesados en otros perfiles. |
+| Nº  | Relación                                              | Descripción                                                                                                      |
+| --- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1   | **Usuario – Sesión (inicia)**                         | Un usuario puede iniciar una sesión en la plataforma para autenticarse y acceder a su cuenta.                    |
+| 2   | **Sesión – Autenticación (valida 2FA)**               | La sesión se valida mediante el sistema de autenticación, que incluye mecanismos de seguridad como doble factor. |
+| 3   | **Usuario – Términos y Condiciones (acepta)**         | Para operar, el usuario debe aceptar los términos legales de uso y privacidad del servicio.                      |
+| 4   | **Usuario – Preferencia de Privacidad (define)**      | Cada usuario puede configurar su nivel de visibilidad y control sobre sus datos (por ejemplo, ocultar saldos).   |
+| 5   | **Usuario – Documento de Identidad (presenta)**       | El usuario debe presentar su documentación para validación KYC y cumplir con la normativa del BCU.               |
+| 6   | **BCU – Cuenta (supervisa)**                          | El Banco Central del Uruguay supervisa la correcta regulación de las cuentas y movimientos financieros.          |
+| 7   | **Usuario – Cuenta (posee)**                          | El usuario puede tener una o varias cuentas de inversión dentro de la plataforma.                                |
+| 8   | **Cuenta – Método de Pago (usa)**                     | Cada cuenta puede asociarse con uno o varios medios de pago locales (tarjeta, PREX, transferencia).              |
+| 9   | **Cuenta – Billetera Cripto (vincula)**               | La cuenta puede estar vinculada a una billetera de criptomonedas para operar con activos digitales.              |
+| 10  | **Cuenta – Depósito (acredita)**                      | Registra los movimientos de entrada de dinero hacia la cuenta.                                                   |
+| 11  | **Depósito – Comisión (aplica)**                      | Las operaciones de depósito pueden incluir un cargo por comisión.                                                |
+| 12  | **Cuenta – Retiro (debita)**                          | Registra los movimientos de salida de dinero desde la cuenta del usuario hacia un medio externo.                 |
+| 13  | **Cuenta – Orden (genera)**                           | El usuario puede generar órdenes de compra o venta de activos desde su cuenta.                                   |
+| 14  | **Orden – Operación (ejecuta)**                       | Cada orden, una vez validada, se convierte en una operación ejecutada en el mercado.                             |
+| 15  | **Operación – Comisión (cobra)**                      | Las operaciones de trading generan una comisión cobrada por la plataforma.                                       |
+| 16  | **Orden – Activo (opera sobre)**                      | Una orden se asocia a un activo específico (por ejemplo, una acción o criptomoneda).                             |
+| 17  | **Cuenta – Simulación (realiza)**                     | La cuenta puede ejecutar simulaciones para practicar estrategias sin riesgo real.                                |
+| 18  | **Simulación – Activo (involucra)**                   | Las simulaciones usan los mismos activos disponibles en el entorno real.                                         |
+| 19  | **Activo – Cotización (cotiza)**                      | Cada activo tiene una cotización actual que refleja su valor de mercado.                                         |
+| 20  | **Cotización – Mercado (pertenece a)**                | La cotización forma parte del mercado al que pertenece el activo (por ejemplo, Forex o Cripto).                  |
+| 21  | **Activo – Gráfico en Tiempo Real (visualiza)**       | El activo se puede analizar a través de gráficos de precios actualizados al instante.                            |
+| 22  | **Activo – Histórico de Precio (almacena)**           | Registra las variaciones de precios pasadas para análisis técnico o histórico.                                   |
+| 23  | **Usuario – Favorito (marca)**                        | El usuario puede marcar activos o mercados como favoritos para acceso rápido.                                    |
+| 24  | **Favorito – Activo (referencia)**                    | El favorito apunta a un activo o mercado específico.                                                             |
+| 25  | **Cuenta – Alerta (dispara)**                         | La cuenta puede generar alertas automáticas sobre eventos o cambios relevantes.                                  |
+| 26  | **Cuenta – Notificación (recibe)**                    | Las cuentas reciben notificaciones del sistema (depósitos, alertas, confirmaciones, etc.).                       |
+| 27  | **Noticia – Activo (relacionada con)**                | Las noticias se asocian a los activos que pueden verse afectados por ellas.                                      |
+| 28  | **Calendario Económico – Activo (impacta)**           | Los eventos económicos impactan en los precios o el rendimiento de los activos.                                  |
+| 29  | **Noticia – Notificación (genera aviso)**             | Una noticia relevante puede generar una notificación automática para los usuarios.                               |
+| 30  | **Usuario – Tutorial (sigue)**                        | El usuario puede acceder a tutoriales interactivos dentro de la plataforma.                                      |
+| 31  | **Usuario – Glosario de Términos (consulta)**         | El usuario puede consultar definiciones y conceptos financieros básicos.                                         |
+| 32  | **Glosario de Términos – Tutorial (referencia)**      | Los tutoriales pueden contener enlaces a definiciones dentro del glosario.                                       |
+| 33  | **FAQ – Glosario de Términos (incluye)**              | La sección de preguntas frecuentes puede remitir a términos del glosario.                                        |
+| 34  | **Centro de Contacto – Ticket de Soporte (gestiona)** | El área de soporte administra los tickets abiertos por los usuarios.                                             |
+| 35  | **Usuario – Ticket de Soporte (abre)**                | El usuario puede abrir un ticket para reportar un problema o solicitar asistencia.                               |
+| 36  | **Cuenta – Ticket de Soporte (vincula)**              | Cada ticket puede estar asociado a una cuenta específica.                                                        |
+| 37  | **Cuenta – Reporte Mensual (emite)**                  | La cuenta genera reportes mensuales con movimientos y resultados.                                                |
+| 38  | **Usuario – Reporte Mensual (recibe)**                | El usuario recibe su reporte mensual consolidado por correo o dentro del sistema.                                |
+| 39  | **Usuario – Perfil Público (expone)**                 | El usuario puede optar por mostrar un perfil visible para la comunidad.                                          |
+| 40  | **Perfil Público – Publicación (crea)**               | Los perfiles públicos pueden generar publicaciones o análisis.                                                   |
+| 41  | **Usuario – Seguimiento (realiza)**                   | El usuario puede seguir a otros perfiles dentro de la comunidad.                                                 |
+| 42  | **Seguimiento – Perfil Público (sigue)**              | El seguimiento establece una conexión entre usuarios interesados en otros perfiles.                              |
 
+- Detalle de Entidades del UML:
 
-
-
-* Detalle de Entidades del UML:
-
-| Nº | Nombre | Descripción |
-|----|---------|-------------|
-| 1 | **Usuario** | Persona que utiliza la plataforma. Puede registrarse, operar, recibir notificaciones y administrar sus cuentas. |
-| 2 | **Sesión** | Controla el inicio y cierre de sesión del usuario. Se vincula con el proceso de autenticación (login y 2FA). |
-| 3 | **Autenticación** | Gestiona la validación de credenciales, contraseñas y seguridad de acceso (incluye autenticación de dos factores). |
-| 4 | **Términos y Condiciones** | Documento legal que el usuario debe aceptar para operar en la plataforma. |
-| 5 | **Preferencia de Privacidad** | Define configuraciones de visibilidad del usuario, como ocultar saldos o limitar información pública. |
-| 6 | **Documento de Identidad** | Información utilizada para validar la identidad del usuario (proceso KYC). Incluye fotos y comprobantes. |
-| 7 | **BCU (Banco Central del Uruguay)** | Entidad reguladora que supervisa la legalidad y cumplimiento financiero de la plataforma. |
-| 8 | **Cuenta** | Representa la cuenta de inversión del usuario. Contiene saldos, operaciones, alertas y configuraciones. |
-| 9 | **Método de Pago** | Medios financieros para depósitos y retiros (tarjetas, transferencias, PREX, etc.). |
-| 10 | **Billetera Cripto** | Permite gestionar fondos mediante criptomonedas, vinculada a la cuenta principal. |
-| 11 | **Depósito** | Movimiento de entrada de dinero a la cuenta. Puede generar comisiones y requiere validación rápida. |
-| 12 | **Retiro** | Movimiento de salida de fondos hacia una cuenta o billetera externa. No tiene comisión. |
-| 13 | **Comisión** | Cargos aplicados a depósitos u operaciones de trading. Determinan el ingreso de la plataforma. |
-| 14 | **Activo** | Instrumentos de inversión disponibles (acciones, criptomonedas, bonos, divisas, etc.). |
-| 15 | **Mercado** | Agrupación de activos según su tipo (Forex, Bolsa, Cripto, Mercado Local). |
-| 16 | **Cotización** | Valor actual de un activo en el mercado. Se actualiza en tiempo real. |
-| 17 | **Gráfico en Tiempo Real** | Interfaz visual que muestra las variaciones de precios y permite análisis técnico. |
-| 18 | **Histórico de Precio** | Registro de valores pasados de un activo para análisis y comparación de tendencias. |
-| 19 | **Orden** | Instrucción del usuario para comprar o vender un activo. Precede a la ejecución de una operación. |
-| 20 | **Operación** | Ejecución efectiva de una orden de compra o venta. Registra resultados y comisiones. |
-| 21 | **Alerta** | Notificación automática sobre cambios de precios, riesgos o eventos definidos por el usuario. |
-| 22 | **Notificación** | Mensajes del sistema que informan al usuario sobre alertas, reportes o movimientos. |
-| 23 | **Favorito** | Permite al usuario marcar activos o mercados de interés para acceso rápido. |
-| 24 | **Simulación** | Herramienta de práctica que permite operar con dinero virtual sin riesgo real. |
-| 25 | **Reporte Mensual** | Documento que resume operaciones, ganancias, pérdidas y comisiones del usuario. |
-| 26 | **Glosario de Términos** | Base de definiciones financieras que ayuda a usuarios nuevos a comprender conceptos. |
-| 27 | **Tutorial** | Guías interactivas que explican el uso de la plataforma y sus funciones principales. |
-| 28 | **FAQ (Preguntas Frecuentes)** | Sección de ayuda con respuestas a las dudas más comunes. |
-| 29 | **Centro de Contacto** | Área encargada de gestionar consultas y reclamos de los usuarios. |
-| 30 | **Ticket de Soporte** | Registro formal de una solicitud o reclamo gestionado por el soporte técnico. |
-| 31 | **Noticia** | Publicaciones de información relevante sobre mercados y eventos financieros. |
-| 32 | **Calendario Económico** | Agenda de eventos que afectan los mercados (reuniones, anuncios, indicadores, etc.). |
-| 33 | **Perfil Público** | Versión visible del usuario para la comunidad (puede mostrar desempeño o análisis). |
-| 34 | **Publicación** | Contenido generado por un usuario dentro de su perfil público (análisis, gráficos, etc.). |
-| 35 | **Seguimiento** | Relación que permite a un usuario seguir a otros perfiles y recibir sus actualizaciones. |
-
-
+| Nº  | Nombre                              | Descripción                                                                                                        |
+| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1   | **Usuario**                         | Persona que utiliza la plataforma. Puede registrarse, operar, recibir notificaciones y administrar sus cuentas.    |
+| 2   | **Sesión**                          | Controla el inicio y cierre de sesión del usuario. Se vincula con el proceso de autenticación (login y 2FA).       |
+| 3   | **Autenticación**                   | Gestiona la validación de credenciales, contraseñas y seguridad de acceso (incluye autenticación de dos factores). |
+| 4   | **Términos y Condiciones**          | Documento legal que el usuario debe aceptar para operar en la plataforma.                                          |
+| 5   | **Preferencia de Privacidad**       | Define configuraciones de visibilidad del usuario, como ocultar saldos o limitar información pública.              |
+| 6   | **Documento de Identidad**          | Información utilizada para validar la identidad del usuario (proceso KYC). Incluye fotos y comprobantes.           |
+| 7   | **BCU (Banco Central del Uruguay)** | Entidad reguladora que supervisa la legalidad y cumplimiento financiero de la plataforma.                          |
+| 8   | **Cuenta**                          | Representa la cuenta de inversión del usuario. Contiene saldos, operaciones, alertas y configuraciones.            |
+| 9   | **Método de Pago**                  | Medios financieros para depósitos y retiros (tarjetas, transferencias, PREX, etc.).                                |
+| 10  | **Billetera Cripto**                | Permite gestionar fondos mediante criptomonedas, vinculada a la cuenta principal.                                  |
+| 11  | **Depósito**                        | Movimiento de entrada de dinero a la cuenta. Puede generar comisiones y requiere validación rápida.                |
+| 12  | **Retiro**                          | Movimiento de salida de fondos hacia una cuenta o billetera externa. No tiene comisión.                            |
+| 13  | **Comisión**                        | Cargos aplicados a depósitos u operaciones de trading. Determinan el ingreso de la plataforma.                     |
+| 14  | **Activo**                          | Instrumentos de inversión disponibles (acciones, criptomonedas, bonos, divisas, etc.).                             |
+| 15  | **Mercado**                         | Agrupación de activos según su tipo (Forex, Bolsa, Cripto, Mercado Local).                                         |
+| 16  | **Cotización**                      | Valor actual de un activo en el mercado. Se actualiza en tiempo real.                                              |
+| 17  | **Gráfico en Tiempo Real**          | Interfaz visual que muestra las variaciones de precios y permite análisis técnico.                                 |
+| 18  | **Histórico de Precio**             | Registro de valores pasados de un activo para análisis y comparación de tendencias.                                |
+| 19  | **Orden**                           | Instrucción del usuario para comprar o vender un activo. Precede a la ejecución de una operación.                  |
+| 20  | **Operación**                       | Ejecución efectiva de una orden de compra o venta. Registra resultados y comisiones.                               |
+| 21  | **Alerta**                          | Notificación automática sobre cambios de precios, riesgos o eventos definidos por el usuario.                      |
+| 22  | **Notificación**                    | Mensajes del sistema que informan al usuario sobre alertas, reportes o movimientos.                                |
+| 23  | **Favorito**                        | Permite al usuario marcar activos o mercados de interés para acceso rápido.                                        |
+| 24  | **Simulación**                      | Herramienta de práctica que permite operar con dinero virtual sin riesgo real.                                     |
+| 25  | **Reporte Mensual**                 | Documento que resume operaciones, ganancias, pérdidas y comisiones del usuario.                                    |
+| 26  | **Glosario de Términos**            | Base de definiciones financieras que ayuda a usuarios nuevos a comprender conceptos.                               |
+| 27  | **Tutorial**                        | Guías interactivas que explican el uso de la plataforma y sus funciones principales.                               |
+| 28  | **FAQ (Preguntas Frecuentes)**      | Sección de ayuda con respuestas a las dudas más comunes.                                                           |
+| 29  | **Centro de Contacto**              | Área encargada de gestionar consultas y reclamos de los usuarios.                                                  |
+| 30  | **Ticket de Soporte**               | Registro formal de una solicitud o reclamo gestionado por el soporte técnico.                                      |
+| 31  | **Noticia**                         | Publicaciones de información relevante sobre mercados y eventos financieros.                                       |
+| 32  | **Calendario Económico**            | Agenda de eventos que afectan los mercados (reuniones, anuncios, indicadores, etc.).                               |
+| 33  | **Perfil Público**                  | Versión visible del usuario para la comunidad (puede mostrar desempeño o análisis).                                |
+| 34  | **Publicación**                     | Contenido generado por un usuario dentro de su perfil público (análisis, gráficos, etc.).                          |
+| 35  | **Seguimiento**                     | Relación que permite a un usuario seguir a otros perfiles y recibir sus actualizaciones.                           |
 
 ---
 
@@ -291,7 +284,7 @@ Dado que tuvimos contratiempos, la validación se llevó a cabo mediante un tall
 
 Esta sesión funcionó como un espacio colaborativo donde los participantes actuaron como stakeholders, aportando su experiencia y expectativas sobre las funcionalidades propuestas.
 
-El taller nos permitió confirmar la adecuación general de los requerimientos y priorizar aquellos de mayor valor para los usuarios. 
+El taller nos permitió confirmar la adecuación general de los requerimientos y priorizar aquellos de mayor valor para los usuarios.
 
 ---
 
@@ -299,8 +292,7 @@ El taller nos permitió confirmar la adecuación general de los requerimientos y
 
 Decidimos utilizar una planilla de Excel para registrar y detallar las tareas realizadas, junto con el tiempo empleado en cada una
 
-* [Reporte de Actividades y horarios](/docs/assets/Reporte%20de%20actividades%20y%20horarios.xlsx)
-
+- [Reporte de Actividades y horarios](/docs/assets/Reporte%20de%20actividades%20y%20horarios.xlsx)
 
 ---
 
