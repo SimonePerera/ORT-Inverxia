@@ -390,7 +390,7 @@ Todas las pruebas unitarias definidas se ejecutaron correctamente con Jest, resu
 
 Decidimos utilizar una planilla de Excel para registrar y detallar las tareas realizadas, junto con el tiempo empleado en cada una
 
-* [Reporte de Actividades y horarios](/docs/assets/Reporte%20de%20actividades%20y%20horarios-2.xlsx)
+* [Reporte de Actividades y horarios](/docs/assets/Reporte%20de%20actividades%20y%20horarios%20-%202.xlsx)
 
 ---
 
