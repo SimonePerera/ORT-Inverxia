@@ -10,7 +10,7 @@
 
   * Sistema operativo: Windows 11
   * Navegador: Google Chrome y Edge
-  * Casos de Prueba: [Casos de Prueba](/docs/assets/casos)
+  * Casos de Prueba: [Casos de Prueba](/docs/assets/Trading%20Uruguay%20CP.xlsx).
 
 ---
 
@@ -30,23 +30,28 @@ Adjuntamos las sesiones de prueba exploratoria en los archivos:
 
 | Categoría                 | Cantidad |
 |---------------------------|----------|
-| **Total de Issues**       | 12       |
+| **Total de Issues**       | 9        |
 | **Por Tipo**              |          |
-| • Funcionales             | 5        |
-| • UI/Usabilidad           | 4        |
+| • Funcionales             | 6        |
+| • UI/Usabilidad           | 3        |
 | **Por Severidad**         |          |
-| • Crítico                 | 3        |
-| • Mayor                   | 6        |
-| • Menor                   | 3        |
+| • Crítico                 | 2        |
+| • Mayor                   | 2        |
+| • Menor                   | 5        |
 
 ### Detalle de Issues Reportados
 
-| ID       | Título del Issue                        | Tipo           | Severidad  | Link |
-|----------|-----------------------------------------|----------------|------------|------|
-| ISSUE-01 | Error al registrar usuario              | Funcional      | Crítico    | [Ver](https://...) |
-| ISSUE-03 | Texto se solapa en pantallas pequeñas   | UI/Usabilidad  | Mayor      | [Ver](https://...) |
-| ISSUE-12 | Links externos no abren en nueva pestaña| Otros          | Menor      | [Ver](https://...) |
-
+| ID       | Título del Issue                                                               | Tipo           | Severidad  | Link               |
+|----------|--------------------------------------------------------------------------------|----------------|------------|--------------------|
+| ISSUE-01 | Reseteo Simulador                                                              | Funcional      | Menor      | [Ver](https://github.com/IngSoft-FIS-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/33) |
+| ISSUE-02 | Boton Hamburguesa no funciona correctamente                                    | UI/Usabilidad  | Menor      | [Ver](https://github.com/IngSoft-FIS-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/34) |
+| ISSUE-03 | Compras post-recarga pantalla                                                  | Funcional      | Mayor      | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/35) |
+| ISSUE-04 | Monto final luego de compra y venta de un activo es incorrecto                 | Funcional      | Mayor      | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/36) |
+| ISSUE-05 | Saldo Inicial en billetera cambia brevemente durante la carga                  | UI/Usabilidad  | Menor      | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/37) |
+| ISSUE-06 | Historial Transacciones                                                        | Otros          | Critico    | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/38) |
+| ISSUE-07 | Monto depositado de banco a billetera actualiza saldo de banco incorrectamente | Funcional      | Critico    | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/39) |
+| ISSUE-08 | Opciones Bancarias - Muestra Retiro & Depósito simultaneo                      | UI/Usabilidad  | Menor      | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/40) |
+| ISSUE-09 | Icono de Pagina muestra animacion sin realizar accion                          | UI/Usabilidad  | Menor      | [Ver](https://github.com/ingsoft-fis-2025-2/proyecto-n3a-iglesias-rodriguez-gonzalez/issues/41) |
 ---
 
 ## Evaluación Global de Calidad
